@@ -113,7 +113,7 @@ PAGES = {
         "h1": ("STAINED GLASS REPAIR", "doors, windows and lamps"),
         "intro": [
             "A cracked piece does not usually mean the whole panel is lost. One broken section can often be replaced while the rest of the panel stays as it is.",
-            "We repair stained and leaded glass for homes around Buford and across North Georgia. If you are farther away, call and tell us what is broken.",
+            "We repair stained glass windows and antique leaded glass for homes around Buford and across North Georgia. If you are farther away, call and tell us what is broken.",
         ],
         "photo": ("residential-double-door-entry", "Double front doors with arched stained glass panels"),
         "list_title": "WHAT WE REPAIR",
@@ -160,7 +160,7 @@ PAGES = {
         "description": "Repair for stained glass and Tiffany-style lamp shades: cracked pieces, loose solder, missing glass. Studio in Buford, GA. Call (678) 776-1325.",
         "h1": ("LAMP REPAIR", "stained glass and Tiffany-style shades"),
         "intro": [
-            "Most stained glass shades are made of small pieces wrapped in copper foil and soldered together. A broken piece can usually be replaced without rebuilding the shade.",
+            "Most stained glass lamp shades are made of small pieces wrapped in copper foil and soldered together. A broken piece can usually be replaced without rebuilding the shade.",
             "One customer had us replace a broken panel in a lamp their mother had made.",
         ],
         "photo": ("residential-bathroom-three-panels", "Three stained glass panels of potted plants, made with small shaped pieces"),

@@ -12,6 +12,7 @@ EMAIL = '<a class="underline" href="mailto:LanierStainedGlass@gmail.com">LanierS
 
 HOME_GUIDES = {
     "repair-cracked-stained-glass": {
+        "photo": ("leaded-clear-quatrefoil", "Square leaded glass window with a beveled center and an amber border"),
         "card": ("Can It Be Repaired?", "What can be done about a cracked piece, and when the whole panel needs work."),
         "title": "Can Cracked Stained Glass Be Repaired? | Lanier Stained Glass",
         "description": "Yes, most cracked stained and leaded glass can be repaired. How cracks are fixed, when to replace a piece, and what to do with a broken panel today.",
@@ -35,6 +36,7 @@ HOME_GUIDES = {
         "cta": ("SEND A PHOTO OF THE BREAK", "One picture of the whole panel and one close-up is a good start. Estimates are free."),
     },
     "stained-glass-repair-cost": {
+        "photo": ("residential-arched-diamond-entry", "Arched front door with leaded glass in the door, sidelights and transom"),
         "card": ("What Repair Costs", "The things that move the price of a repair up or down."),
         "title": "Stained Glass Repair Cost: What Changes It | Lanier Stained Glass",
         "description": "What changes the cost of repairing a stained or leaded glass window, door or lamp, and how to get a useful estimate from photos. Estimates are free.",
@@ -57,6 +59,7 @@ HOME_GUIDES = {
         "cta": ("GET A FREE ESTIMATE", "Send photos, the rough size and your town."),
     },
     "cleaning-stained-glass": {
+        "photo": ("residential-bathroom-arched-tub", "Arched leaded glass window with two side panels above a bathtub"),
         "card": ("How to Clean It", "Safe ways to clean stained and leaded glass, and what to keep off it."),
         "title": "How to Clean Stained Glass Windows | Lanier Stained Glass",
         "description": "How to clean stained and leaded glass windows safely: start with water, what soap to use, what to avoid, and when to leave old painted glass alone.",
@@ -80,6 +83,7 @@ HOME_GUIDES = {
         "cta": ("FOUND SOMETHING LOOSE?", "Send a photo of it. We will tell you whether it needs work."),
     },
     "stained-glass-vs-leaded-glass": {
+        "photo": ("leaded-clear-floral-medallion", "Clear leaded glass panel with a beveled floral center"),
         "card": ("Stained or Leaded?", "What stained, leaded, beveled and textured glass each mean."),
         "title": "Stained Glass vs. Leaded Glass | Lanier Stained Glass",
         "description": "The difference between stained glass and leaded glass, plus beveled, textured and tinted glass, in plain words. Helpful before you order or repair a window.",

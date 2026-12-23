@@ -21,14 +21,16 @@ import subprocess
 import sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+from urllib.parse import quote
 
-from PIL import Image
+from PIL import Image, ImageFilter, ImageOps
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "src"
 OUT = ROOT / "public"
 sys.path.insert(0, str(ROOT / "tools"))
 from churches import GUIDES, HUB_FAQS  # noqa: E402
+from galleries import GALLERIES  # noqa: E402
 from home_guides import HOME_GUIDES  # noqa: E402
 from locations import STATES, TOWNS  # noqa: E402
 from services import PAGES as SERVICE_PAGES  # noqa: E402
@@ -233,12 +235,27 @@ def footer():
   </footer>"""
 
 
-def page_html(route, meta, head_extra, main, css, scripts):
+def mail_link(title):
+    """A mailto address with the subject and the questions we always ask already filled in."""
+    subject = "Photo for an estimate: " + html.unescape(title.split(" | ")[0])
+    body = "Name:\nPhone:\nTown:\nWhat happened, or what you would like:\nRough size:\n\n(Attach a photo of the whole piece and a close-up.)"
+    return f"mailto:{BIZ['email']}?subject={quote(subject)}&amp;body={quote(body)}"
+
+
+def mobile_bar():
+    return f"""<nav aria-label="Quick contact" class="lg:hidden fixed bottom-0 inset-x-0 z-30 grid grid-cols-2 bg-navy-900 border-t border-white/20 text-center text-sm font-semibold">
+    <a href="tel:{BIZ['tel']}" class="py-4 text-white">Call</a>
+    <a href="{{{{MAIL}}}}" class="py-4 bg-amber-500 text-navy-900">Email a Photo</a>
+  </nav>"""
+
+
+def page_html(route, meta, head_extra, main, css, scripts, photo=None):
     title = meta["title"]
     desc = meta["description"]
     og_t = meta.get("og_title") or title
     og_d = meta.get("og_description") or desc
     robots = '\n  <meta name="robots" content="noindex" />' if meta.get("noindex") else ""
+    og_image = f"{SITE}/assets/og/{photo}.jpg" if photo else f"{SITE}/assets/og-default.jpg"
     script_tags = "".join(f'\n  <script src="{s}" defer></script>' for s in scripts)
     return f"""<!doctype html>
 <html lang="en">
@@ -249,10 +266,12 @@ def page_html(route, meta, head_extra, main, css, scripts):
   <meta name="description" content="{desc}" />
   <link rel="canonical" href="{SITE}{route}" />{robots}
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="96x96" href="/assets/favicon-96.png" />
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
   <meta name="theme-color" content="#0F2A4A" />
   <meta property="og:title" content="{og_t}" />
   <meta property="og:description" content="{og_d}" />
-  <meta property="og:image" content="{SITE}/assets/og-default.jpg" />
+  <meta property="og:image" content="{og_image}" />
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="en_US" />
   <meta property="og:url" content="{SITE}{route}" />
@@ -263,15 +282,16 @@ def page_html(route, meta, head_extra, main, css, scripts):
   {ld(business_schema())}
   {head_extra}
 </head>
-<body class="bg-parchment-50 text-lead-900 font-body antialiased">
+<body class="bg-parchment-50 text-lead-900 font-body antialiased pb-14 lg:pb-0">
   {header(route)}
 
   {main}
 
-  {footer()}{script_tags}
+  {footer()}
+  {mobile_bar()}{script_tags}
 </body>
 </html>
-"""
+""".replace("{{MAIL}}", mail_link(title))
 
 
 # ---------------------------------------------------------------- generated pages
@@ -284,6 +304,7 @@ def cta_band(heading, text, button="Send a Message"):
         <div class="mt-6 flex flex-wrap justify-center gap-4">
           <a href="tel:{BIZ['tel']}" class="bg-amber-500 text-navy-900 font-semibold px-6 py-3 rounded hover:bg-marigold-400 transition">Call {BIZ['phone']}</a>
           <a href="/contact/" class="border border-ice-300 text-white px-6 py-3 rounded hover:bg-white/10 transition">{button}</a>
+          <a href="{{{{MAIL}}}}" class="border border-ice-300 text-white px-6 py-3 rounded hover:bg-white/10 transition">Email a Photo</a>
         </div>
       </div>
     </section>"""
@@ -528,6 +549,7 @@ def service_page(slug):
         <div class="mt-8 flex flex-wrap gap-3">
           <a href="/contact/" class="bg-navy-700 text-white font-semibold px-6 py-3 rounded hover:bg-cobalt-500 transition">Get a Free Estimate</a>
           <a href="tel:{BIZ["tel"]}" class="border border-navy-700 text-navy-700 font-semibold px-6 py-3 rounded hover:bg-navy-900/5 transition">{BIZ["phone"]}</a>
+          <a href="{{{{MAIL}}}}" class="border border-navy-700 text-navy-700 font-semibold px-6 py-3 rounded hover:bg-navy-900/5 transition">Email a Photo</a>
         </div>
       </div>
       <div class="md:col-span-5">
@@ -615,7 +637,7 @@ def churches_page():
           <p class="mt-6 max-w-xl text-lg text-ice-300">Church windows are a big part of what we do. Ricky Dorsey repairs and restores old ones and makes new ones, for congregations in Georgia and five nearby states.</p>
           <div class="mt-8 flex flex-wrap gap-3">
             <a href="/contact/" class="bg-amber-500 text-navy-900 font-semibold px-6 py-3 rounded hover:bg-marigold-400 transition">Get a Free Estimate</a>
-            <a href="/gallery/?cat=church" class="border border-ice-300 text-white px-6 py-3 rounded hover:bg-white/10 transition">See Church Windows</a>
+            <a href="/gallery/church-windows/" class="border border-ice-300 text-white px-6 py-3 rounded hover:bg-white/10 transition">See Church Windows</a>
           </div>
         </div>
         <div class="md:col-span-5">
@@ -658,6 +680,18 @@ def guide_page(slug):
       <div class="mt-3">{body}</div></section>""" for h, body in g["sections"])
     sources = "".join(f'<li><a class="text-navy-700 underline" href="{u}" rel="noopener">{esc(n)}</a></li>' for n, u in g["sources"])
     checked = f'<p class="mt-2">{g["checked"]}</p>' if g.get("checked") else ""
+    article = {"@context": "https://schema.org", "@type": "Article", "headline": html.unescape(g["title"].split(" | ")[0]), "description": html.unescape(g["description"]),
+               "url": SITE + route, "mainEntityOfPage": SITE + route, "datePublished": "2026-12-23",
+               "author": {"@id": f"{SITE}/#business"}, "publisher": {"@id": f"{SITE}/#business"}}
+    if g.get("photo"):
+        article["image"] = f"{SITE}/assets/photos/{g['photo'][0]}.jpg"
+    source_box = (f'<div class="mt-12 border-t border-brass-600/30 pt-5 text-sm"><p class="font-semibold text-navy-900">Sources</p>'
+                  f'<ul class="mt-2 list-disc pl-5 space-y-1">{sources}</ul>{checked}</div>') if sources else ""
+    figure = ""
+    if g.get("photo"):
+        ph, alt = g["photo"]
+        figure = (f'<figure class="mt-8"><img src="/assets/photos/{ph}.jpg" alt="{alt}" class="w-full rounded shadow-md" style="aspect-ratio:16/9;object-fit:cover;" '
+                  f'data-sizes="(min-width: 768px) 736px, 100vw" /><figcaption class="mt-2 text-xs text-lead-900/70">From our gallery</figcaption></figure>')
     main = f"""<main id="main">
     <nav aria-label="Breadcrumb" class="mx-auto max-w-3xl px-4 pt-6 text-xs text-navy-700">
       <a href="/" class="inline-block py-1.5 hover:underline">Home</a> · <a href="{parent}" class="inline-block py-1.5 hover:underline">{parent_name}</a> · <span>{g["card"][0]}</span>
@@ -665,8 +699,9 @@ def guide_page(slug):
     <article class="mx-auto max-w-3xl px-4 py-10">
       <h1 class="font-display text-4xl md:text-5xl text-navy-900 tracking-wide">{g["h1"][0]}<br/><span class="text-navy-700 text-2xl">{g["h1"][1]}</span></h1>
       <p class="mt-6 text-lg">{g["intro"]}</p>
+      {figure}
       {sections}
-      <div class="mt-12 border-t border-brass-600/30 pt-5 text-sm"><p class="font-semibold text-navy-900">Sources</p><ul class="mt-2 list-disc pl-5 space-y-1">{sources}</ul>{checked}</div>
+      {source_box}
     </article>
     {faq_block(g["faqs"])}
     <section class="mx-auto max-w-4xl px-4 pb-14">
@@ -676,8 +711,36 @@ def guide_page(slug):
     </section>
     {cta_band(*g["cta"])}
   </main>"""
-    head = "\n  ".join([ld(breadcrumb([("Home", "/"), (parent_name, parent), (g["card"][0], route)])), ld(faq_schema(g["faqs"]))])
-    return route, {"title": g["title"], "description": g["description"]}, head, main
+    head = "\n  ".join([ld(breadcrumb([("Home", "/"), (parent_name, parent), (g["card"][0], route)])), ld(faq_schema(g["faqs"])), ld(article)])
+    return route, {"title": g["title"], "description": g["description"], "scripts": ["/js/gallery.js"] if g.get("scripts") else []}, head, main
+
+
+def gallery_page(slug):
+    g, route = GALLERIES[slug], f"/gallery/{slug}/"
+    figures = "\n".join(f"""<figure class="border border-brass-600/30 bg-white rounded overflow-hidden">
+          <img src="/assets/photos/{ph}.jpg" alt="{alt}" class="lsg-zoomable w-full" style="aspect-ratio:4/5;object-fit:cover;"{' loading="lazy"' if i else ''} data-sizes="(min-width: 1024px) 330px, (min-width: 640px) 50vw, 100vw" />
+          <figcaption class="p-4 text-sm"><strong class="font-display text-navy-900 block tracking-wide">{name}</strong>{text}</figcaption>
+        </figure>""" for i, (ph, name, alt, text) in enumerate(g["photos"]))
+    links = " · ".join(f'<a href="{u}" class="text-navy-700 font-semibold hover:underline">{n}</a>' for u, n in g["links"])
+    other = " · ".join(f'<a href="/gallery/{s}/" class="text-navy-700 font-semibold hover:underline">{x["name"]}</a>' for s, x in GALLERIES.items() if s != slug)
+    main = f"""<main id="main">
+    <nav aria-label="Breadcrumb" class="mx-auto max-w-6xl px-4 pt-6 text-xs text-navy-700">
+      <a href="/" class="inline-block py-1.5 hover:underline">Home</a> · <a href="/gallery/" class="inline-block py-1.5 hover:underline">Gallery</a> · <span>{g["name"]}</span>
+    </nav>
+    <section class="mx-auto max-w-6xl px-4 py-10">
+      <h1 class="font-display text-4xl md:text-5xl text-navy-900 tracking-wide">{g["h1"][0]}<br/><span class="text-navy-700 text-2xl">{g["h1"][1]}</span></h1>
+      <p class="mt-6 text-lg max-w-prose">{g["intro"]}</p>
+      <div class="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">{figures}</div>
+      <p class="mt-10 text-sm"><strong class="text-navy-900">Related:</strong> {links}</p>
+      <p class="mt-3 text-sm"><strong class="text-navy-900">More photos:</strong> {other} · <a href="/gallery/" class="text-navy-700 font-semibold hover:underline">Full gallery</a></p>
+    </section>
+    {cta_band(*g["cta"])}
+  </main>"""
+    gallery_ld = {"@context": "https://schema.org", "@type": "ImageGallery", "name": g["title"].split(" | ")[0], "url": SITE + route,
+                  "publisher": {"@id": f"{SITE}/#business"},
+                  "image": [{"@type": "ImageObject", "contentUrl": f"{SITE}/assets/photos/{ph}.jpg", "caption": text} for ph, _, _, text in g["photos"]]}
+    head = "\n  ".join([ld(breadcrumb([("Home", "/"), ("Gallery", "/gallery/"), (g["name"], route)])), ld(gallery_ld)])
+    return route, {"title": g["title"], "description": g["description"], "scripts": ["/js/gallery.js"]}, head, main
 
 
 def help_page():
@@ -806,6 +869,15 @@ def process_photos(written):
                 r = im if tw == im.width else im.resize((tw, round(im.height * tw / im.width)), Image.LANCZOS)
                 r.save(webp, "WEBP", quality=76, method=6)
             widths.append((w, tw))
+        # 1200x630 picture for link previews: the whole photo over a blurred copy of itself.
+        og = OUT / "assets" / "og" / f"{stem}.jpg"
+        written.add(og)
+        if not (fresh and og.exists()):
+            og.parent.mkdir(parents=True, exist_ok=True)
+            card = ImageOps.fit(im, (1200, 630), Image.LANCZOS).filter(ImageFilter.GaussianBlur(28)).point(lambda v: int(v * 0.55))
+            front = ImageOps.contain(im, (1200, 630), Image.LANCZOS)
+            card.paste(front, ((1200 - front.width) // 2, (630 - front.height) // 2))
+            card.save(og, "JPEG", quality=80, optimize=True, progressive=True)
         return stem, (im.width, im.height, widths)
 
     with ThreadPoolExecutor(max_workers=4) as pool:
@@ -905,15 +977,18 @@ def main():
             body = contact_form(body)
             meta["scripts"] = ["/js/contact.js"] if FORM_KEY else []
         pages.append((route_for(path), meta, head, body))
-    generated = [hub_page(), churches_page(), help_page()] + [guide_page(s) for s in (*GUIDES, *HOME_GUIDES)] + [service_page(s[0]) for s in SERVICES] + [town_page(t) for t in TOWNS] + [state_page(s) for s in STATES] + [not_found_page()]
+    generated = [hub_page(), churches_page(), help_page()] + [guide_page(s) for s in (*GUIDES, *HOME_GUIDES)] + [gallery_page(s) for s in GALLERIES] + [service_page(s[0]) for s in SERVICES] + [town_page(t) for t in TOWNS] + [state_page(s) for s in STATES] + [not_found_page()]
     gen_routes = {g[0] for g in generated}
     pages = [p for p in pages if p[0] not in gen_routes] + generated
 
     sitemap = []
+    page_photos = {}
     for route, meta, head, body in pages:
         scripts = [js_map[s] for s in meta.get("scripts", [])]
+        photos = list(dict.fromkeys(m.group(2) for m in IMG_RE.finditer(body)))
         body = pictures(body, dims, first_eager=True)
-        doc = page_html(route, meta, head, body, css, scripts)
+        doc = page_html(route, meta, head, body, css, scripts, photos[0] if photos else None)
+        page_photos[route] = photos
         dest = OUT / "404.html" if route == "/404.html" else OUT / route.strip("/") / "index.html"
         put(dest, doc)
         if not meta.get("noindex"):
@@ -921,8 +996,10 @@ def main():
 
     sitemap.sort(key=lambda r: (r != "/", r))
     put(OUT / "sitemap.xml",
-        '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-        + "".join(f"  <url><loc>{SITE}{r}</loc></url>\n" for r in sitemap)
+        '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n'
+        + "".join(f"  <url><loc>{SITE}{r}</loc>"
+                  + "".join(f"<image:image><image:loc>{SITE}/assets/photos/{p}.jpg</image:loc></image:image>" for p in page_photos[r])
+                  + "</url>\n" for r in sitemap)
         + "</urlset>\n")
     put(OUT / "robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
     put(OUT / "_headers", f"""# Keep the workers.dev test address out of search engines. The real domain is not affected.
