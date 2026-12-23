@@ -6,6 +6,11 @@
 /contact /contact/ 301
 /gallery /gallery/ 301
 /gallery/rock-springs-church /gallery/rock-springs-church/ 301
+/guides /guides/ 301
+/guides/cleaning-stained-glass /guides/cleaning-stained-glass/ 301
+/guides/repair-cracked-stained-glass /guides/repair-cracked-stained-glass/ 301
+/guides/stained-glass-repair-cost /guides/stained-glass-repair-cost/ 301
+/guides/stained-glass-vs-leaded-glass /guides/stained-glass-vs-leaded-glass/ 301
 /locations /locations/ 301
 /locations/alabama /locations/alabama/ 301
 /locations/atlanta-ga /locations/atlanta-ga/ 301
@@ -22,8 +27,11 @@
 /locations/tennessee /locations/tennessee/ 301
 /services /services/ 301
 /services/church-restoration /services/church-restoration/ 301
+/services/colored-textured-glass /services/colored-textured-glass/ 301
 /services/custom-design /services/custom-design/ 301
+/services/door-glass-repair /services/door-glass-repair/ 301
 /services/historic-window-restoration /services/historic-window-restoration/ 301
+/services/lamp-repair /services/lamp-repair/ 301
 /services/new-church-windows /services/new-church-windows/ 301
 /services/residential-repair /services/residential-repair/ 301
 /services/stained-leaded-glass /services/stained-leaded-glass/ 301

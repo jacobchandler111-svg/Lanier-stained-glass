@@ -29,7 +29,8 @@ SRC = ROOT / "src"
 OUT = ROOT / "public"
 sys.path.insert(0, str(ROOT / "tools"))
 from churches import GUIDES, HUB_FAQS  # noqa: E402
-from locations import HOME_NOTE, STATES, TOWNS  # noqa: E402
+from home_guides import HOME_GUIDES  # noqa: E402
+from locations import STATES, TOWNS  # noqa: E402
 from services import PAGES as SERVICE_PAGES  # noqa: E402
 
 SITE = "https://lanierstainedglass.com"  # change here only; page sources are rewritten to match
@@ -62,7 +63,10 @@ SERVICES = [
     ("historic-window-restoration", "Historic Window Restoration", "Rebuilding old stained and leaded windows that have started to fail."),
     ("custom-design", "Custom Design", "New windows and panels, worked out with you from design to installation."),
     ("stained-leaded-glass", "Leaded Glass", "Leaded panels for front doors, sidelights, transoms and windows, in color or clear beveled glass."),
-    ("residential-repair", "Stained Glass Repair", "Cracked glass, sagging lead and broken solder in doors, windows and lamps."),
+    ("residential-repair", "Stained Glass Repair", "Cracked glass, sagging lead and broken solder in stained and leaded windows."),
+    ("door-glass-repair", "Front Door Glass Repair", "Leaded, beveled and stained glass in doors, sidelights and transoms."),
+    ("lamp-repair", "Lamp Repair", "Cracked pieces and loose solder in stained glass and Tiffany-style shades."),
+    ("colored-textured-glass", "Colored and Textured Glass", "Color, light and privacy for bathrooms, entries and stairways."),
 ]
 SERVICE_BY_SLUG = {s[0]: s for s in SERVICES}
 
@@ -193,6 +197,7 @@ def footer():
     states = "\n".join(f'<li><a href="/locations/{s["slug"]}/" class="inline-block py-1 hover:text-white">{s["name"]}</a></li>' for s in STATES)
     services = "\n".join(f'<li><a href="/services/{slug}/" class="inline-block py-1 hover:text-white">{n}</a></li>' for slug, n, _ in SERVICES)
     guides = "\n".join(f'<li><a href="/churches/{slug}/" class="inline-block py-1 hover:text-white">{g["card"][0]}</a></li>' for slug, g in GUIDES.items())
+    help_links = "\n".join(f'<li><a href="/guides/{slug}/" class="inline-block py-1 hover:text-white">{g["card"][0]}</a></li>' for slug, g in HOME_GUIDES.items())
     return f"""<footer class="bg-navy-900 text-ice-300 border-t border-white/10">
     <div class="mx-auto max-w-6xl grid sm:grid-cols-2 lg:grid-cols-4 gap-8 px-4 py-12 text-sm">
       <div>
@@ -211,6 +216,8 @@ def footer():
       <div>
         <p class="text-white font-semibold mb-2">Near the Studio</p>
         <ul>{towns}</ul>
+        <p class="text-white font-semibold mt-5 mb-2"><a href="/guides/" class="hover:underline">Stained Glass Help</a></p>
+        <ul>{help_links}</ul>
       </div>
       <div>
         <p class="text-white font-semibold mb-2">States We Cover</p>
@@ -407,8 +414,6 @@ def state_page(s):
     photo, alt = STATE_PHOTOS[s["slug"]]
     rows = "\n".join(f"""<tr class="border-t border-brass-600/20"><td class="py-2 pr-4">{c}, {s['abbr']}</td><td class="py-2 pr-4 text-right">{mi}</td><td class="py-2 text-right">{short_hours(m)}</td></tr>"""
                      for c, mi, m in cities)
-    home = ('We also make <a class="text-navy-700 underline" href="/services/stained-leaded-glass/">leaded glass</a> and do <a class="text-navy-700 underline" href="/services/residential-repair/">repairs</a> for homes.'
-            if s["slug"] == "georgia" else HOME_NOTE)
     projects = ""
     if s.get("projects"):
         projects = f"""<section class="bg-white border-y border-brass-600/30">
@@ -425,6 +430,8 @@ def state_page(s):
     </section>"""
     others = " · ".join(f'<a href="/locations/{x["slug"]}/" class="text-navy-700 hover:underline">{x["name"]}</a>' for x in STATES if x["slug"] != s["slug"])
     faqs = s["faqs"]
+    home_links = " · ".join(f'<a href="/services/{x}/" class="text-navy-700 font-semibold hover:underline">{SERVICE_BY_SLUG[x][1]}</a>'
+                            for x in ("residential-repair", "door-glass-repair", "stained-leaded-glass", "lamp-repair"))
     main = f"""<main id="main">
     <nav aria-label="Breadcrumb" class="mx-auto max-w-4xl px-4 pt-6 text-xs text-navy-700">
       <a href="/" class="inline-block py-1.5 hover:underline">Home</a> · <a href="/locations/" class="inline-block py-1.5 hover:underline">Service Area</a> · <span>{name}</span>
@@ -432,7 +439,7 @@ def state_page(s):
     <section class="mx-auto max-w-4xl px-4 py-10 grid md:grid-cols-5 gap-10 items-start">
       <div class="md:col-span-3">
       <p class="text-brass-600 uppercase tracking-wider text-xs font-semibold">Service Area</p>
-      <h1 class="font-display text-4xl md:text-5xl text-navy-900 mt-2 tracking-wide">CHURCH STAINED GLASS<br/><span class="text-navy-700 text-3xl md:text-4xl">in {name}</span></h1>
+      <h1 class="font-display text-4xl md:text-5xl text-navy-900 mt-2 tracking-wide">STAINED GLASS IN {name.upper()}<br/><span class="text-navy-700 text-2xl md:text-3xl">church windows, repair and leaded glass</span></h1>
       <p class="mt-6 text-lg max-w-prose">{s['lead']}</p>
       <p class="mt-4 max-w-prose">{s['second']}</p>
       </div>
@@ -443,6 +450,14 @@ def state_page(s):
     </section>
     {projects}
     {focus_section(s)}
+    <section class="bg-white border-y border-brass-600/30 mb-12">
+      <div class="mx-auto max-w-4xl px-4 py-12">
+        <h2 class="font-display text-2xl text-navy-900 tracking-wide">{s['home_title']}</h2>
+        <div class="lsg-leading mt-3"></div>
+        <div class="max-w-prose">{paragraphs(s['home'])}</div>
+        <p class="mt-5 text-sm">{home_links}</p>
+      </div>
+    </section>
     <section class="mx-auto max-w-4xl px-4 pb-12 grid md:grid-cols-2 gap-10">
       <div>
         <h2 class="font-display text-2xl text-navy-900 tracking-wide">DISTANCE FROM BUFORD</h2>
@@ -455,12 +470,12 @@ def state_page(s):
         <p class="mt-3 text-xs text-lead-900/70">Approximate road miles and drive times without heavy traffic.</p>
       </div>
       <div>
-        <h2 class="font-display text-2xl text-navy-900 tracking-wide">WHAT WE DO</h2>
+        <h2 class="font-display text-2xl text-navy-900 tracking-wide">FOR CHURCHES</h2>
         <div class="lsg-leading mt-3"></div>
         <ul class="mt-4 space-y-4">
           {"".join(f'<li><a href="/services/{slug}/" class="font-semibold text-navy-700 hover:underline">{n}</a><br/><span class="text-sm">{d}</span></li>' for slug, n, d in [SERVICE_BY_SLUG[x] for x in ("church-restoration", "new-church-windows", "historic-window-restoration")])}
         </ul>
-        <p class="mt-5 text-sm">{home}</p>
+        <p class="mt-5 text-sm"><a href="/churches/" class="text-navy-700 font-semibold hover:underline">More for churches</a></p>
       </div>
     </section>
     {faq_block(faqs)}
@@ -471,11 +486,11 @@ def state_page(s):
     {cta_band(f"A PROJECT IN {name.upper()}?", "Send photos of the windows and where they are, and we will talk it through.")}
   </main>"""
     meta = {
-        "title": f"Church Stained Glass in {name} | Lanier Stained Glass",
-        "description": (f"Church stained glass repair, restoration and new windows in {name}. "
+        "title": f"Stained Glass Repair and Church Windows in {name}",
+        "description": (f"Church window restoration, stained glass repair and leaded glass in {name}. "
                         f"Studio {fmt_minutes(near[2])} from {near[0]}. Call {BIZ['phone']}."),
     }
-    service_ld = {"@context": "https://schema.org", "@type": "Service", "name": f"Church stained glass in {name}",
+    service_ld = {"@context": "https://schema.org", "@type": "Service", "name": f"Stained glass repair and church windows in {name}",
                   "provider": {"@id": f"{SITE}/#business"}, "areaServed": {"@type": "State", "name": name}, "url": SITE + route}
     head = "\n  ".join([ld(breadcrumb([("Home", "/"), ("Service Area", "/locations/"), (name, route)])),
                         ld(service_ld), ld(faq_schema(faqs))])
@@ -533,7 +548,7 @@ def service_page(slug):
       <p class="mt-4 text-sm"><a href="/gallery/" class="text-navy-700 font-semibold hover:underline">See all photos</a></p>
     </section>
     {faq_block(p["faqs"])}
-    {guide_strip() if "church" in slug or "historic" in slug else ""}
+    {guide_strip() if "church" in slug or "historic" in slug else help_strip()}
     <section class="mx-auto max-w-4xl px-4 pb-14 text-sm">
       <p><strong class="text-navy-900">Other services:</strong> {related}</p>
       <p class="mt-3"><strong class="text-navy-900">Where we work:</strong> {area}</p>
@@ -553,6 +568,22 @@ def guide_cards(skip=None):
           <p class="mt-2 text-sm">{g['card'][1]}</p>
           <span class="mt-3 inline-block text-navy-700 text-sm font-semibold group-hover:underline">Read this</span>
         </a>""" for slug, g in GUIDES.items() if slug != skip)
+
+
+def help_cards(skip=None):
+    return "\n".join(f"""<a href="/guides/{slug}/" class="group block border border-brass-600/30 bg-white p-5 rounded hover:border-navy-700 hover:shadow-md transition">
+          <h3 class="font-display text-lg text-navy-900 tracking-wide">{g['card'][0].upper()}</h3>
+          <p class="mt-2 text-sm">{g['card'][1]}</p>
+          <span class="mt-3 inline-block text-navy-700 text-sm font-semibold group-hover:underline">Read this</span>
+        </a>""" for slug, g in HOME_GUIDES.items() if slug != skip)
+
+
+def help_strip():
+    return f"""<section class="mx-auto max-w-4xl px-4 pb-12">
+      <h2 class="font-display text-2xl text-navy-900 tracking-wide">STAINED GLASS HELP</h2>
+      <div class="lsg-leading mt-3"></div>
+      <div class="mt-6 grid sm:grid-cols-2 gap-5">{help_cards()}</div>
+    </section>"""
 
 
 def guide_strip():
@@ -617,14 +648,19 @@ def churches_page():
 
 
 def guide_page(slug):
-    g, route = GUIDES[slug], f"/churches/{slug}/"
+    church = slug in GUIDES
+    g = GUIDES[slug] if church else HOME_GUIDES[slug]
+    parent, parent_name = ("/churches/", "Churches") if church else ("/guides/", "Stained Glass Help")
+    route = f"{parent}{slug}/"
+    links = [("church-restoration", "Church repair and restoration"), ("new-church-windows", "New church windows")] if church else g["links"]
+    more = " · ".join(f'<a href="/services/{x}/" class="text-navy-700 font-semibold hover:underline">{n}</a>' for x, n in links)
     sections = "\n".join(f"""<section class="mt-10"><h2 class="font-display text-xl md:text-2xl text-navy-900 tracking-wide">{h}</h2>
       <div class="mt-3">{body}</div></section>""" for h, body in g["sections"])
     sources = "".join(f'<li><a class="text-navy-700 underline" href="{u}" rel="noopener">{esc(n)}</a></li>' for n, u in g["sources"])
     checked = f'<p class="mt-2">{g["checked"]}</p>' if g.get("checked") else ""
     main = f"""<main id="main">
     <nav aria-label="Breadcrumb" class="mx-auto max-w-3xl px-4 pt-6 text-xs text-navy-700">
-      <a href="/" class="inline-block py-1.5 hover:underline">Home</a> · <a href="/churches/" class="inline-block py-1.5 hover:underline">Churches</a> · <span>{g["card"][0]}</span>
+      <a href="/" class="inline-block py-1.5 hover:underline">Home</a> · <a href="{parent}" class="inline-block py-1.5 hover:underline">{parent_name}</a> · <span>{g["card"][0]}</span>
     </nav>
     <article class="mx-auto max-w-3xl px-4 py-10">
       <h1 class="font-display text-4xl md:text-5xl text-navy-900 tracking-wide">{g["h1"][0]}<br/><span class="text-navy-700 text-2xl">{g["h1"][1]}</span></h1>
@@ -634,14 +670,35 @@ def guide_page(slug):
     </article>
     {faq_block(g["faqs"])}
     <section class="mx-auto max-w-4xl px-4 pb-14">
-      <h2 class="font-display text-xl text-navy-900 tracking-wide">MORE FOR CHURCHES</h2>
-      <div class="mt-5 grid md:grid-cols-2 gap-5">{guide_cards(skip=slug)}</div>
-      <p class="mt-5 text-sm"><a href="/services/church-restoration/" class="text-navy-700 font-semibold hover:underline">Church repair and restoration</a> · <a href="/services/new-church-windows/" class="text-navy-700 font-semibold hover:underline">New church windows</a></p>
+      <h2 class="font-display text-xl text-navy-900 tracking-wide">{"MORE FOR CHURCHES" if church else "MORE HELP"}</h2>
+      <div class="mt-5 grid md:grid-cols-2 gap-5">{guide_cards(skip=slug) if church else help_cards(skip=slug)}</div>
+      <p class="mt-5 text-sm">{more}</p>
     </section>
     {cta_band(*g["cta"])}
   </main>"""
-    head = "\n  ".join([ld(breadcrumb([("Home", "/"), ("Churches", "/churches/"), (g["card"][0], route)])), ld(faq_schema(g["faqs"]))])
+    head = "\n  ".join([ld(breadcrumb([("Home", "/"), (parent_name, parent), (g["card"][0], route)])), ld(faq_schema(g["faqs"]))])
     return route, {"title": g["title"], "description": g["description"]}, head, main
+
+
+def help_page():
+    route = "/guides/"
+    main = f"""<main id="main">
+    <nav aria-label="Breadcrumb" class="mx-auto max-w-4xl px-4 pt-6 text-xs text-navy-700">
+      <a href="/" class="inline-block py-1.5 hover:underline">Home</a> · <span>Stained Glass Help</span>
+    </nav>
+    <section class="mx-auto max-w-4xl px-4 py-10">
+      <h1 class="font-display text-4xl md:text-5xl text-navy-900 tracking-wide">STAINED GLASS HELP</h1>
+      <p class="mt-6 text-lg max-w-prose">Short answers to the questions people ask before they call: whether it can be fixed, what changes the price, how to clean it and what the words mean.</p>
+      <h2 class="font-display text-2xl text-navy-900 tracking-wide mt-10">WINDOWS, DOORS AND LAMPS</h2>
+      <div class="lsg-leading mt-3"></div>
+      <div class="mt-6 grid sm:grid-cols-2 gap-5">{help_cards()}</div>
+    </section>
+    {guide_strip()}
+    {cta_band("STILL HAVE A QUESTION?", "Send a photo and tell us what you are looking at.")}
+  </main>"""
+    meta = {"title": "Stained Glass Repair and Care Guides | Lanier Stained Glass",
+            "description": "Plain answers about stained and leaded glass: repairing cracks, what changes the cost, how to clean it, and help for churches with old windows."}
+    return route, meta, ld(breadcrumb([("Home", "/"), ("Stained Glass Help", route)])), main
 
 
 def hub_page():
@@ -848,7 +905,7 @@ def main():
             body = contact_form(body)
             meta["scripts"] = ["/js/contact.js"] if FORM_KEY else []
         pages.append((route_for(path), meta, head, body))
-    generated = [hub_page(), churches_page()] + [guide_page(s) for s in GUIDES] + [service_page(s[0]) for s in SERVICES] + [town_page(t) for t in TOWNS] + [state_page(s) for s in STATES] + [not_found_page()]
+    generated = [hub_page(), churches_page(), help_page()] + [guide_page(s) for s in (*GUIDES, *HOME_GUIDES)] + [service_page(s[0]) for s in SERVICES] + [town_page(t) for t in TOWNS] + [state_page(s) for s in STATES] + [not_found_page()]
     gen_routes = {g[0] for g in generated}
     pages = [p for p in pages if p[0] not in gen_routes] + generated
 

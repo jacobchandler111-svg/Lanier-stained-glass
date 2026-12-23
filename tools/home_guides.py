@@ -1,0 +1,105 @@
+"""Copy for /guides/: general stained glass questions people search for.
+
+Sources (read Dec 23, 2026):
+- NPS, Preservation Matters: Stained Glass: https://www.nps.gov/articles/000/stained-glass.htm
+- NPS Preservation Brief 33
+Repair methods are described as methods in general, not as what Lanier Stained Glass will do on a job,
+until Ricky confirms how he works. No prices.
+"""
+from churches import BRIEF_33, NPS_CARE
+
+EMAIL = '<a class="underline" href="mailto:LanierStainedGlass@gmail.com">LanierStainedGlass@gmail.com</a>'
+
+HOME_GUIDES = {
+    "repair-cracked-stained-glass": {
+        "card": ("Can It Be Repaired?", "What can be done about a cracked piece, and when the whole panel needs work."),
+        "title": "Can Cracked Stained Glass Be Repaired? | Lanier Stained Glass",
+        "description": "Yes, most cracked stained and leaded glass can be repaired. How cracks are fixed, when to replace a piece, and what to do with a broken panel today.",
+        "h1": ("CAN IT BE REPAIRED?", "cracked and broken stained glass"),
+        "intro": "Usually, yes. A stained glass panel is made of many separate pieces, so one broken piece does not mean the whole panel is lost.",
+        "sections": [
+            ("WHAT TO DO FIRST", """<ul class="list-disc pl-5 space-y-2"><li>Keep people and pets away from loose glass</li><li>Do not push on a panel that is bulging</li><li>Save every broken piece, even the small ones. They help with the shape and the color match</li><li>Take one photo of the whole panel and one close-up of the break</li><li>Leave household glue and caulk off it. They can make the proper repair harder</li></ul>"""),
+            ("REPLACING THE PIECE", """<p>The broken piece comes out and a new one is cut to the same shape. This suits plain colored or clear glass that can still be matched. Old glass was made in many colors and textures, so a match can be close without being exact.</p>"""),
+            ("KEEPING THE CRACKED PIECE", """<p>Sometimes the original is worth saving, such as a painted face or lettering. The National Park Service describes three ways to do it:</p>
+<ul class="mt-3 list-disc pl-5 space-y-2"><li><strong>Copper foil.</strong> Thin copper tape goes along the broken edges and is soldered. It is strong and leaves a fine line</li><li><strong>Silicone.</strong> Easier to undo later, but weaker and sometimes visible</li><li><strong>Epoxy.</strong> Almost invisible, but slow, costly and hard to undo. It also breaks down in sunlight</li></ul>"""),
+            ("WHEN IT IS MORE THAN ONE PIECE", """<p>A new crack with no obvious cause can mean the panel is moving. Look along the surface from the side. Bulges, rattling, split lead or broken solder joints point to the lead, and a new piece of glass will not fix that.</p>
+<p class="mt-3">The Park Service treats a bulge of more than about an inch and a half as a reason for concern. A panel that far gone usually has to come out to be flattened or rebuilt.</p>"""),
+        ],
+        "faqs": [
+            ("Can I fix cracked stained glass myself?", "A small copper foil piece is a fair project if you already solder. A leaded window is harder, because the lead has to be opened without cracking the pieces beside it. Lead and lead solder also need care, so keep children away and wash your hands."),
+            ("Can you match the color of old glass?", "Often closely. An exact match is not always available for older glass."),
+            ("What should I send you?", f"One photo of the whole panel, one close-up of the damage, and the rough size. Email them to {EMAIL}."),
+        ],
+        "sources": [NPS_CARE, BRIEF_33],
+        "links": [("residential-repair", "Stained glass repair"), ("door-glass-repair", "Front door glass repair"), ("lamp-repair", "Lamp repair")],
+        "cta": ("SEND A PHOTO OF THE BREAK", "One picture of the whole panel and one close-up is a good start. Estimates are free."),
+    },
+    "stained-glass-repair-cost": {
+        "card": ("What Repair Costs", "The things that move the price of a repair up or down."),
+        "title": "Stained Glass Repair Cost: What Changes It | Lanier Stained Glass",
+        "description": "What changes the cost of repairing a stained or leaded glass window, door or lamp, and how to get a useful estimate from photos. Estimates are free.",
+        "h1": ("WHAT REPAIR COSTS", "stained glass windows, doors and lamps"),
+        "intro": "A repair is priced by the work, not by the size of the crack. Two panels with the same crack can take very different amounts of time.",
+        "sections": [
+            ("HOW MANY PIECES ARE BROKEN", """<p>One broken piece near the edge is simpler than one in the middle, because there is less to open up to reach it. Several breaks close together can mean rebuilding that part of the panel.</p>"""),
+            ("THE KIND OF GLASS", """<p>Clear and common colored glass is easier to replace than streaky, textured or beveled glass. Painted glass takes the most work, since the painting has to be copied onto new glass and fired.</p>"""),
+            ("THE LEAD AND SOLDER", """<p>If the lead is sound, the repair can stay small. If it is split, stretched or loose all over, fixing one piece will not last, and it makes more sense to rebuild the panel.</p>"""),
+            ("WHERE THE PANEL IS", """<p>A panel you can lift out is simpler than one sealed in a door, set between two panes or high above a stairway. Distance matters too. For one small piece a long way from Buford, the trip can cost more than the repair, and we would rather say so on the phone.</p>"""),
+            ("REPAIR OR REPLACE", """<p>For a panel you care about, an older one or one that was made for the opening, repair is usually worth pricing first. For a mass-produced door insert, ask for both. A new insert is sometimes the cheaper answer.</p>"""),
+        ],
+        "faqs": [
+            ("Can you give me a price over the phone?", "Photos work better. With a picture of the whole panel, a close-up and the rough size, we can tell you what kind of job it is."),
+            ("Do you charge for estimates?", "No. Estimates are free."),
+            ("What about church windows?", "Those have their own page. See <a class=\"underline\" href=\"/churches/restoration-cost/\">what church window restoration costs</a>."),
+        ],
+        "sources": [NPS_CARE, BRIEF_33],
+        "links": [("residential-repair", "Stained glass repair"), ("door-glass-repair", "Front door glass repair"), ("lamp-repair", "Lamp repair")],
+        "cta": ("GET A FREE ESTIMATE", "Send photos, the rough size and your town."),
+    },
+    "cleaning-stained-glass": {
+        "card": ("How to Clean It", "Safe ways to clean stained and leaded glass, and what to keep off it."),
+        "title": "How to Clean Stained Glass Windows | Lanier Stained Glass",
+        "description": "How to clean stained and leaded glass windows safely: start with water, what soap to use, what to avoid, and when to leave old painted glass alone.",
+        "h1": ("HOW TO CLEAN IT", "stained and leaded glass windows"),
+        "intro": "Most stained glass needs very little cleaning. A dry, soft cloth takes care of dust, and plain water takes care of most of the rest.",
+        "sections": [
+            ("LOOK BEFORE YOU WIPE", """<p>Check for loose pieces, split lead, sharp bits of solder that could snag the cloth, and paint that is flaking. If you find any of those, stop. If the panel moves when you touch it, it needs repair before it needs cleaning.</p>"""),
+            ("STEP BY STEP", """<ol class="list-decimal pl-5 space-y-2"><li>Dust it with a dry, soft cloth</li><li>Dampen a clean, soft cloth with water. Wet the cloth, not the window</li><li>Work from the top down, a small area at a time</li><li>If water is not enough, add a drop of mild dish soap. The National Park Service names Ivory and Dawn as examples</li><li>Go over it again with clean water so no soap is left behind</li><li>Dry it with a soft cloth, including along the lead</li></ol>"""),
+            ("WHAT TO KEEP OFF IT", """<ul class="list-disc pl-5 space-y-2"><li>Scouring pads, wire brushes and gritty cleaners</li><li>Spray aimed straight at the glass, which can run in behind the lead</li><li>Vinegar and other acidic or strong cleaners. The Park Service asks for a neutral cleaner</li><li>Metal polish on the lead</li></ul>
+<p class="mt-3">Water left sitting on a window can etch the glass and corrode the metal, so drying matters as much as washing.</p>"""),
+            ("PAINTED AND VERY OLD GLASS", """<p>Faces, lettering and folds in clothing are often painted on. Old paint can come off with the dirt. Test one small spot that nobody will notice. If any color comes off on the cloth, leave the window alone and ask someone who works on stained glass.</p>"""),
+            ("LEAD", """<p>The strips between the pieces are lead. Wash your hands afterward, and do not sand or scrape them. A white powder on the lead is corrosion, so leave it alone and have it looked at.</p>"""),
+        ],
+        "faqs": [
+            ("Can I use vinegar on stained glass?", "We would skip it. Vinegar is an acid, and the Park Service recommends a neutral cleaner. Water and a drop of mild soap will handle normal dirt."),
+            ("How often should it be cleaned?", "The Park Service suggests a dry wipe about once a month and a light cleaning up to twice a year. Leave heavy cleaning to a professional."),
+            ("How do I clean a stained glass lamp?", "Unplug it and let it cool. Dust it, then use a barely damp cloth and dry it right away. Keep water away from the wiring."),
+        ],
+        "sources": [NPS_CARE],
+        "links": [("residential-repair", "Stained glass repair"), ("historic-window-restoration", "Historic window restoration"), ("church-restoration", "Church window restoration")],
+        "cta": ("FOUND SOMETHING LOOSE?", "Send a photo of it. We will tell you whether it needs work."),
+    },
+    "stained-glass-vs-leaded-glass": {
+        "card": ("Stained or Leaded?", "What stained, leaded, beveled and textured glass each mean."),
+        "title": "Stained Glass vs. Leaded Glass | Lanier Stained Glass",
+        "description": "The difference between stained glass and leaded glass, plus beveled, textured and tinted glass, in plain words. Helpful before you order or repair a window.",
+        "h1": ("STAINED OR LEADED?", "what the words mean"),
+        "intro": "Stained is about the color of the glass. Leaded is about how the pieces are held together. One window can be both.",
+        "sections": [
+            ("STAINED GLASS", """<p>Strictly, stained glass is colored glass, or glass with color painted on and fired. In everyday use, people say it for almost any window made of small pieces.</p>"""),
+            ("LEADED GLASS", """<p>Leaded glass is built from separate pieces joined by strips of lead called came. The glass can be colored or completely clear. Many front doors have leaded glass with no color in it at all.</p>"""),
+            ("COPPER FOIL", """<p>Each piece is wrapped in thin copper tape and soldered to the next. The lines can be finer than lead came, so it is common in lamps and small, detailed panels.</p>"""),
+            ("BEVELED GLASS", """<p>Clear glass with its edges ground at an angle. The edges bend the light and can throw small rainbows. It is popular in front doors and sidelights.</p>"""),
+            ("TEXTURED GLASS", """<p>Glass with a pattern in the surface, such as ripples, seeds or hammering. It lets light through and blurs the view, which makes it useful in bathrooms and beside front doors.</p>"""),
+            ("TINTED GLASS", """<p>This one usually means something else: car windows, or a film put on plain window glass to cut heat and glare. That is a different trade. If what you want is color in the glass itself, that is stained glass.</p>"""),
+        ],
+        "faqs": [
+            ("How can I tell what I have?", "Look at the lines between the pieces. Flat, gray strips of even width are usually lead came. Thin, rounded lines are usually copper foil and solder. If the lines sit on one single sheet of glass, it is an imitation."),
+            ("Which one is stronger?", "It depends more on the size, the design and how it is supported than on the name. Large leaded panels usually have bars behind them to hold them flat."),
+            ("Do you work with all of these?", "We make and repair stained, leaded, textured and beveled panels. For window tint or film, call a window tint company."),
+        ],
+        "sources": [NPS_CARE, BRIEF_33],
+        "links": [("stained-leaded-glass", "Leaded glass"), ("colored-textured-glass", "Colored and textured glass"), ("custom-design", "Custom design")],
+        "cta": ("NOT SURE WHAT YOU HAVE?", "Send a photo and we will tell you what we can see."),
+    },
+}

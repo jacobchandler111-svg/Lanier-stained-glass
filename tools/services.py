@@ -1,4 +1,4 @@
-"""Copy for the six service pages.
+"""Copy for the service pages.
 
 Only confirmed facts or general craft knowledge belong here. Sources:
 - Ricky's own tagline and Facebook page: the five services, "from design to installation".
@@ -108,8 +108,8 @@ PAGES = {
         "cta": ("PLANNING NEW WINDOWS?", "Send photos of the openings and tell us what your church has in mind. Estimates are free."),
     },
     "residential-repair": {
-        "title": "Stained Glass Repair in Buford, GA | Lanier Stained Glass",
-        "description": "Stained and leaded glass repair for doors, windows and lamps. Cracked glass, sagging lead, broken solder. Buford, GA. Call (678) 776-1325.",
+        "title": "Stained and Leaded Glass Repair | Lanier Stained Glass, Buford GA",
+        "description": "Stained and leaded glass window repair: cracked pieces, sagging lead, broken solder. Studio in Buford, GA. Free estimates: (678) 776-1325.",
         "h1": ("STAINED GLASS REPAIR", "doors, windows and lamps"),
         "intro": [
             "A cracked piece does not usually mean the whole panel is lost. One broken section can often be replaced while the rest of the panel stays as it is.",
@@ -130,6 +130,78 @@ PAGES = {
             ("Can an old window be made to fit a new opening?", "Often it can. We cut down a memorial window from a church that burned so it would fit a customer's home office. Send photos and both sets of measurements."),
         ],
         "cta": ("SEND A PHOTO OF THE DAMAGE", "One picture of the whole panel and one close-up is a good start. Estimates are free."),
+    },
+    "door-glass-repair": {
+        "title": "Leaded and Beveled Glass Door Repair | Lanier Stained Glass",
+        "description": "Repair for leaded, beveled and stained glass in front doors, sidelights and transoms. Studio in Buford, GA. Free estimates: (678) 776-1325.",
+        "h1": ("FRONT DOOR GLASS REPAIR", "leaded, beveled and stained glass"),
+        "intro": [
+            "A cracked bevel or a loose piece in a front door does not always mean a new door. The glass can often be repaired, or a new panel made for the door you have.",
+            "We work on leaded and stained glass in doors, sidelights and transoms. One customer had us repair a cracked glass insert in a front door.",
+        ],
+        "photo": ("residential-arched-diamond-entry", "Arched entry door with leaded glass sidelights and transom"),
+        "list_title": "COMMON PROBLEMS IN DOORS",
+        "list": ["One cracked bevel or colored piece", "A panel that rattles when the door shuts", "Lead that has pulled away from the glass", "A sidelight broken by a mower or a ball", "Fog between the outer panes of an insert"],
+        "side_title": "WHAT TO SEND US",
+        "side": ["A photo of the whole door from inside and outside", "A close-up of the damage", "Width and height of the glass you can see", "Whether you can feel the lead lines, or there is smooth glass over them", "The brand of the door, if you know it"],
+        "gallery": [("residential-double-door-entry", "Double front doors with arched stained glass panels"),
+                    ("leaded-clear-floral-medallion", "Clear beveled leaded glass panel with a floral center"),
+                    ("leaded-clear-cross-floral", "Tall clear leaded window with a beveled floral center")],
+        "faqs": [
+            ("Can you fix the glass without replacing the door?", "Often, yes. It depends on how the panel is held in and how much is broken. Photos from both sides help us tell."),
+            ("My door has smooth glass on both sides. Is that different?", "Yes. In many newer doors the leaded panel is sealed between two sheets of glass. Reaching it means opening or replacing the sealed unit, so ask us to compare a repair with a new insert."),
+            ("Can you match a sidelight to the one on the other side?", "Usually we can get close. Send a photo of the good one with its measurements. Older textures and bevels cannot always be matched exactly."),
+            ("The glass is broken and the door is not secure. What should I do?", "Cover the opening from inside and outside with plywood or a rigid sheet, and keep the broken pieces. For the same day, call a local glass or board-up company, then send us photos about the repair."),
+        ],
+        "cta": ("SEND A PHOTO OF THE DOOR", "Take one from inside, one from outside and one close-up. Estimates are free."),
+    },
+    "lamp-repair": {
+        "title": "Stained Glass and Tiffany-Style Lamp Repair | Lanier, Buford GA",
+        "description": "Repair for stained glass and Tiffany-style lamp shades: cracked pieces, loose solder, missing glass. Studio in Buford, GA. Call (678) 776-1325.",
+        "h1": ("LAMP REPAIR", "stained glass and Tiffany-style shades"),
+        "intro": [
+            "Most stained glass shades are made of small pieces wrapped in copper foil and soldered together. A broken piece can usually be replaced without rebuilding the shade.",
+            "One customer had us replace a broken panel in a lamp their mother had made.",
+        ],
+        "photo": ("residential-bathroom-three-panels", "Three stained glass panels of potted plants, made with small shaped pieces"),
+        "list_title": "WHAT GOES WRONG WITH A SHADE",
+        "list": ["Cracked or missing pieces", "Solder lines that have split", "A rim that has come loose", "A shade that has dropped or bent out of shape"],
+        "side_title": "WHAT TO SEND US",
+        "side": ["A photo of the whole lamp", "A close-up of the break, with the light on and off", "The width of the shade", "Any broken pieces you still have, in the photo"],
+        "gallery": [("church-tiffany-christ-medallion", "Round stained glass window with small, detailed pieces"),
+                    ("custom-geometric-circles", "Leaded window of clear textured glass with circles and pale amber accents"),
+                    ("custom-modern-abstract", "Modern abstract panel in clear textured and beveled glass")],
+        "faqs": [
+            ("Do you repair Tiffany-style lamps?", "Yes. If you think it may be an original from Tiffany Studios, have it appraised before anyone works on it, because a repair can change what it is worth."),
+            ("Can you match the glass?", "Often closely. Lamp glass is streaky, so even two pieces from one sheet can look different. Keep the broken pieces to help with the match."),
+            ("Do you fix the wiring?", "Ask when you send photos. A lamp shop may be the better place for the socket and cord."),
+            ("How do I get a lamp to you?", "The studio is in Buford and visits are by appointment. Send photos first, so you only make the drive if we can help."),
+        ],
+        "cta": ("SEND A PHOTO OF THE LAMP", "One of the whole lamp and one close-up of the break. Estimates are free."),
+    },
+    "colored-textured-glass": {
+        "title": "Colored and Textured Glass Windows | Lanier Stained Glass",
+        "description": "Colored, textured and beveled glass windows for bathrooms, entries and stairways. Light and privacy without curtains. Buford, GA. (678) 776-1325.",
+        "h1": ("COLORED AND TEXTURED GLASS", "light, color and privacy"),
+        "intro": [
+            "Glass can give you color, privacy or both. Textured glass lets the daylight in and blurs the view. Colored glass changes the light in the whole room.",
+            "We build panels from both, for bathrooms, entries, stairways and any window that looks straight at a neighbor.",
+        ],
+        "photo": ("residential-bathroom-arched-tub", "Arched leaded window with side panels above a bathtub"),
+        "list_title": "KINDS OF GLASS",
+        "list": ["Clear colored glass, which you can see through", "Opalescent glass, milky and streaked, which hides the view", "Textured clear glass, with ripples, seeds or a hammered surface", "Beveled glass, with angled edges that catch the light"],
+        "side_title": "WHAT TO THINK ABOUT",
+        "side": ["Which way the window faces, and when the sun hits it", "How much privacy you need after dark with a light on", "Colors already in the room", "Whether the panel replaces the window or sits in front of it"],
+        "gallery": [("residential-bathroom-three-panels", "Three stained glass panels of potted plants around a bathtub"),
+                    ("leaded-moorish-geometric", "Clear leaded window in a repeating Moorish pattern"),
+                    ("custom-geometric-circles", "Leaded window of clear textured glass with circles and pale amber accents")],
+        "faqs": [
+            ("Is this the same as tinted windows?", "No. Window tint is a film or coating for heat and glare, and a window tint company is the one to call for that. Here the color is in the glass itself."),
+            ("Will textured glass give enough privacy in a bathroom?", "Usually, if the texture is heavy enough. The view changes at night when the light is on inside, so tell us what the window faces."),
+            ("Can a panel go over the window I have?", "Often. It can sometimes be set inside the frame, in front of the glass that is already there. A photo of the frame and its depth helps."),
+            ("Do you make cabinet door panels?", "Leaded panels can be made for cabinet doors. Send the size of each opening and a photo of the cabinets."),
+        ],
+        "cta": ("HAVE A WINDOW IN MIND?", "Send a photo of it, the rough size and a few colors you like."),
     },
     "historic-window-restoration": {
         "title": "Historic Stained Glass Restoration | Lanier Stained Glass",
