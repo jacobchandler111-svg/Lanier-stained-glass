@@ -9,7 +9,10 @@
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "404-page"
   },
-  "workers_dev": true
-  // Once the domain is in this Cloudflare account, add:
-  // "routes": [{ "pattern": "lanierstainedglass.com", "custom_domain": true }]
+  // The real address. The first deploy creates its DNS record and certificate.
+  // www is sent here by a Redirect Rule in the Cloudflare dashboard, not by this file.
+  "routes": [{ "pattern": "lanierstainedglass.com", "custom_domain": true }],
+  // No second public copy on workers.dev.
+  "workers_dev": false,
+  "preview_urls": false
 }
