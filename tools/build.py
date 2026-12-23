@@ -30,6 +30,7 @@ SRC = ROOT / "src"
 OUT = ROOT / "public"
 sys.path.insert(0, str(ROOT / "tools"))
 from churches import GUIDES, HUB_FAQS  # noqa: E402
+from counties import COUNTIES  # noqa: E402
 from galleries import GALLERIES  # noqa: E402
 from home_guides import HOME_GUIDES  # noqa: E402
 from locations import STATES, TOWNS  # noqa: E402
@@ -57,6 +58,7 @@ BIZ = {
     "lng": -83.9618229,
     "maps": "https://maps.google.com/?cid=11288703061900469673",
     "facebook": "https://www.facebook.com/LanierStainedGlass/",
+    "homeadvisor": "https://www.homeadvisor.com/rated.LanierStainedGlass.43308696.html",
 }
 
 SERVICES = [
@@ -128,9 +130,11 @@ def business_schema():
         "geo": {"@type": "GeoCoordinates", "latitude": BIZ["lat"], "longitude": BIZ["lng"]},
         "hasMap": BIZ["maps"],
         "areaServed": area,
-        "sameAs": [BIZ["facebook"]],
+        "sameAs": [BIZ["facebook"], BIZ["homeadvisor"]],
+        "founder": {"@type": "Person", "name": BIZ["owner"]},
+        "slogan": "Stained glass, made and restored by hand",
         "knowsAbout": ["Stained glass design", "Stained glass repair", "Church stained glass restoration",
-                       "Historic window restoration", "Leaded glass"],
+                       "Historic window restoration", "Leaded glass", "Stained glass lamp repair", "Leaded glass door repair", "Church windows"],
         "hasOfferCatalog": {
             "@type": "OfferCatalog", "name": "Services",
             "itemListElement": [
@@ -227,8 +231,8 @@ def footer():
         <p class="mt-3">About an eight-hour drive from Buford. <a href="/locations/" class="underline hover:text-white">Service area</a></p>
       </div>
     </div>
-    <div class="border-t border-white/10 py-4 px-4 text-center text-xs flex flex-wrap justify-center gap-x-6 gap-y-2">
-      <span>&copy; Lanier Stained Glass</span>
+    <div class="border-t border-white/10 pt-4 pb-20 lg:pb-4 px-4 text-center text-xs flex flex-wrap justify-center gap-x-6 gap-y-2">
+      <span class="inline-block py-1">&copy; Lanier Stained Glass</span>
       <a href="/gallery/" class="inline-block py-1 hover:text-white">Gallery</a>
       <a href="/contact/" class="inline-block py-1 hover:text-white">Contact</a>
     </div>
@@ -282,7 +286,7 @@ def page_html(route, meta, head_extra, main, css, scripts, photo=None):
   {ld(business_schema())}
   {head_extra}
 </head>
-<body class="bg-parchment-50 text-lead-900 font-body antialiased pb-14 lg:pb-0">
+<body class="bg-parchment-50 text-lead-900 font-body antialiased">
   {header(route)}
 
   {main}
@@ -296,7 +300,7 @@ def page_html(route, meta, head_extra, main, css, scripts, photo=None):
 
 # ---------------------------------------------------------------- generated pages
 
-def cta_band(heading, text, button="Send a Message"):
+def cta_band(heading, text, button="Send a Message" if FORM_KEY else "Contact Us"):
     return f"""<section class="bg-navy-900 text-white">
       <div class="mx-auto max-w-3xl px-4 py-16 text-center">
         <h2 class="font-display text-3xl tracking-wide">{heading}</h2>
@@ -359,6 +363,17 @@ def focus_section(item):
     </section>"""
 
 
+TOWN_COUNTY = {
+    "buford-ga": "Buford is mostly in Gwinnett County, and part of it is in Hall County.",
+    "flowery-branch-ga": "Flowery Branch is in Hall County.",
+    "sugar-hill-ga": "Sugar Hill is in Gwinnett County.",
+    "suwanee-ga": "Suwanee is in Gwinnett County.",
+    "gainesville-ga": "Gainesville is the county seat of Hall County.",
+    "lawrenceville-ga": "Lawrenceville is the county seat of Gwinnett County.",
+    "atlanta-ga": "Atlanta is mostly in Fulton County, and part of it is in DeKalb County.",
+}
+
+
 def town_page(t):
     name, route = t["name"], f"/locations/{t['slug']}/"
     others = [x for x in TOWNS if x["slug"] != t["slug"]]
@@ -383,6 +398,7 @@ def town_page(t):
         <div class="mt-6 border border-brass-600/40 bg-white p-5 rounded">
           <p class="text-brass-600 uppercase tracking-wider text-xs font-semibold">{trip}</p>
           <p class="mt-1 text-sm">{trip_detail}</p>
+          <p class="mt-1 text-sm">{TOWN_COUNTY[t["slug"]]} <a href="/locations/georgia/#counties" class="text-navy-700 underline">See every county we cover</a>.</p>
           <p class="mt-2 text-sm"><a href="{BIZ['maps']}" class="text-navy-700 font-semibold hover:underline">Open in Google Maps</a></p>
         </div>
       </div>
@@ -418,6 +434,38 @@ def town_page(t):
     return route, meta, head, main
 
 
+COUNTY_LIMIT = {"florida": 450}  # straight-line miles; about an eight-hour drive (Florida reaches Tampa and Orlando by interstate)
+COUNTY_BANDS = [(0, 50), (50, 100), (100, 150), (150, 200), (200, 300), (300, 450)]
+
+
+def county_section(s):
+    """Every county we cover in a state, grouped by distance so people can look theirs up."""
+    everything = COUNTIES[s["slug"]]
+    near = [(n, m) for n, m in everything if m <= COUNTY_LIMIT.get(s["slug"], 400)]
+    if len(near) == len(everything):
+        intro = f"All {len(near)} counties in {s['name']} are in our service area."
+    else:
+        intro = f"We cover {len(near)} of the {len(everything)} counties in {s['name']}. The rest are more than an eight-hour drive, so call first if yours is not here."
+    groups = []
+    for low, high in COUNTY_BANDS:
+        rows = [(n, m) for n, m in near if (low < m or low == 0) and m <= high]
+        if not rows:
+            continue
+        label = f"Within {high} miles" if low == 0 else f"More than {low} miles" if high == 450 else f"{low} to {high} miles"
+        items = "".join(f'<li class="flex justify-between gap-2 border-b border-brass-600/20 py-1.5"><span>{n} County</span><span class="whitespace-nowrap text-lead-900/70">{m} mi</span></li>' for n, m in rows)
+        groups.append(f"""<details class="border border-brass-600/30 bg-white rounded p-4"{"" if groups else " open"}>
+          <summary class="font-semibold text-navy-900 cursor-pointer">{label} ({len(rows)})</summary>
+          <ul class="mt-3 grid sm:grid-cols-2 lg:grid-cols-3 gap-x-8 text-sm">{items}</ul>
+        </details>""")
+    return f"""<section id="counties" class="scroll-mt-24 mx-auto max-w-4xl px-4 pb-12">
+      <h2 class="font-display text-2xl text-navy-900 tracking-wide">{s['name'].upper()} COUNTIES WE COVER</h2>
+      <div class="lsg-leading mt-3"></div>
+      <p class="mt-4 max-w-prose">{intro}</p>
+      <div class="mt-5 space-y-3">{"".join(groups)}</div>
+      <p class="mt-3 text-xs text-lead-900/70">Miles are a straight line from our studio to the middle of the county. The drive is longer.</p>
+    </section>"""
+
+
 STATE_PHOTOS = {
     "georgia": ("church-paired-rose-medallion", "Pair of stained glass windows with round cross medallions"),
     "tennessee": ("church-cross-sunrise-closeup", "Stained glass window of a white cross with sun rays in red, gold and green"),
@@ -431,7 +479,6 @@ STATE_PHOTOS = {
 def state_page(s):
     name, route = s["name"], f"/locations/{s['slug']}/"
     cities = s["cities"]
-    near = cities[0]
     photo, alt = STATE_PHOTOS[s["slug"]]
     rows = "\n".join(f"""<tr class="border-t border-brass-600/20"><td class="py-2 pr-4">{c}, {s['abbr']}</td><td class="py-2 pr-4 text-right">{mi}</td><td class="py-2 text-right">{short_hours(m)}</td></tr>"""
                      for c, mi, m in cities)
@@ -460,7 +507,7 @@ def state_page(s):
     <section class="mx-auto max-w-4xl px-4 py-10 grid md:grid-cols-5 gap-10 items-start">
       <div class="md:col-span-3">
       <p class="text-brass-600 uppercase tracking-wider text-xs font-semibold">Service Area</p>
-      <h1 class="font-display text-4xl md:text-5xl text-navy-900 mt-2 tracking-wide">STAINED GLASS IN {name.upper()}<br/><span class="text-navy-700 text-2xl md:text-3xl">church windows, repair and leaded glass</span></h1>
+      <h1 class="font-display text-4xl md:text-5xl text-navy-900 mt-2 tracking-wide">STAINED GLASS IN {name.upper()}<br/><span class="text-navy-700 text-2xl md:text-3xl">church windows, repair, restoration and leaded glass</span></h1>
       <p class="mt-6 text-lg max-w-prose">{s['lead']}</p>
       <p class="mt-4 max-w-prose">{s['second']}</p>
       </div>
@@ -499,6 +546,7 @@ def state_page(s):
         <p class="mt-5 text-sm"><a href="/churches/" class="text-navy-700 font-semibold hover:underline">More for churches</a></p>
       </div>
     </section>
+    {county_section(s)}
     {faq_block(faqs)}
     <section class="mx-auto max-w-4xl px-4 pb-14 text-sm">
       <h2 class="font-display text-lg text-navy-900 tracking-wide">OTHER STATES WE COVER</h2>
@@ -507,9 +555,9 @@ def state_page(s):
     {cta_band(f"A PROJECT IN {name.upper()}?", "Send photos of the windows and where they are, and we will talk it through.")}
   </main>"""
     meta = {
-        "title": f"Stained Glass Repair and Church Windows in {name}",
-        "description": (f"Church window restoration, stained glass repair and leaded glass in {name}. "
-                        f"Studio {fmt_minutes(near[2])} from {near[0]}. Call {BIZ['phone']}."),
+        "title": f"Church Stained Glass Repair and Restoration in {name}",
+        "description": (f"Church window restoration, stained glass repair and new windows in {name}. "
+                        f"We travel from Buford, GA. Free estimates: {BIZ['phone']}."),
     }
     service_ld = {"@context": "https://schema.org", "@type": "Service", "name": f"Stained glass repair and church windows in {name}",
                   "provider": {"@id": f"{SITE}/#business"}, "areaServed": {"@type": "State", "name": name}, "url": SITE + route}
@@ -984,7 +1032,7 @@ def main():
     sitemap = []
     page_photos = {}
     for route, meta, head, body in pages:
-        scripts = [js_map[s] for s in meta.get("scripts", [])]
+        scripts = [js_map[s] for s in ["/js/site.js", *meta.get("scripts", [])]]
         photos = list(dict.fromkeys(m.group(2) for m in IMG_RE.finditer(body)))
         body = pictures(body, dims, first_eager=True)
         doc = page_html(route, meta, head, body, css, scripts, photos[0] if photos else None)

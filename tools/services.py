@@ -163,7 +163,7 @@ PAGES = {
             "Most stained glass lamp shades are made of small pieces wrapped in copper foil and soldered together. A broken piece can usually be replaced without rebuilding the shade.",
             "One customer had us replace a broken panel in a lamp their mother had made.",
         ],
-        "photo": ("residential-bathroom-three-panels", "Three stained glass panels of potted plants, made with small shaped pieces"),
+        "photo": ("residential-double-door-entry", "Front doors with arched stained glass panels, and a hanging lamp with a colored glass shade above them"),
         "list_title": "WHAT GOES WRONG WITH A SHADE",
         "list": ["Cracked or missing pieces", "Solder lines that have split", "A rim that has come loose", "A shade that has dropped or bent out of shape"],
         "side_title": "WHAT TO SEND US",

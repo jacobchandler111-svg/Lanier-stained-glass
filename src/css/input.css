@@ -344,3 +344,6 @@ body.lsg-no-scroll {
   .lsg-lightbox-prev { left: 1.25rem; }
   .lsg-lightbox-next { right: 1.25rem; }
 }
+
+/* This window is tall with its round scene near the top, so wide crops must not center on it. */
+img[src*="historic-arched-julia-brown"] { object-position: 50% 27%; }
