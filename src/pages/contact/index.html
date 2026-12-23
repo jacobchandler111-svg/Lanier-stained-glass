@@ -54,15 +54,18 @@
         <p class="mt-8 font-script italic text-navy-700">"Trust in the Lord with all thine heart..." Proverbs 3:5-6</p>
       </aside>
 
-      <!-- RIGHT: Netlify form -->
       <div class="md:col-span-3">
+        <!--form-->
         <h2 class="font-display text-2xl text-navy-900 tracking-wide">SEND A MESSAGE</h2>
         <div class="lsg-leading mt-3"></div>
         <p class="mt-4 text-sm">Have photos? Email them to <a href="mailto:LanierStainedGlass@gmail.com" class="text-navy-700 underline break-all">LanierStainedGlass@gmail.com</a>.</p>
 
-        <form name="contact" method="POST" action="/contact/thanks/" data-netlify="true" netlify-honeypot="lsg-honey" class="mt-6 space-y-4">
-          <input type="hidden" name="form-name" value="contact" />
-          <div class="lsg-honey" aria-hidden="true"><label>Leave this empty <input type="text" name="lsg-honey" tabindex="-1" autocomplete="off" /></label></div>
+        <form id="lsg-contact" method="POST" action="https://api.web3forms.com/submit" class="mt-6 space-y-4">
+          <input type="hidden" name="access_key" value="{{FORM_KEY}}" />
+          <input type="hidden" name="subject" value="New message from the Lanier Stained Glass website" />
+          <input type="hidden" name="from_name" value="Lanier Stained Glass website" />
+          <input type="hidden" name="redirect" value="https://lanierstainedglass.com/contact/thanks/" />
+          <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" style="display:none" />
 
           <div class="grid sm:grid-cols-2 gap-4">
             <label class="block text-sm">
@@ -99,9 +102,26 @@
             <textarea required name="message" rows="6" class="mt-1 w-full border border-brass-600 rounded px-3 py-2 bg-white text-base" placeholder="What are you hoping to do? Include the town and rough size if you can."></textarea>
           </label>
 
+          <p id="lsg-form-error" role="alert" hidden class="border border-brass-600 bg-white rounded p-3 text-sm">Your message did not go through. Please call <a href="tel:+16787761325" class="text-navy-700 underline">(678) 776-1325</a> or email <a href="mailto:LanierStainedGlass@gmail.com" class="text-navy-700 underline break-all">LanierStainedGlass@gmail.com</a>.</p>
           <button type="submit" class="bg-amber-500 text-navy-900 font-semibold px-6 py-3 rounded hover:bg-marigold-400 transition">Send Message</button>
           <p class="text-xs text-lead-900/75">By sending, you consent to us replying by phone or email.</p>
         </form>
+        <!--/form-->
+        <!--no-form-->
+        <h2 class="font-display text-2xl text-navy-900 tracking-wide">START WITH A PHOTO</h2>
+        <div class="lsg-leading mt-3"></div>
+        <p class="mt-4">Email is the easiest way to begin, because you can attach pictures.</p>
+        <ul class="mt-4 list-disc pl-5 space-y-2">
+          <li>A photo of the whole window, and a close-up of any damage</li>
+          <li>Rough width and height</li>
+          <li>The town, and the church's name if it is for a church</li>
+          <li>The number to call you back on</li>
+        </ul>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href="mailto:LanierStainedGlass@gmail.com?subject=Stained%20glass%20project&amp;body=Name%3A%0APhone%3A%0ATown%3A%0AWhat%20I%20need%3A%0ARough%20size%3A%0A%0A(Attach%20photos%20if%20you%20have%20them.)" class="bg-amber-500 text-navy-900 font-semibold px-6 py-3 rounded hover:bg-marigold-400 transition">Email Us</a>
+          <a href="tel:+16787761325" class="border border-navy-700 text-navy-700 font-semibold px-6 py-3 rounded hover:bg-navy-900/5 transition">Call (678) 776-1325</a>
+        </div>
+        <!--/no-form-->
       </div>
     </section>
   </main>

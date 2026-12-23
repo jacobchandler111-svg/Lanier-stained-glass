@@ -42,6 +42,23 @@ When you replace a photo, give it a new file name. Browsers keep the old one for
 
 Facts only. No prices, turnaround times, warranties or past jobs that Ricky has not confirmed. The data files say where each fact came from. The grant dates in `tools/churches.py` go out of date every year.
 
-## Hosting
+## Hosting: Cloudflare
 
-`netlify.toml` publishes `public/`. The contact form uses Netlify Forms: turn on form detection in the Netlify dashboard, add an email notification, and send a test message after the first deploy. On any other host the form needs a different service.
+The site runs on Cloudflare Workers static assets, set up in `wrangler.jsonc`. Headers and redirects are in `public/_headers` and `public/_redirects`, written by the build.
+
+```sh
+npx wrangler@4 dev      # preview the way Cloudflare serves it
+npx wrangler@4 deploy   # publish; ask Jacob first
+```
+
+GitHub is a backup only. Pushing does not publish anything on Cloudflare.
+
+## Contact form
+
+The form uses Web3Forms, which emails each message to the address the key was made for.
+
+1. Ricky makes a free key at web3forms.com with the business Gmail address.
+2. Put the key in `FORM_KEY` in `tools/build.py` and build.
+3. After deploying, send a test message and check that it arrives.
+
+Until there is a key, the contact page shows email and call buttons instead of the form.

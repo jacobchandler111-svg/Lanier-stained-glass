@@ -1,4 +1,0 @@
-# The finished site is committed in public/ (made by `python tools/build.py`), so there is no build command.
-# Headers and redirects are in public/_headers and public/_redirects.
-[build]
-  publish = "public"

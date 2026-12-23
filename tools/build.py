@@ -7,7 +7,7 @@ turn photos into resized WebP + JPEG with <picture> markup, compile Tailwind (in
 then write sitemap.xml, robots.txt, _headers, _redirects and 404.html.
 
 Page sources live in src/pages/<route>/index.html:
-    <!--meta {json: title, description, og_title, og_description, noindex, scripts} -->
+    <!--meta {json: title, description, og_title, og_description, noindex, draft, scripts} -->
     <script type="application/ld+json">...</script>   (page-specific schema, optional)
     <!--/head-->
     <main id="main">...</main>
@@ -34,6 +34,11 @@ from services import PAGES as SERVICE_PAGES  # noqa: E402
 
 SITE = "https://lanierstainedglass.com"  # change here only; page sources are rewritten to match
 SOURCE_SITE = "https://lanierstainedglass.com"  # the address written in src/pages
+WORKER = "lanier-stained-glass"  # must match "name" in wrangler.jsonc
+
+# Web3Forms access key for Ricky's inbox (public by design: it can only send to that inbox).
+# While this is empty the contact page shows call and email buttons instead of a form that goes nowhere.
+FORM_KEY = ""
 
 BIZ = {
     "name": "Lanier Stained Glass",
@@ -693,6 +698,13 @@ def not_found_page():
 
 # ---------------------------------------------------------------- sources, images, css
 
+def contact_form(body):
+    """Keep the form when there is a key, otherwise keep the call/email block (both are in the page source)."""
+    drop = "no-form" if FORM_KEY else "form"
+    body = re.sub(rf"\s*<!--{drop}-->.*?<!--/{drop}-->", "", body, flags=re.S)
+    return re.sub(r"\s*<!--/?(?:no-)?form-->", "", body).replace("{{FORM_KEY}}", FORM_KEY)
+
+
 def read_source(path):
     text = path.read_text(encoding="utf-8").replace(SOURCE_SITE, SITE)
     m = re.match(r"<!--meta\s*(\{.*?\})\s*-->\s*(.*?)<!--/head-->\s*(.*)", text, re.S)
@@ -830,6 +842,11 @@ def main():
     pages = []
     for path in sorted((SRC / "pages").rglob("index.html")):
         meta, head, body = read_source(path)
+        if meta.get("draft"):
+            continue
+        if route_for(path) == "/contact/":
+            body = contact_form(body)
+            meta["scripts"] = ["/js/contact.js"] if FORM_KEY else []
         pages.append((route_for(path), meta, head, body))
     generated = [hub_page(), churches_page()] + [guide_page(s) for s in GUIDES] + [service_page(s[0]) for s in SERVICES] + [town_page(t) for t in TOWNS] + [state_page(s) for s in STATES] + [not_found_page()]
     gen_routes = {g[0] for g in generated}
@@ -851,7 +868,11 @@ def main():
         + "".join(f"  <url><loc>{SITE}{r}</loc></url>\n" for r in sitemap)
         + "</urlset>\n")
     put(OUT / "robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
-    put(OUT / "_headers", """/*
+    put(OUT / "_headers", f"""# Keep the workers.dev test address out of search engines. The real domain is not affected.
+https://{WORKER}.:sub.workers.dev/*
+  X-Robots-Tag: noindex, nofollow
+
+/*
   X-Frame-Options: SAMEORIGIN
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
@@ -866,7 +887,7 @@ def main():
 /assets/photos/*
   Cache-Control: public, max-age=2592000, must-revalidate
 """)
-    redirect_routes = sorted(r for r in sitemap if r != "/") + ["/contact/thanks/", "/blog/thanks/"]
+    redirect_routes = sorted(r for r in sitemap if r != "/") + ["/contact/thanks/"]
     put(OUT / "_redirects", "".join(f"{r.rstrip('/')} {r} 301\n" for r in redirect_routes))
     for f in OUT.rglob("*"):
         if f.is_file() and f not in written:

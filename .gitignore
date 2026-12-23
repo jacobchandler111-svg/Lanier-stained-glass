@@ -10,8 +10,8 @@ node_modules/
 dist/
 .cache/
 
-# Netlify
-.netlify/
+# Cloudflare
+.wrangler/
 
 # Logs
 *.log

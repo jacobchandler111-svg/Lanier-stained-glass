@@ -1,0 +1,15 @@
+{
+  // Cloudflare Workers static assets. No script and no build command: public/ is served as it is.
+  // Preview:  npx wrangler@4 dev
+  // Deploy:   npx wrangler@4 deploy   (only after Jacob says yes)
+  "name": "lanier-stained-glass",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./public",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  },
+  "workers_dev": true
+  // Once the domain is in this Cloudflare account, add:
+  // "routes": [{ "pattern": "lanierstainedglass.com", "custom_domain": true }]
+}

@@ -1,3 +1,7 @@
+# Keep the workers.dev test address out of search engines. The real domain is not affected.
+https://lanier-stained-glass.:sub.workers.dev/*
+  X-Robots-Tag: noindex, nofollow
+
 /*
   X-Frame-Options: SAMEORIGIN
   X-Content-Type-Options: nosniff

@@ -64,7 +64,7 @@ body { font-feature-settings: "kern", "liga"; }
   width: auto; height: auto; margin: 0; overflow: visible; clip: auto; white-space: normal;
 }
 
-/* Honeypot for Netlify forms — hidden from humans, visible to bots. */
+/* Honeypot field: hidden from people, visible to bots. */
 .lsg-honey { position: absolute; left: -9999px; }
 
 /* Reduce motion for users who prefer it. */
