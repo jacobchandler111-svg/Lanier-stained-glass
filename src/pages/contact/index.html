@@ -1,0 +1,107 @@
+<!--meta
+{
+  "title": "Contact Lanier Stained Glass | Buford, GA",
+  "description": "Get in touch with Lanier Stained Glass in Buford, Georgia. Free estimates for custom design, church restoration, and residential repair. (678) 776-1325.",
+  "og_title": "Contact Lanier Stained Glass",
+  "og_description": "Buford, GA · (678) 776-1325 · LanierStainedGlass@gmail.com"
+}
+-->
+<script type="application/ld+json">
+  {
+    "@context":"https://schema.org","@type":"ContactPage",
+    "url":"https://lanierstainedglass.com/contact/",
+    "mainEntity":{"@id":"https://lanierstainedglass.com/#business"},
+    "breadcrumb":{"@type":"BreadcrumbList","itemListElement":[
+      {"@type":"ListItem","position":1,"name":"Home","item":"https://lanierstainedglass.com/"},
+      {"@type":"ListItem","position":2,"name":"Contact","item":"https://lanierstainedglass.com/contact/"}
+    ]}
+  }
+  </script>
+<!--/head-->
+<main id="main">
+    <section class="relative bg-navy-900 text-white overflow-hidden">
+      <div class="absolute inset-0 lsg-glasslight opacity-90"></div>
+      <div class="relative mx-auto max-w-4xl px-4 py-16">
+        <p class="text-ice-300 uppercase tracking-[0.25em] text-xs font-semibold font-display">Get in Touch</p>
+        <h1 class="font-display text-4xl md:text-5xl mt-4 leading-tight tracking-wide">CONTACT</h1>
+        <p class="mt-4 max-w-2xl text-ice-300">Tell us about your project: a custom panel, a sanctuary window or a repair. Estimates are free.</p>
+      </div>
+    </section>
+
+    <section class="mx-auto max-w-5xl px-4 py-16 grid md:grid-cols-5 gap-12">
+      <!-- LEFT: static contact info -->
+      <aside class="md:col-span-2">
+        <h2 class="font-display text-2xl text-navy-900 tracking-wide">REACH US</h2>
+        <div class="lsg-leading mt-3"></div>
+        <dl class="mt-6 space-y-5 text-sm">
+          <div>
+            <dt class="text-brass-600 uppercase tracking-wider text-xs font-semibold">Phone</dt>
+            <dd class="mt-1"><a href="tel:+16787761325" class="font-display text-navy-900 text-xl hover:text-navy-700">(678) 776-1325</a></dd>
+          </div>
+          <div>
+            <dt class="text-brass-600 uppercase tracking-wider text-xs font-semibold">Email</dt>
+            <dd class="mt-1"><a href="mailto:LanierStainedGlass@gmail.com" class="text-navy-700 hover:underline break-all">LanierStainedGlass@gmail.com</a></dd>
+          </div>
+          <div>
+            <dt class="text-brass-600 uppercase tracking-wider text-xs font-semibold">Studio</dt>
+            <dd class="mt-1">5221 Palmero Ct<br/>Buford, GA 30518<br/><span class="text-lead-900/75">By appointment</span></dd>
+          </div>
+          <div>
+            <dt class="text-brass-600 uppercase tracking-wider text-xs font-semibold">Service Area</dt>
+            <dd class="mt-1">Within about an eight-hour drive of Buford: Georgia, Tennessee, South Carolina, North Carolina, Alabama and Florida. <a href="/locations/" class="text-navy-700 underline">See the service area</a>.</dd>
+          </div>
+        </dl>
+        <p class="mt-8 font-script italic text-navy-700">"Trust in the Lord with all thine heart..." Proverbs 3:5-6</p>
+      </aside>
+
+      <!-- RIGHT: Netlify form -->
+      <div class="md:col-span-3">
+        <h2 class="font-display text-2xl text-navy-900 tracking-wide">SEND A MESSAGE</h2>
+        <div class="lsg-leading mt-3"></div>
+        <p class="mt-4 text-sm">Have photos? Email them to <a href="mailto:LanierStainedGlass@gmail.com" class="text-navy-700 underline break-all">LanierStainedGlass@gmail.com</a>.</p>
+
+        <form name="contact" method="POST" action="/contact/thanks/" data-netlify="true" netlify-honeypot="lsg-honey" class="mt-6 space-y-4">
+          <input type="hidden" name="form-name" value="contact" />
+          <div class="lsg-honey" aria-hidden="true"><label>Leave this empty <input type="text" name="lsg-honey" tabindex="-1" autocomplete="off" /></label></div>
+
+          <div class="grid sm:grid-cols-2 gap-4">
+            <label class="block text-sm">
+              <span class="text-navy-900 font-semibold">Name</span>
+              <input required name="name" type="text" autocomplete="name" class="mt-1 w-full border border-brass-600 rounded px-3 py-2 bg-white text-base" />
+            </label>
+            <label class="block text-sm">
+              <span class="text-navy-900 font-semibold">Email</span>
+              <input required name="email" type="email" autocomplete="email" class="mt-1 w-full border border-brass-600 rounded px-3 py-2 bg-white text-base" />
+            </label>
+          </div>
+
+          <label class="block text-sm">
+            <span class="text-navy-900 font-semibold">Phone <span class="text-lead-900/70 font-normal">(optional)</span></span>
+            <input name="phone" type="tel" autocomplete="tel" class="mt-1 w-full border border-brass-600 rounded px-3 py-2 bg-white text-base" />
+          </label>
+
+          <label class="block text-sm">
+            <span class="text-navy-900 font-semibold">Project type</span>
+            <select required name="project_type" class="mt-1 w-full border border-brass-600 rounded px-3 py-2 bg-white text-base">
+              <option value="">Choose one</option>
+              <option>Church window repair or restoration</option>
+              <option>New church windows</option>
+              <option>Historic window restoration</option>
+              <option>Custom design</option>
+              <option>Leaded glass door or window</option>
+              <option>Stained glass repair</option>
+              <option>Other</option>
+            </select>
+          </label>
+
+          <label class="block text-sm">
+            <span class="text-navy-900 font-semibold">Tell us about the project</span>
+            <textarea required name="message" rows="6" class="mt-1 w-full border border-brass-600 rounded px-3 py-2 bg-white text-base" placeholder="What are you hoping to do? Include the town and rough size if you can."></textarea>
+          </label>
+
+          <button type="submit" class="bg-amber-500 text-navy-900 font-semibold px-6 py-3 rounded hover:bg-marigold-400 transition">Send Message</button>
+          <p class="text-xs text-lead-900/75">By sending, you consent to us replying by phone or email.</p>
+        </form>
+      </div>
+    </section>
+  </main>

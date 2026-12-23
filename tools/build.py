@@ -1,0 +1,878 @@
+"""Build the Lanier Stained Glass site into public/.
+
+    python tools/build.py
+
+Steps: generate location, service and church pages from the data files in tools/, wrap every page in the shared head/header/footer,
+turn photos into resized WebP + JPEG with <picture> markup, compile Tailwind (inlined into each page),
+then write sitemap.xml, robots.txt, _headers, _redirects and 404.html.
+
+Page sources live in src/pages/<route>/index.html:
+    <!--meta {json: title, description, og_title, og_description, noindex, scripts} -->
+    <script type="application/ld+json">...</script>   (page-specific schema, optional)
+    <!--/head-->
+    <main id="main">...</main>
+"""
+import hashlib
+import html
+import json
+import re
+import shutil
+import subprocess
+import sys
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+
+from PIL import Image
+
+ROOT = Path(__file__).resolve().parent.parent
+SRC = ROOT / "src"
+OUT = ROOT / "public"
+sys.path.insert(0, str(ROOT / "tools"))
+from churches import GUIDES, HUB_FAQS  # noqa: E402
+from locations import HOME_NOTE, STATES, TOWNS  # noqa: E402
+from services import PAGES as SERVICE_PAGES  # noqa: E402
+
+SITE = "https://lanierstainedglass.com"  # change here only; page sources are rewritten to match
+SOURCE_SITE = "https://lanierstainedglass.com"  # the address written in src/pages
+
+BIZ = {
+    "name": "Lanier Stained Glass",
+    "owner": "Ricky Dorsey",
+    "phone": "(678) 776-1325",
+    "tel": "+16787761325",
+    "email": "LanierStainedGlass@gmail.com",
+    "street": "5221 Palmero Ct",
+    "city": "Buford",
+    "state": "GA",
+    "zip": "30518",
+    "lat": 34.1348974,
+    "lng": -83.9618229,
+    "maps": "https://maps.google.com/?cid=11288703061900469673",
+    "facebook": "https://www.facebook.com/LanierStainedGlass/",
+}
+
+SERVICES = [
+    ("church-restoration", "Church Restoration", "Repair and restoration of church windows across Georgia and the Southeast."),
+    ("new-church-windows", "New Church Windows", "New stained glass for sanctuaries and chapels, from design to installation."),
+    ("historic-window-restoration", "Historic Window Restoration", "Rebuilding old stained and leaded windows that have started to fail."),
+    ("custom-design", "Custom Design", "New windows and panels, worked out with you from design to installation."),
+    ("stained-leaded-glass", "Leaded Glass", "Leaded panels for front doors, sidelights, transoms and windows, in color or clear beveled glass."),
+    ("residential-repair", "Stained Glass Repair", "Cracked glass, sagging lead and broken solder in doors, windows and lamps."),
+]
+SERVICE_BY_SLUG = {s[0]: s for s in SERVICES}
+
+NAV = [("/about/", "About"), ("/churches/", "Churches"), ("/services/", "Services"), ("/locations/", "Service Area"),
+       ("/gallery/", "Gallery"), ("/contact/", "Contact")]
+
+PHOTO_WIDTHS = (600, 1000, 1600)
+PHOTO_SETTINGS = "max1600 jpg80 webp76m6 " + repr(PHOTO_WIDTHS)  # change this text if the encoding below changes
+
+
+def esc(s):
+    return html.escape(s, quote=True)
+
+
+def fmt_minutes(m):
+    if m < 55:
+        return f"about {int(round(m / 5.0) * 5)} minutes"
+    if m < 75:
+        return "about an hour"
+    half_hours = round(m / 30.0)
+    h, half = divmod(half_hours, 2)
+    if half_hours == 3:
+        return "about an hour and a half"
+    word = {1: "one", 2: "two", 3: "three", 4: "four", 5: "five", 6: "six", 7: "seven", 8: "eight", 9: "nine"}
+    if half:
+        return f"about {word[h]} and a half hours"
+    return f"about {word[h]} hour{'s' if h != 1 else ''}"
+
+
+def short_hours(m):
+    """Compact form for tables: 45 min, 1 hr, 2.5 hrs."""
+    if m < 55:
+        return f"{int(round(m / 5.0) * 5)} min"
+    if m < 75:
+        return "1 hr"
+    hh = round(m / 30.0) / 2
+    return f"{hh:g} hrs"
+
+
+# ---------------------------------------------------------------- schema
+
+def business_schema():
+    area = [{"@type": "State", "name": s["name"]} for s in STATES]
+    area += [{"@type": "City", "name": f"{t['name']}, GA"} for t in TOWNS]
+    return {
+        "@context": "https://schema.org",
+        "@type": "ProfessionalService",
+        "@id": f"{SITE}/#business",
+        "name": BIZ["name"],
+        "url": f"{SITE}/",
+        "image": f"{SITE}/assets/og-default.jpg",
+        "logo": f"{SITE}/assets/favicon.svg",
+        "telephone": BIZ["tel"],
+        "email": BIZ["email"],
+        "address": {"@type": "PostalAddress", "streetAddress": BIZ["street"], "addressLocality": BIZ["city"],
+                    "addressRegion": BIZ["state"], "postalCode": BIZ["zip"], "addressCountry": "US"},
+        "geo": {"@type": "GeoCoordinates", "latitude": BIZ["lat"], "longitude": BIZ["lng"]},
+        "hasMap": BIZ["maps"],
+        "areaServed": area,
+        "sameAs": [BIZ["facebook"]],
+        "knowsAbout": ["Stained glass design", "Stained glass repair", "Church stained glass restoration",
+                       "Historic window restoration", "Leaded glass"],
+        "hasOfferCatalog": {
+            "@type": "OfferCatalog", "name": "Services",
+            "itemListElement": [
+                {"@type": "Offer", "itemOffered": {"@type": "Service", "name": n, "description": d,
+                                                    "url": f"{SITE}/services/{slug}/"}}
+                for slug, n, d in SERVICES
+            ],
+        },
+    }
+
+
+def ld(obj):
+    return '<script type="application/ld+json">' + json.dumps(obj, ensure_ascii=False, separators=(",", ":")) + "</script>"
+
+
+def breadcrumb(items):
+    return {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": i + 1, "name": name, "item": SITE + path} for i, (name, path) in enumerate(items)]}
+
+
+def faq_schema(faqs):
+    return {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": re.sub(r"<[^>]+>", "", a)}}
+        for q, a in faqs]}
+
+
+# ---------------------------------------------------------------- layout
+
+def header(route):
+    def link(href, label, mobile=False):
+        active = route == href or (href != "/" and route.startswith(href))
+        cur = ' aria-current="page"' if route == href else (' aria-current="true"' if active else "")
+        if mobile:
+            return f'<a href="{href}"{cur} class="px-2 py-3 rounded hover:bg-navy-900/5">{label}</a>'
+        return f'<a href="{href}"{cur} class="py-2 hover:text-navy-700{" text-navy-700 underline underline-offset-4" if active else ""}">{label}</a>'
+
+    desktop = "\n          ".join(link(h, l) for h, l in NAV)
+    mobile = "\n            ".join(link(h, l, True) for h, l in NAV)
+    return f"""<a href="#main" class="lsg-skip sr-only">Skip to content</a>
+  <header class="border-b border-brass-600/30 bg-parchment-50/95 backdrop-blur sticky top-0 z-40">
+    <div class="mx-auto max-w-6xl px-4 py-3">
+      <div class="flex items-center justify-between gap-4">
+        <a href="/" class="font-display text-xl md:text-2xl text-navy-900 leading-none tracking-wide py-2">
+          LANIER <span class="text-navy-700">STAINED GLASS</span>
+        </a>
+        <nav aria-label="Primary" class="hidden lg:flex gap-6 text-sm font-medium">
+          {desktop}
+        </nav>
+        <a href="tel:{BIZ['tel']}" class="hidden lg:inline-block whitespace-nowrap bg-navy-700 text-white text-sm font-semibold px-4 py-2 rounded hover:bg-cobalt-500 transition">{BIZ['phone']}</a>
+        <details class="lg:hidden relative">
+          <summary class="list-none cursor-pointer p-3 -m-2" aria-label="Open menu">
+            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-navy-900" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </summary>
+          <nav aria-label="Mobile" class="absolute right-0 mt-3 w-60 bg-parchment-50 border border-brass-600/40 rounded shadow-lg p-3 text-base font-medium flex flex-col gap-1">
+            {mobile}
+            <a href="tel:{BIZ['tel']}" class="mt-2 bg-navy-700 text-white text-center px-3 py-3 rounded hover:bg-cobalt-500">{BIZ['phone']}</a>
+          </nav>
+        </details>
+      </div>
+    </div>
+  </header>"""
+
+
+def footer():
+    towns = "\n".join(f'<li><a href="/locations/{t["slug"]}/" class="inline-block py-1 hover:text-white">{t["name"]}, GA</a></li>' for t in TOWNS)
+    states = "\n".join(f'<li><a href="/locations/{s["slug"]}/" class="inline-block py-1 hover:text-white">{s["name"]}</a></li>' for s in STATES)
+    services = "\n".join(f'<li><a href="/services/{slug}/" class="inline-block py-1 hover:text-white">{n}</a></li>' for slug, n, _ in SERVICES)
+    guides = "\n".join(f'<li><a href="/churches/{slug}/" class="inline-block py-1 hover:text-white">{g["card"][0]}</a></li>' for slug, g in GUIDES.items())
+    return f"""<footer class="bg-navy-900 text-ice-300 border-t border-white/10">
+    <div class="mx-auto max-w-6xl grid sm:grid-cols-2 lg:grid-cols-4 gap-8 px-4 py-12 text-sm">
+      <div>
+        <p class="font-display text-xl text-white tracking-wide">LANIER STAINED GLASS</p>
+        <p class="mt-2 italic font-script text-base">"Trust in the Lord with all thine heart..." Proverbs 3:5-6</p>
+        <p class="mt-3">{BIZ['street']}<br/>{BIZ['city']}, {BIZ['state']} {BIZ['zip']}</p>
+        <p class="mt-3"><a href="tel:{BIZ['tel']}" class="inline-block py-1 hover:text-white">{BIZ['phone']}</a><br/>
+        <a href="mailto:{BIZ['email']}" class="inline-block py-1 hover:text-white break-all">{BIZ['email']}</a></p>
+      </div>
+      <div>
+        <p class="text-white font-semibold mb-2">Services</p>
+        <ul>{services}</ul>
+        <p class="text-white font-semibold mt-5 mb-2">For Churches</p>
+        <ul>{guides}</ul>
+      </div>
+      <div>
+        <p class="text-white font-semibold mb-2">Near the Studio</p>
+        <ul>{towns}</ul>
+      </div>
+      <div>
+        <p class="text-white font-semibold mb-2">States We Cover</p>
+        <ul>{states}</ul>
+        <p class="mt-3">About an eight-hour drive from Buford. <a href="/locations/" class="underline hover:text-white">Service area</a></p>
+      </div>
+    </div>
+    <div class="border-t border-white/10 py-4 px-4 text-center text-xs flex flex-wrap justify-center gap-x-6 gap-y-2">
+      <span>&copy; Lanier Stained Glass</span>
+      <a href="/gallery/" class="inline-block py-1 hover:text-white">Gallery</a>
+      <a href="/contact/" class="inline-block py-1 hover:text-white">Contact</a>
+    </div>
+  </footer>"""
+
+
+def page_html(route, meta, head_extra, main, css, scripts):
+    title = meta["title"]
+    desc = meta["description"]
+    og_t = meta.get("og_title") or title
+    og_d = meta.get("og_description") or desc
+    robots = '\n  <meta name="robots" content="noindex" />' if meta.get("noindex") else ""
+    script_tags = "".join(f'\n  <script src="{s}" defer></script>' for s in scripts)
+    return f"""<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title}</title>
+  <meta name="description" content="{desc}" />
+  <link rel="canonical" href="{SITE}{route}" />{robots}
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+  <meta name="theme-color" content="#0F2A4A" />
+  <meta property="og:title" content="{og_t}" />
+  <meta property="og:description" content="{og_d}" />
+  <meta property="og:image" content="{SITE}/assets/og-default.jpg" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:url" content="{SITE}{route}" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preload" href="/assets/fonts/cinzel-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <style>{css}</style>
+  {ld(business_schema())}
+  {head_extra}
+</head>
+<body class="bg-parchment-50 text-lead-900 font-body antialiased">
+  {header(route)}
+
+  {main}
+
+  {footer()}{script_tags}
+</body>
+</html>
+"""
+
+
+# ---------------------------------------------------------------- generated pages
+
+def cta_band(heading, text, button="Send a Message"):
+    return f"""<section class="bg-navy-900 text-white">
+      <div class="mx-auto max-w-3xl px-4 py-16 text-center">
+        <h2 class="font-display text-3xl tracking-wide">{heading}</h2>
+        <p class="mt-4 text-ice-300">{text}</p>
+        <div class="mt-6 flex flex-wrap justify-center gap-4">
+          <a href="tel:{BIZ['tel']}" class="bg-amber-500 text-navy-900 font-semibold px-6 py-3 rounded hover:bg-marigold-400 transition">Call {BIZ['phone']}</a>
+          <a href="/contact/" class="border border-ice-300 text-white px-6 py-3 rounded hover:bg-white/10 transition">{button}</a>
+        </div>
+      </div>
+    </section>"""
+
+
+def faq_block(faqs):
+    items = "\n".join(
+        f"""<details class="border border-brass-600/30 bg-white rounded p-4">
+          <summary class="font-semibold text-navy-900 cursor-pointer">{esc(q)}</summary>
+          <p class="mt-3 text-sm">{a}</p>
+        </details>""" for q, a in faqs)
+    return f"""<section class="mx-auto max-w-4xl px-4 py-14">
+      <h2 class="font-display text-2xl text-navy-900 tracking-wide">COMMON QUESTIONS</h2>
+      <div class="lsg-leading mt-3"></div>
+      <div class="mt-6 space-y-3">{items}</div>
+    </section>"""
+
+
+def service_cards(order):
+    rest = [s for s in SERVICES if s[0] not in order]
+    first = [SERVICE_BY_SLUG[s] for s in order]
+    big = "\n".join(f"""<a href="/services/{slug}/" class="group border border-brass-600/30 bg-white p-5 rounded hover:border-navy-700 hover:shadow-md transition">
+          <h3 class="font-display text-lg text-navy-900 tracking-wide">{n.upper()}</h3>
+          <p class="mt-2 text-sm">{d}</p>
+          <span class="mt-3 inline-block text-navy-700 text-sm font-semibold group-hover:underline">Learn more</span>
+        </a>""" for slug, n, d in first)
+    small = " · ".join(f'<a href="/services/{slug}/" class="text-navy-700 font-semibold hover:underline">{n}</a>' for slug, n, _ in rest)
+    return f"""<div class="mt-8 grid md:grid-cols-3 gap-5">{big}</div>
+      <p class="mt-5 text-sm">Also: {small}</p>"""
+
+
+TOWN_PHOTOS = {
+    "buford-ga": ("residential-double-door-entry", "Leaded glass double entry doors"),
+    "flowery-branch-ga": ("residential-bathroom-arched-tub", "Arched leaded glass window over a bathtub"),
+    "sugar-hill-ga": ("leaded-clear-arched-diamond", "Clear leaded glass arched window with a diamond pattern"),
+    "suwanee-ga": ("custom-geometric-circles", "Custom stained glass panel with a geometric circle design"),
+    "gainesville-ga": ("church-sanctuary-arched-pair", "Pair of arched stained glass windows in a church sanctuary"),
+    "lawrenceville-ga": ("residential-arched-diamond-entry", "Arched leaded glass entry window with a diamond pattern"),
+    "atlanta-ga": ("church-gothic-sanctuary-finished", "Finished gothic stained glass windows in a sanctuary"),
+}
+
+
+def paragraphs(items):
+    return "".join(f'<p class="mt-4">{x}</p>' for x in items)
+
+
+def focus_section(item):
+    return f"""<section class="mx-auto max-w-4xl px-4 py-12">
+      <h2 class="font-display text-2xl text-navy-900 tracking-wide">{item['focus_title']}</h2>
+      <div class="lsg-leading mt-3"></div>
+      <div class="max-w-prose">{paragraphs(item['focus'])}</div>
+    </section>"""
+
+
+def town_page(t):
+    name, route = t["name"], f"/locations/{t['slug']}/"
+    others = [x for x in TOWNS if x["slug"] != t["slug"]]
+    if t.get("home"):
+        trip = "Our studio is here"
+        trip_detail = f"{BIZ['street']}, {BIZ['city']}, GA {BIZ['zip']}."
+    else:
+        trip = fmt_minutes(t["minutes"]).capitalize() + " from the studio"
+        trip_detail = f"{t['miles']:g} miles via {t['route']}, from {BIZ['street']} in Buford."
+    faqs = t["faqs"]
+    photo, alt = TOWN_PHOTOS[t["slug"]]
+    nearby = " · ".join(f'<a href="/locations/{x["slug"]}/" class="text-navy-700 hover:underline">{x["name"]}</a>' for x in others)
+    main = f"""<main id="main">
+    <nav aria-label="Breadcrumb" class="mx-auto max-w-4xl px-4 pt-6 text-xs text-navy-700">
+      <a href="/" class="inline-block py-1.5 hover:underline">Home</a> · <a href="/locations/" class="inline-block py-1.5 hover:underline">Service Area</a> · <span>{name}, GA</span>
+    </nav>
+    <section class="mx-auto max-w-4xl px-4 py-10 grid md:grid-cols-5 gap-10 items-start">
+      <div class="md:col-span-3">
+        <p class="text-brass-600 uppercase tracking-wider text-xs font-semibold">Service Area</p>
+        <h1 class="font-display text-4xl md:text-5xl text-navy-900 mt-2 tracking-wide">{t['h1']}<br/><span class="text-navy-700 text-3xl md:text-4xl">in {name}, Georgia</span></h1>
+        <p class="mt-6 text-lg">{t['note']}</p>
+        <div class="mt-6 border border-brass-600/40 bg-white p-5 rounded">
+          <p class="text-brass-600 uppercase tracking-wider text-xs font-semibold">{trip}</p>
+          <p class="mt-1 text-sm">{trip_detail}</p>
+          <p class="mt-2 text-sm"><a href="{BIZ['maps']}" class="text-navy-700 font-semibold hover:underline">Open in Google Maps</a></p>
+        </div>
+      </div>
+      <figure class="md:col-span-2">
+        <img src="/assets/photos/{photo}.jpg" alt="{alt}" class="w-full rounded shadow-xl" style="aspect-ratio:4/5;object-fit:cover;" data-sizes="(min-width: 768px) 320px, 100vw" />
+        <figcaption class="mt-2 text-xs text-lead-900/70">Work by Lanier Stained Glass</figcaption>
+      </figure>
+    </section>
+    {focus_section(t)}
+    <section class="bg-white border-y border-brass-600/30">
+      <div class="mx-auto max-w-4xl px-4 py-12">
+        <h2 class="font-display text-2xl text-navy-900 tracking-wide">WHAT WE DO</h2>
+        <div class="lsg-leading mt-3"></div>
+        {service_cards(t['feature'])}
+      </div>
+    </section>
+    {faq_block(faqs)}
+    <section class="mx-auto max-w-4xl px-4 pb-14 text-sm">
+      <h2 class="font-display text-lg text-navy-900 tracking-wide">NEARBY</h2>
+      <p class="mt-2">{nearby} · <a href="/locations/georgia/" class="text-navy-700 hover:underline">All of Georgia</a></p>
+    </section>
+    {cta_band("START WITH A PHOTO", f"Tell us about the window in {name}. A photo and a rough size are a good start.")}
+  </main>"""
+    meta = {
+        "title": t["title"],
+        "description": f"{t['summary']} " + (f"Call {BIZ['phone']}." if t.get("home") else f"Studio {fmt_minutes(t['minutes'])} away in Buford. Call {BIZ['phone']}."),
+    }
+    service_ld = {"@context": "https://schema.org", "@type": "Service", "name": f"Stained glass services in {name}, GA",
+                  "provider": {"@id": f"{SITE}/#business"}, "areaServed": {"@type": "City", "name": f"{name}, GA"},
+                  "url": SITE + route}
+    head = "\n  ".join([ld(breadcrumb([("Home", "/"), ("Service Area", "/locations/"), (f"{name}, GA", route)])),
+                        ld(service_ld), ld(faq_schema(faqs))])
+    return route, meta, head, main
+
+
+STATE_PHOTOS = {
+    "georgia": ("church-paired-rose-medallion", "Pair of stained glass windows with round cross medallions"),
+    "tennessee": ("church-cross-sunrise-closeup", "Stained glass window of a white cross with sun rays in red, gold and green"),
+    "south-carolina": ("church-arched-cross-crown", "Arched stained glass window with a crown medallion"),
+    "north-carolina": ("church-arched-medallion", "Tall arched stained glass window with a round scene of Christ"),
+    "alabama": ("church-paired-arched-red", "Pair of arched church windows with red and blue borders"),
+    "florida": ("church-gothic-cathedral-cross", "Blue gothic-arched stained glass window with a white cross"),
+}
+
+
+def state_page(s):
+    name, route = s["name"], f"/locations/{s['slug']}/"
+    cities = s["cities"]
+    near = cities[0]
+    photo, alt = STATE_PHOTOS[s["slug"]]
+    rows = "\n".join(f"""<tr class="border-t border-brass-600/20"><td class="py-2 pr-4">{c}, {s['abbr']}</td><td class="py-2 pr-4 text-right">{mi}</td><td class="py-2 text-right">{short_hours(m)}</td></tr>"""
+                     for c, mi, m in cities)
+    home = ('We also make <a class="text-navy-700 underline" href="/services/stained-leaded-glass/">leaded glass</a> and do <a class="text-navy-700 underline" href="/services/residential-repair/">repairs</a> for homes.'
+            if s["slug"] == "georgia" else HOME_NOTE)
+    projects = ""
+    if s.get("projects"):
+        projects = f"""<section class="bg-white border-y border-brass-600/30">
+      <div class="mx-auto max-w-4xl px-4 py-12 grid md:grid-cols-2 gap-10 items-center">
+        <figure><img src="/assets/photos/historic-arched-julia-brown.jpg" alt="Arched stained glass window with a round medallion and a memorial inscription" class="w-full rounded shadow-xl" style="aspect-ratio:4/5;object-fit:cover;" loading="lazy" data-sizes="(min-width: 768px) 420px, 100vw" /><figcaption class="mt-2 text-xs text-lead-900/70">A church window from our gallery</figcaption></figure>
+        <div>
+          <p class="text-brass-600 uppercase tracking-wider text-xs font-semibold">Georgia Work</p>
+          <h2 class="font-display text-2xl text-navy-900 tracking-wide mt-2">ROCK SPRINGS CHURCH, ELBERTON</h2>
+          <p class="mt-4">In 2024 we restored the historic stained glass windows of Rock Springs Church in Elberton, a sanctuary built in the early 1900s.</p>
+          <a href="/gallery/rock-springs-church/" class="mt-4 inline-block text-navy-700 font-semibold hover:underline">See the Rock Springs project</a>
+          <p class="mt-6 text-sm">Near the studio: {" · ".join(f'<a href="/locations/{t["slug"]}/" class="text-navy-700 hover:underline">{t["name"]}</a>' for t in TOWNS)}</p>
+        </div>
+      </div>
+    </section>"""
+    others = " · ".join(f'<a href="/locations/{x["slug"]}/" class="text-navy-700 hover:underline">{x["name"]}</a>' for x in STATES if x["slug"] != s["slug"])
+    faqs = s["faqs"]
+    main = f"""<main id="main">
+    <nav aria-label="Breadcrumb" class="mx-auto max-w-4xl px-4 pt-6 text-xs text-navy-700">
+      <a href="/" class="inline-block py-1.5 hover:underline">Home</a> · <a href="/locations/" class="inline-block py-1.5 hover:underline">Service Area</a> · <span>{name}</span>
+    </nav>
+    <section class="mx-auto max-w-4xl px-4 py-10 grid md:grid-cols-5 gap-10 items-start">
+      <div class="md:col-span-3">
+      <p class="text-brass-600 uppercase tracking-wider text-xs font-semibold">Service Area</p>
+      <h1 class="font-display text-4xl md:text-5xl text-navy-900 mt-2 tracking-wide">CHURCH STAINED GLASS<br/><span class="text-navy-700 text-3xl md:text-4xl">in {name}</span></h1>
+      <p class="mt-6 text-lg max-w-prose">{s['lead']}</p>
+      <p class="mt-4 max-w-prose">{s['second']}</p>
+      </div>
+      <figure class="md:col-span-2">
+        <img src="/assets/photos/{photo}.jpg" alt="{alt}" class="w-full rounded shadow-xl" style="aspect-ratio:4/5;object-fit:cover;" data-sizes="(min-width: 768px) 340px, 100vw" />
+        <figcaption class="mt-2 text-xs text-lead-900/70">Work by Lanier Stained Glass</figcaption>
+      </figure>
+    </section>
+    {projects}
+    {focus_section(s)}
+    <section class="mx-auto max-w-4xl px-4 pb-12 grid md:grid-cols-2 gap-10">
+      <div>
+        <h2 class="font-display text-2xl text-navy-900 tracking-wide">DISTANCE FROM BUFORD</h2>
+        <div class="lsg-leading mt-3"></div>
+        <table class="mt-4 w-full text-sm">
+          <caption class="sr-only">Approximate road distance and drive time from our Buford studio to cities in {name}</caption>
+          <thead><tr class="text-left text-xs uppercase tracking-wider text-brass-600"><th scope="col" class="pb-2">City</th><th scope="col" class="pb-2 text-right pr-4">Miles</th><th scope="col" class="pb-2 text-right">Drive</th></tr></thead>
+          <tbody>{rows}</tbody>
+        </table>
+        <p class="mt-3 text-xs text-lead-900/70">Approximate road miles and drive times without heavy traffic.</p>
+      </div>
+      <div>
+        <h2 class="font-display text-2xl text-navy-900 tracking-wide">WHAT WE DO</h2>
+        <div class="lsg-leading mt-3"></div>
+        <ul class="mt-4 space-y-4">
+          {"".join(f'<li><a href="/services/{slug}/" class="font-semibold text-navy-700 hover:underline">{n}</a><br/><span class="text-sm">{d}</span></li>' for slug, n, d in [SERVICE_BY_SLUG[x] for x in ("church-restoration", "new-church-windows", "historic-window-restoration")])}
+        </ul>
+        <p class="mt-5 text-sm">{home}</p>
+      </div>
+    </section>
+    {faq_block(faqs)}
+    <section class="mx-auto max-w-4xl px-4 pb-14 text-sm">
+      <h2 class="font-display text-lg text-navy-900 tracking-wide">OTHER STATES WE COVER</h2>
+      <p class="mt-2">{others}</p>
+    </section>
+    {cta_band(f"A PROJECT IN {name.upper()}?", "Send photos of the windows and where they are, and we will talk it through.")}
+  </main>"""
+    meta = {
+        "title": f"Church Stained Glass in {name} | Lanier Stained Glass",
+        "description": (f"Church stained glass repair, restoration and new windows in {name}. "
+                        f"Studio {fmt_minutes(near[2])} from {near[0]}. Call {BIZ['phone']}."),
+    }
+    service_ld = {"@context": "https://schema.org", "@type": "Service", "name": f"Church stained glass in {name}",
+                  "provider": {"@id": f"{SITE}/#business"}, "areaServed": {"@type": "State", "name": name}, "url": SITE + route}
+    head = "\n  ".join([ld(breadcrumb([("Home", "/"), ("Service Area", "/locations/"), (name, route)])),
+                        ld(service_ld), ld(faq_schema(faqs))])
+    return route, meta, head, main
+
+
+def service_page(slug):
+    p = SERVICE_PAGES[slug]
+    name = SERVICE_BY_SLUG[slug][1]
+    route = f"/services/{slug}/"
+    photo, alt = p["photo"]
+    bullets = lambda items: "".join(f'<li class="flex gap-3"><span class="text-brass-600" aria-hidden="true">&#9670;</span><span>{i}</span></li>' for i in items)
+    strip = "\n".join(f'''<img src="/assets/photos/{ph}.jpg" alt="{a}" class="lsg-zoomable w-full rounded shadow-md" style="aspect-ratio:4/5;object-fit:cover;" loading="lazy" data-sizes="(min-width: 640px) 300px, 100vw" />''' for ph, a in p["gallery"])
+    featured = ""
+    if p.get("featured"):
+        featured = """<section class="mx-auto max-w-4xl px-4 pt-14">
+      <a href="/gallery/rock-springs-church/" class="block border border-brass-600/30 bg-white p-6 rounded hover:border-navy-700 transition">
+        <p class="text-brass-600 uppercase tracking-wider text-xs font-semibold">Featured Restoration</p>
+        <h2 class="font-display text-xl text-navy-900 tracking-wide mt-2">ROCK SPRINGS CHURCH, ELBERTON, GA (2024)</h2>
+        <p class="mt-2 text-sm">We restored the stained glass windows of this early-1900s Georgia church.</p>
+        <span class="mt-3 inline-block text-navy-700 text-sm font-semibold">See the project</span>
+      </a>
+    </section>"""
+    related = " · ".join(f'<a href="/services/{x}/" class="text-navy-700 font-semibold hover:underline">{n}</a>' for x, n, _ in SERVICES if x != slug)
+    area = " · ".join(f'<a href="/locations/{s["slug"]}/" class="text-navy-700 hover:underline">{s["name"]}</a>' for s in STATES)
+    main = f"""<main id="main">
+    <nav aria-label="Breadcrumb" class="mx-auto max-w-5xl px-4 pt-6 text-xs text-navy-700">
+      <a href="/" class="inline-block py-1.5 hover:underline">Home</a> · <a href="/services/" class="inline-block py-1.5 hover:underline">Services</a> · <span>{name}</span>
+    </nav>
+    <section class="mx-auto max-w-5xl px-4 py-10 grid md:grid-cols-12 gap-10 items-center">
+      <div class="md:col-span-7">
+        <h1 class="font-display text-4xl md:text-5xl text-navy-900 tracking-wide">{p["h1"][0]}<br/><span class="text-navy-700 text-2xl">{p["h1"][1]}</span></h1>
+        <p class="mt-6 text-lg">{p["intro"][0]}</p>
+        <p class="mt-4">{p["intro"][1]}</p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href="/contact/" class="bg-navy-700 text-white font-semibold px-6 py-3 rounded hover:bg-cobalt-500 transition">Get a Free Estimate</a>
+          <a href="tel:{BIZ["tel"]}" class="border border-navy-700 text-navy-700 font-semibold px-6 py-3 rounded hover:bg-navy-900/5 transition">{BIZ["phone"]}</a>
+        </div>
+      </div>
+      <div class="md:col-span-5">
+        <img src="/assets/photos/{photo}.jpg" alt="{alt}" class="lsg-zoomable w-full rounded shadow-xl" style="aspect-ratio:4/5;object-fit:cover;" data-sizes="(min-width: 768px) 400px, 100vw" />
+      </div>
+    </section>
+    <section class="bg-white border-y border-brass-600/30">
+      <div class="mx-auto max-w-5xl px-4 py-12 grid md:grid-cols-2 gap-10">
+        <div><h2 class="font-display text-2xl text-navy-900 tracking-wide">{p["list_title"]}</h2><ul class="mt-4 space-y-2">{bullets(p["list"])}</ul></div>
+        <div><h2 class="font-display text-2xl text-navy-900 tracking-wide">{p["side_title"]}</h2><ul class="mt-4 space-y-2">{bullets(p["side"])}</ul></div>
+      </div>
+    </section>
+    {featured}
+    <section class="mx-auto max-w-5xl px-4 pt-14">
+      <h2 class="font-display text-2xl text-navy-900 tracking-wide">FROM OUR GALLERY</h2>
+      <div class="lsg-leading mt-3"></div>
+      <div class="mt-6 grid sm:grid-cols-3 gap-5">{strip}</div>
+      <p class="mt-4 text-sm"><a href="/gallery/" class="text-navy-700 font-semibold hover:underline">See all photos</a></p>
+    </section>
+    {faq_block(p["faqs"])}
+    {guide_strip() if "church" in slug or "historic" in slug else ""}
+    <section class="mx-auto max-w-4xl px-4 pb-14 text-sm">
+      <p><strong class="text-navy-900">Other services:</strong> {related}</p>
+      <p class="mt-3"><strong class="text-navy-900">Where we work:</strong> {area}</p>
+    </section>
+    {cta_band(*p["cta"])}
+  </main>"""
+    service_ld = {"@context": "https://schema.org", "@type": "Service", "name": name, "description": SERVICE_BY_SLUG[slug][2],
+                  "provider": {"@id": f"{SITE}/#business"},
+                  "areaServed": [{"@type": "State", "name": s["name"]} for s in STATES], "url": SITE + route}
+    head = "\n  ".join([ld(breadcrumb([("Home", "/"), ("Services", "/services/"), (name, route)])), ld(service_ld), ld(faq_schema(p["faqs"]))])
+    return route, {"title": p["title"], "description": p["description"], "scripts": ["/js/gallery.js"]}, head, main
+
+
+def guide_cards(skip=None):
+    return "\n".join(f"""<a href="/churches/{slug}/" class="group block border border-brass-600/30 bg-white p-5 rounded hover:border-navy-700 hover:shadow-md transition">
+          <h3 class="font-display text-lg text-navy-900 tracking-wide">{g['card'][0].upper()}</h3>
+          <p class="mt-2 text-sm">{g['card'][1]}</p>
+          <span class="mt-3 inline-block text-navy-700 text-sm font-semibold group-hover:underline">Read this</span>
+        </a>""" for slug, g in GUIDES.items() if slug != skip)
+
+
+def guide_strip():
+    return f"""<section class="mx-auto max-w-4xl px-4 pb-12">
+      <h2 class="font-display text-2xl text-navy-900 tracking-wide">HELP FOR CHURCHES</h2>
+      <div class="lsg-leading mt-3"></div>
+      <div class="mt-6 grid md:grid-cols-3 gap-5">{guide_cards()}</div>
+    </section>"""
+
+
+def churches_page():
+    route = "/churches/"
+    work = "\n".join(f"""<a href="/services/{slug}/" class="group block border border-brass-600/30 bg-white rounded overflow-hidden hover:border-navy-700 hover:shadow-md transition">
+          <img src="/assets/photos/{ph}.jpg" alt="{alt}" class="w-full" style="aspect-ratio:4/3;object-fit:cover;" loading="lazy" data-sizes="(min-width: 768px) 320px, 100vw" />
+          <div class="p-5"><h3 class="font-display text-lg text-navy-900 tracking-wide">{title}</h3>
+          <p class="mt-2 text-sm">{text}</p>
+          <span class="mt-3 inline-block text-navy-700 text-sm font-semibold group-hover:underline">Learn more</span></div>
+        </a>""" for slug, title, text, ph, alt in [
+        ("church-restoration", "REPAIR AND RESTORATION", "Cracked glass, bowed panels, worn lead and leaks.", "church-paired-arched-red", "Pair of arched church windows with red and blue borders"),
+        ("new-church-windows", "NEW WINDOWS", "Crosses, symbols, memorial windows and simple color.", "church-cross-sunrise-closeup", "Stained glass window of a white cross with sun rays"),
+        ("historic-window-restoration", "HISTORIC WINDOWS", "Old windows that need to be taken apart and rebuilt.", "church-arched-medallion", "Tall arched stained glass window with a round scene of Christ")])
+    states = " · ".join(f'<a href="/locations/{s["slug"]}/" class="text-navy-700 hover:underline">{s["name"]}</a>' for s in STATES)
+    main = f"""<main id="main">
+    <section class="relative bg-navy-900 text-white overflow-hidden">
+      <div class="absolute inset-0 lsg-glasslight opacity-90"></div>
+      <div class="relative mx-auto max-w-6xl px-4 py-14 md:py-20 grid md:grid-cols-12 gap-10 items-center">
+        <div class="md:col-span-7">
+          <h1 class="font-display text-4xl md:text-5xl leading-tight tracking-wide">STAINED GLASS<br/><span class="text-marigold-400">FOR CHURCHES</span></h1>
+          <p class="mt-6 max-w-xl text-lg text-ice-300">Church windows are a big part of what we do. Ricky Dorsey repairs and restores old ones and makes new ones, for congregations in Georgia and five nearby states.</p>
+          <div class="mt-8 flex flex-wrap gap-3">
+            <a href="/contact/" class="bg-amber-500 text-navy-900 font-semibold px-6 py-3 rounded hover:bg-marigold-400 transition">Get a Free Estimate</a>
+            <a href="/gallery/?cat=church" class="border border-ice-300 text-white px-6 py-3 rounded hover:bg-white/10 transition">See Church Windows</a>
+          </div>
+        </div>
+        <div class="md:col-span-5">
+          <img src="/assets/photos/church-gothic-sanctuary-finished.jpg" alt="Gothic-arched stained glass cross window in a sanctuary" class="w-full rounded shadow-2xl" style="aspect-ratio:4/5;object-fit:cover;" data-sizes="(min-width: 768px) 440px, 100vw" />
+        </div>
+      </div>
+    </section>
+    <section class="mx-auto max-w-5xl px-4 py-14">
+      <h2 class="font-display text-2xl text-navy-900 tracking-wide">WHAT WE DO FOR CHURCHES</h2>
+      <div class="lsg-leading mt-3"></div>
+      <div class="mt-6 grid md:grid-cols-3 gap-5">{work}</div>
+    </section>
+    <section class="bg-white border-y border-brass-600/30">
+      <div class="mx-auto max-w-4xl px-4 py-14">
+        <h2 class="font-display text-2xl text-navy-900 tracking-wide">ROCK SPRINGS CHURCH, ELBERTON, GEORGIA</h2>
+        <p class="mt-4 max-w-prose">We restored the stained glass at Rock Springs Church in 2024. The sanctuary was built in the early 1900s. The church wrote:</p>
+        <blockquote class="lsg-quote mt-6">"A very special thank you to Lanier Stained Glass for their hard work and dedication to their craft. Our windows are beautiful and provide a whole new feel to the sanctuary."</blockquote>
+        <a href="/gallery/rock-springs-church/" class="mt-6 inline-block text-navy-700 font-semibold hover:underline">See the project</a>
+      </div>
+    </section>
+    <div class="pt-14">{guide_strip()}</div>
+    {faq_block(HUB_FAQS)}
+    <section class="mx-auto max-w-4xl px-4 pb-14 text-sm"><p><strong class="text-navy-900">Where we work:</strong> {states}</p></section>
+    {cta_band("TELL US ABOUT YOUR CHURCH", "Send photos of the windows and the town the church is in. Estimates are free.")}
+  </main>"""
+    meta = {"title": "Stained Glass for Churches | Lanier Stained Glass",
+            "description": "Stained glass for churches: repair, restoration and new windows in Georgia, Tennessee, the Carolinas, Alabama and Florida. Free estimates. (678) 776-1325."}
+    head = "\n  ".join([ld(breadcrumb([("Home", "/"), ("Churches", route)])), ld(faq_schema(HUB_FAQS))])
+    return route, meta, head, main
+
+
+def guide_page(slug):
+    g, route = GUIDES[slug], f"/churches/{slug}/"
+    sections = "\n".join(f"""<section class="mt-10"><h2 class="font-display text-xl md:text-2xl text-navy-900 tracking-wide">{h}</h2>
+      <div class="mt-3">{body}</div></section>""" for h, body in g["sections"])
+    sources = "".join(f'<li><a class="text-navy-700 underline" href="{u}" rel="noopener">{esc(n)}</a></li>' for n, u in g["sources"])
+    checked = f'<p class="mt-2">{g["checked"]}</p>' if g.get("checked") else ""
+    main = f"""<main id="main">
+    <nav aria-label="Breadcrumb" class="mx-auto max-w-3xl px-4 pt-6 text-xs text-navy-700">
+      <a href="/" class="inline-block py-1.5 hover:underline">Home</a> · <a href="/churches/" class="inline-block py-1.5 hover:underline">Churches</a> · <span>{g["card"][0]}</span>
+    </nav>
+    <article class="mx-auto max-w-3xl px-4 py-10">
+      <h1 class="font-display text-4xl md:text-5xl text-navy-900 tracking-wide">{g["h1"][0]}<br/><span class="text-navy-700 text-2xl">{g["h1"][1]}</span></h1>
+      <p class="mt-6 text-lg">{g["intro"]}</p>
+      {sections}
+      <div class="mt-12 border-t border-brass-600/30 pt-5 text-sm"><p class="font-semibold text-navy-900">Sources</p><ul class="mt-2 list-disc pl-5 space-y-1">{sources}</ul>{checked}</div>
+    </article>
+    {faq_block(g["faqs"])}
+    <section class="mx-auto max-w-4xl px-4 pb-14">
+      <h2 class="font-display text-xl text-navy-900 tracking-wide">MORE FOR CHURCHES</h2>
+      <div class="mt-5 grid md:grid-cols-2 gap-5">{guide_cards(skip=slug)}</div>
+      <p class="mt-5 text-sm"><a href="/services/church-restoration/" class="text-navy-700 font-semibold hover:underline">Church repair and restoration</a> · <a href="/services/new-church-windows/" class="text-navy-700 font-semibold hover:underline">New church windows</a></p>
+    </section>
+    {cta_band(*g["cta"])}
+  </main>"""
+    head = "\n  ".join([ld(breadcrumb([("Home", "/"), ("Churches", "/churches/"), (g["card"][0], route)])), ld(faq_schema(g["faqs"]))])
+    return route, {"title": g["title"], "description": g["description"]}, head, main
+
+
+def hub_page():
+    route = "/locations/"
+    towns = "\n".join(f"""<a href="/locations/{t['slug']}/" class="block border border-brass-600/30 bg-white p-4 rounded hover:border-navy-700 hover:shadow-md transition">
+          <span class="font-display text-navy-900 tracking-wide">{t['name'].upper()}, GA</span>
+          <span class="block mt-1 text-sm">{'Home studio' if t.get('home') else f"{short_hours(t['minutes'])} · {t['miles']:g} miles"}</span>
+        </a>""" for t in TOWNS)
+    states = "\n".join(f"""<a href="/locations/{s['slug']}/" class="block border border-brass-600/30 bg-white p-5 rounded hover:border-navy-700 hover:shadow-md transition">
+          <span class="font-display text-lg text-navy-900 tracking-wide">{s['name'].upper()}</span>
+          <span class="block mt-1 text-sm">{", ".join(c[0] for c in s['cities'][:4])} and more</span>
+          <span class="block mt-1 text-xs text-lead-900/70">Shortest drive: {s['cities'][0][0]}, about {short_hours(s['cities'][0][2])}</span>
+        </a>""" for s in STATES)
+    main = f"""<main id="main">
+    <nav aria-label="Breadcrumb" class="mx-auto max-w-5xl px-4 pt-6 text-xs text-navy-700">
+      <a href="/" class="inline-block py-1.5 hover:underline">Home</a> · <span>Service Area</span>
+    </nav>
+    <section class="mx-auto max-w-5xl px-4 py-10">
+      <p class="text-brass-600 uppercase tracking-wider text-xs font-semibold">Where We Work</p>
+      <h1 class="font-display text-4xl md:text-5xl text-navy-900 mt-2 tracking-wide">SERVICE AREA</h1>
+      <p class="mt-6 text-lg max-w-prose">Our studio is in Buford, Georgia. From here we take on stained glass work within about an eight-hour drive: all of Georgia, plus Tennessee, South Carolina, North Carolina, Alabama and Florida.</p>
+      <p class="mt-4 max-w-prose">Church and historic window restoration, custom design, leaded glass and repairs. Send a photo and the town, and we will talk through the job.</p>
+    </section>
+    <section class="mx-auto max-w-5xl px-4 pb-12">
+      <h2 class="font-display text-2xl text-navy-900 tracking-wide">NEAR THE STUDIO</h2>
+      <div class="lsg-leading mt-3"></div>
+      <div class="mt-6 grid sm:grid-cols-2 lg:grid-cols-4 gap-4">{towns}</div>
+      <p class="mt-3 text-xs text-lead-900/70">Drive times from Google Maps, from {BIZ['street']}, Buford.</p>
+    </section>
+    <section class="bg-white border-y border-brass-600/30">
+      <div class="mx-auto max-w-5xl px-4 py-12">
+        <h2 class="font-display text-2xl text-navy-900 tracking-wide">STATES WE COVER</h2>
+        <div class="lsg-leading mt-3"></div>
+        <div class="mt-6 grid sm:grid-cols-2 lg:grid-cols-3 gap-4">{states}</div>
+      </div>
+    </section>
+    {cta_band("NOT SURE IF WE COVER YOU?", "Call or send a message with the town and a photo of the window.")}
+  </main>"""
+    meta = {
+        "title": "Service Area | Lanier Stained Glass, Buford GA",
+        "description": "Stained glass repair, custom windows and church restoration within about eight hours of Buford, GA: Georgia and five nearby states.",
+    }
+    head = ld(breadcrumb([("Home", "/"), ("Service Area", route)]))
+    return route, meta, head, main
+
+
+def not_found_page():
+    main = """<main id="main" class="mx-auto max-w-3xl px-4 py-24 text-center">
+    <h1 class="font-display text-4xl text-navy-900 tracking-wide">PAGE NOT FOUND</h1>
+    <p class="mt-4">That page isn't here. Try the <a href="/" class="text-navy-700 underline">home page</a>, our <a href="/services/" class="text-navy-700 underline">services</a>, or <a href="/contact/" class="text-navy-700 underline">get in touch</a>.</p>
+  </main>"""
+    return "/404.html", {"title": "Page Not Found | Lanier Stained Glass", "description": "Page not found.", "noindex": True}, "", main
+
+
+# ---------------------------------------------------------------- sources, images, css
+
+def read_source(path):
+    text = path.read_text(encoding="utf-8").replace(SOURCE_SITE, SITE)
+    m = re.match(r"<!--meta\s*(\{.*?\})\s*-->\s*(.*?)<!--/head-->\s*(.*)", text, re.S)
+    if not m:
+        raise SystemExit(f"bad source: {path}")
+    return json.loads(m.group(1)), m.group(2).strip(), m.group(3).strip()
+
+
+def route_for(path):
+    rel = path.parent.relative_to(SRC / "pages").as_posix()
+    return "/" if rel == "." else f"/{rel}/"
+
+
+def process_photos(written):
+    """Encode photos, skipping any whose source bytes and settings match the last build (.cache/photos.json)."""
+    cache_file = ROOT / ".cache" / "photos.json"
+    cache = json.loads(cache_file.read_text(encoding="utf-8")) if cache_file.exists() else {}
+    keys = {}
+    src_dir, out_dir = SRC / "assets" / "photos", OUT / "assets" / "photos"
+    out_dir.mkdir(parents=True, exist_ok=True)
+
+    def one(p):
+        stem = p.stem
+        keys[stem] = hashlib.sha256(p.read_bytes() + PHOTO_SETTINGS.encode()).hexdigest()
+        fresh = cache.get(stem) == keys[stem]
+        im = Image.open(p)
+        im = im.convert("RGB")
+        if max(im.size) > 1600:
+            im.thumbnail((1600, 1600), Image.LANCZOS)
+        jpg = out_dir / f"{stem}.jpg"
+        written.add(jpg)
+        if not (fresh and jpg.exists()):
+            im.save(jpg, "JPEG", quality=80, optimize=True, progressive=True)  # no EXIF carried over
+        widths = []
+        for w in PHOTO_WIDTHS:
+            if w > im.width and w != PHOTO_WIDTHS[0]:
+                continue
+            tw = min(w, im.width)
+            webp = out_dir / f"{stem}-{w}.webp"
+            written.add(webp)
+            if not (fresh and webp.exists()):
+                r = im if tw == im.width else im.resize((tw, round(im.height * tw / im.width)), Image.LANCZOS)
+                r.save(webp, "WEBP", quality=76, method=6)
+            widths.append((w, tw))
+        return stem, (im.width, im.height, widths)
+
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        dims = dict(pool.map(one, sorted(src_dir.glob("*.jpg"))))
+    cache_file.parent.mkdir(exist_ok=True)
+    cache_file.write_text(json.dumps(keys, indent=1, sort_keys=True), encoding="utf-8")
+    return dims
+
+
+IMG_RE = re.compile(r'<img\b([^>]*?)\bsrc="/assets/photos/([\w-]+)\.jpg"([^>]*?)/?>', re.S)
+
+
+def pictures(body, dims, first_eager):
+    state = {"first": first_eager}
+
+    def rep(m):
+        before, stem, after = m.group(1), m.group(2), m.group(3)
+        attrs = (before + " " + after).strip()
+        if stem not in dims:
+            raise SystemExit(f"missing photo {stem}")
+        w, h, widths = dims[stem]
+        sizes = "(min-width: 1024px) 50vw, 100vw"
+        sm = re.search(r'\sdata-sizes="([^"]+)"', " " + attrs)
+        if sm:
+            sizes = sm.group(1)
+            attrs = re.sub(r'\s*data-sizes="[^"]+"', "", attrs)
+        extra = ""
+        if "loading=" not in attrs:
+            if state["first"]:
+                extra = ' fetchpriority="high"'
+                state["first"] = False
+            else:
+                extra = ' loading="lazy"'
+        else:
+            state["first"] = False
+        srcset = ", ".join(f"/assets/photos/{stem}-{wname}.webp {tw}w" for wname, tw in widths)
+        return (f'<picture><source type="image/webp" srcset="{srcset}" sizes="{sizes}" />'
+                f'<img src="/assets/photos/{stem}.jpg" {attrs} width="{w}" height="{h}" decoding="async"{extra} /></picture>')
+
+    return IMG_RE.sub(rep, body)
+
+
+def compile_css():
+    tmp = OUT / "_site.css"
+    npx = shutil.which("npx") or shutil.which("npx.cmd")
+    subprocess.run([npx, "tailwindcss", "-c", str(ROOT / "tailwind.config.js"), "-i", str(SRC / "css" / "input.css"),
+                    "-o", str(tmp), "--minify"], check=True, cwd=ROOT, capture_output=True)
+    css = tmp.read_text(encoding="utf-8")
+    tmp.unlink()
+    return css
+
+
+def hashed_copy(src, out_dir, written):
+    data = src.read_bytes()
+    h = hashlib.sha256(data).hexdigest()[:10]
+    out_dir.mkdir(parents=True, exist_ok=True)
+    name = f"{src.stem}.{h}{src.suffix}"
+    (out_dir / name).write_bytes(data)
+    written.add(out_dir / name)
+    return f"/{out_dir.relative_to(OUT).as_posix()}/{name}"
+
+
+# ---------------------------------------------------------------- main
+
+def main():
+    # Never delete folders: OneDrive locks them. Write in place, then remove files this build did not write.
+    written = set()
+
+    def put(path, text):
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(text, encoding="utf-8", newline="\n")
+        written.add(path)
+
+    OUT.mkdir(exist_ok=True)
+    for item in (SRC / "assets").rglob("*"):
+        if item.is_file() and "photos" not in item.relative_to(SRC / "assets").parts:
+            dest = OUT / "assets" / item.relative_to(SRC / "assets")
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(item, dest)
+            written.add(dest)
+    # src/root/ is copied to the top of the site as is (search-engine verification files and the like).
+    for item in (SRC / "root").glob("*"):
+        if item.is_file():
+            shutil.copyfile(item, OUT / item.name)
+            written.add(OUT / item.name)
+
+    dims = process_photos(written)
+    css = compile_css().replace("</style", "<\\/style")
+    js_map = {f"/js/{p.name}": hashed_copy(p, OUT / "js", written) for p in (SRC / "js").glob("*.js")}
+
+    pages = []
+    for path in sorted((SRC / "pages").rglob("index.html")):
+        meta, head, body = read_source(path)
+        pages.append((route_for(path), meta, head, body))
+    generated = [hub_page(), churches_page()] + [guide_page(s) for s in GUIDES] + [service_page(s[0]) for s in SERVICES] + [town_page(t) for t in TOWNS] + [state_page(s) for s in STATES] + [not_found_page()]
+    gen_routes = {g[0] for g in generated}
+    pages = [p for p in pages if p[0] not in gen_routes] + generated
+
+    sitemap = []
+    for route, meta, head, body in pages:
+        scripts = [js_map[s] for s in meta.get("scripts", [])]
+        body = pictures(body, dims, first_eager=True)
+        doc = page_html(route, meta, head, body, css, scripts)
+        dest = OUT / "404.html" if route == "/404.html" else OUT / route.strip("/") / "index.html"
+        put(dest, doc)
+        if not meta.get("noindex"):
+            sitemap.append(route)
+
+    sitemap.sort(key=lambda r: (r != "/", r))
+    put(OUT / "sitemap.xml",
+        '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        + "".join(f"  <url><loc>{SITE}{r}</loc></url>\n" for r in sitemap)
+        + "</urlset>\n")
+    put(OUT / "robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
+    put(OUT / "_headers", """/*
+  X-Frame-Options: SAMEORIGIN
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: geolocation=(), microphone=(), camera=()
+
+/assets/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/js/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/assets/photos/*
+  Cache-Control: public, max-age=2592000, must-revalidate
+""")
+    redirect_routes = sorted(r for r in sitemap if r != "/") + ["/contact/thanks/", "/blog/thanks/"]
+    put(OUT / "_redirects", "".join(f"{r.rstrip('/')} {r} 301\n" for r in redirect_routes))
+    for f in OUT.rglob("*"):
+        if f.is_file() and f not in written:
+            f.unlink()
+    print(f"built {len(pages)} pages, {len(sitemap)} in sitemap, css {len(css) // 1024} KB inline")
+
+
+if __name__ == "__main__":
+    main()

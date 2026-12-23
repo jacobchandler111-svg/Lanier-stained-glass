@@ -1,0 +1,346 @@
+/* Lanier Stained Glass: site styles.
+ * Compiled by Tailwind (tools/build.py runs it) into public/css/site.css.
+ * Below the Tailwind layers: self-hosted fonts, decorative motifs, and bits Tailwind can't express cleanly. */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Self-hosted fonts (latin subset; variable files cover every weight used). */
+@font-face { font-family: 'Cinzel'; font-style: normal; font-weight: 400 900; font-display: swap; src: url(/assets/fonts/cinzel-latin.woff2) format('woff2'); }
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 100 900; font-display: swap; src: url(/assets/fonts/inter-latin.woff2) format('woff2'); }
+@font-face { font-family: 'Cormorant Garamond'; font-style: italic; font-weight: 500; font-display: swap; src: url(/assets/fonts/cormorant-garamond-italic-500-latin.woff2) format('woff2'); }
+
+:root {
+  --navy-900: #0F2A4A;
+  --navy-700: #1F4E8C;
+  --cobalt-500:   #2F6DB5;
+  --ice-300:     #B9D3EE;
+  --amber-500:    #D4A24C;
+  --marigold-400: #E8B85C;
+  --lead-900:     #18212E;
+  --parchment-50: #FBF5EA;
+  --brass-600:    #8C6A2F;
+}
+
+/* <picture> wrappers added by the build must not affect layout. */
+picture { display: contents; }
+picture > source { display: none; }  /* else it takes a cell in grids */
+
+html { scroll-behavior: smooth; }
+body { font-feature-settings: "kern", "liga"; }
+
+/* Brass divider — a thin gold line that suggests came/leading between panels. */
+.lsg-leading {
+  background: linear-gradient(90deg, transparent, rgba(140,106,47,0.6), transparent);
+  height: 1px;
+}
+
+/* Stained-glass-light radial wash for hero backgrounds. */
+.lsg-glasslight {
+  background-image:
+    radial-gradient(circle at 30% 30%, rgba(185,211,238,0.25), transparent 55%),
+    radial-gradient(circle at 70% 70%, rgba(212,162,76,0.18), transparent 60%);
+}
+
+/* Pull-quote styling — softer than a plain blockquote. */
+.lsg-quote {
+  position: relative;
+  padding-left: 1.25rem;
+  border-left: 3px solid var(--amber-500);
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-style: italic;
+  font-size: 1.125rem;
+  line-height: 1.5;
+  color: var(--lead-900);
+}
+
+/* Skip link gets visible on focus. */
+.lsg-skip:focus {
+  position: absolute; top: 0.5rem; left: 0.5rem; z-index: 100;
+  padding: 0.5rem 0.75rem;
+  background: var(--navy-900); color: #fff;
+  border-radius: 4px;
+  width: auto; height: auto; margin: 0; overflow: visible; clip: auto; white-space: normal;
+}
+
+/* Honeypot for Netlify forms — hidden from humans, visible to bots. */
+.lsg-honey { position: absolute; left: -9999px; }
+
+/* Reduce motion for users who prefer it. */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+/* Mobile: Cinzel + tracking-wide overflows narrow viewports.
+ * Scale hero h1 down and tighten letter-spacing under 640px. */
+@media (max-width: 639px) {
+  main h1 {
+    font-size: 1.875rem !important;
+    line-height: 1.15 !important;
+    letter-spacing: 0.01em !important;
+  }
+  main h1 .text-2xl { font-size: 1rem !important; }
+  main h1 .text-3xl { font-size: 1.25rem !important; }
+}
+
+/* ===== GALLERY FILTER BUTTONS ===== */
+.lsg-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: center;
+}
+.lsg-filter-btn {
+  padding: 0.5rem 1rem;
+  border: 1px solid rgba(140, 106, 47, 0.35);
+  background: #fff;
+  color: var(--navy-900);
+  font-family: 'Cinzel', Georgia, serif;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+.lsg-filter-btn:hover { border-color: var(--navy-700); color: var(--navy-700); }
+.lsg-filter-btn.is-active {
+  background: var(--navy-700);
+  color: #fff;
+  border-color: var(--navy-700);
+}
+.lsg-filter-count {
+  margin-left: 0.4em;
+  opacity: 0.7;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-weight: 400;
+  font-size: 0.72rem;
+  letter-spacing: 0;
+}
+.lsg-filter-empty {
+  display: none;
+  text-align: center;
+  padding: 4rem 1rem;
+  color: rgba(24, 33, 46, 0.6);
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-style: italic;
+  font-size: 1.25rem;
+  max-width: 32rem;
+  margin: 0 auto;
+}
+.lsg-filter-empty.is-shown { display: block; }
+
+/* ===== GALLERY THUMBNAILS (hover affordance) =====
+ * Each <figure> in the filter grid that contains an .lsg-zoomable image
+ * gets a subtle hover state: gentle zoom on the image + magnifier icon
+ * fade-in over a darkening overlay so the click target is obvious. */
+figure[data-cat] {
+  position: relative;
+  isolation: isolate;
+}
+figure[data-cat] img.lsg-zoomable {
+  transition: transform 0.4s ease, filter 0.3s ease;
+  display: block;
+}
+figure[data-cat]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  bottom: auto;
+  height: var(--lsg-img-h, 100%);
+  background:
+    radial-gradient(circle at center, rgba(15, 42, 74, 0.0) 50%, rgba(15, 42, 74, 0.35) 100%),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' width='44' height='44' fill='none' stroke='white' stroke-width='1.6'><circle cx='10.5' cy='10.5' r='6.5'/><line x1='15.2' y1='15.2' x2='20' y2='20'/></svg>") no-repeat center;
+  background-size: cover, 44px 44px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+  z-index: 1;
+}
+figure[data-cat]:hover::after,
+figure[data-cat]:focus-within::after { opacity: 1; }
+figure[data-cat]:hover img.lsg-zoomable {
+  transform: scale(1.04);
+  filter: brightness(0.95);
+}
+@media (prefers-reduced-motion: reduce) {
+  figure[data-cat] img.lsg-zoomable,
+  figure[data-cat]::after { transition: none; }
+  figure[data-cat]:hover img.lsg-zoomable { transform: none; }
+}
+
+/* ===== LIGHTBOX =====
+ * Mobile: full-bleed dark overlay with the image filling the screen.
+ * Desktop (>=768px): centered parchment-card modal, arrows in the dim
+ * backdrop on either side of the card. Click backdrop or Esc to close. */
+img.lsg-zoomable { cursor: zoom-in; }
+img.lsg-zoomable:focus-visible { outline: 3px solid var(--cobalt-500); outline-offset: -3px; }
+input::placeholder, textarea::placeholder { color: rgba(24, 33, 46, 0.7); opacity: 1; }
+/* Scroll lock: pin body in place so the page doesn't visibly jump when the
+ * lightbox opens. JS sets top:-{scrollY}px and width:100% along with this
+ * class, then restores scroll position on close. */
+body.lsg-no-scroll {
+  position: fixed;
+  width: 100%;
+  overflow: hidden;
+}
+
+#lsg-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: none;
+  /* Lighter backdrop so the page is faintly visible behind — feels like a
+   * floating popup rather than a heavy full-screen takeover. */
+  background: rgba(24, 33, 46, 0.88);
+  -webkit-backdrop-filter: blur(3px);
+          backdrop-filter: blur(3px);
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  opacity: 0;
+  transition: opacity 0.2s ease-out;
+}
+#lsg-lightbox.is-open { display: flex; opacity: 1; }
+#lsg-lightbox-img { transition: opacity 0.18s ease; }
+#lsg-lightbox-img.is-loading { opacity: 0.35; }
+@media (prefers-reduced-motion: reduce) {
+  #lsg-lightbox, #lsg-lightbox-img { transition: none; }
+}
+
+#lsg-lightbox-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 100%;
+  max-height: 100%;
+}
+#lsg-lightbox-img {
+  display: block;
+  max-width: 95vw;
+  max-height: calc(100vh - 8rem);
+  object-fit: contain;
+  border-radius: 4px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6);
+}
+#lsg-lightbox-caption {
+  text-align: center;
+  color: var(--ice-300);
+  font-family: 'Cinzel', Georgia, serif;
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  margin-top: 1rem;
+  padding: 0 1rem;
+  max-width: 56rem;
+}
+#lsg-lightbox-counter {
+  display: block;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  margin-top: 0.4rem;
+  font-variant-numeric: tabular-nums;
+}
+#lsg-lightbox-hint {
+  display: block;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 0.65rem;
+  letter-spacing: 0.05em;
+  margin-top: 0.5rem;
+  text-transform: none;
+}
+@media (max-width: 767px) { #lsg-lightbox-hint { display: none; } }
+
+.lsg-lightbox-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: rgba(15, 42, 74, 0.78);
+  border: 1px solid rgba(185, 211, 238, 0.4);
+  color: var(--parchment-50);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.6rem;
+  line-height: 1;
+  padding: 0;
+  z-index: 2;
+  transition: background 0.15s, transform 0.15s;
+}
+.lsg-lightbox-btn:hover { background: rgba(31, 78, 140, 0.95); transform: translateY(-50%) scale(1.05); }
+.lsg-lightbox-prev { left: max(1rem, env(safe-area-inset-left, 1rem)); }
+.lsg-lightbox-next { right: max(1rem, env(safe-area-inset-right, 1rem)); }
+
+.lsg-lightbox-close {
+  position: absolute;
+  top: max(1rem, env(safe-area-inset-top, 1rem));
+  right: max(1rem, env(safe-area-inset-right, 1rem));
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(15, 42, 74, 0.78);
+  border: 1px solid rgba(185, 211, 238, 0.4);
+  color: var(--parchment-50);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  font-weight: 600;
+  padding: 0;
+  z-index: 3;
+  transition: background 0.15s;
+}
+.lsg-lightbox-close:hover { background: rgba(31, 78, 140, 0.95); }
+
+/* Mobile-specific tweaks */
+@media (max-width: 480px) {
+  .lsg-lightbox-btn { width: 40px; height: 40px; font-size: 1.4rem; }
+  #lsg-lightbox-img { max-height: calc(100vh - 9rem); }
+  #lsg-lightbox-caption { font-size: 0.75rem; }
+}
+
+/* Desktop: parchment-card modal, arrows in the backdrop on either side */
+@media (min-width: 768px) {
+  #lsg-lightbox { padding: 3rem 5.5rem; background: rgba(24, 33, 46, 0.62); }
+
+  #lsg-lightbox-card {
+    background: var(--parchment-50);
+    border-radius: 8px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.55);
+    padding: 1.25rem 1.25rem 1rem;
+  }
+  #lsg-lightbox-img {
+    max-width: calc(80vw - 2.5rem);
+    max-height: calc(85vh - 5.5rem);
+    box-shadow: none;
+  }
+  #lsg-lightbox-caption {
+    color: var(--navy-900);
+    margin-top: 0.85rem;
+  }
+
+  /* Close button at the top-right of the dark backdrop, well clear of the card */
+  .lsg-lightbox-close {
+    top: 1.25rem;
+    right: 1.25rem;
+    background: rgba(15, 42, 74, 0.85);
+    border-color: var(--amber-500);
+    width: 38px;
+    height: 38px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+  }
+  .lsg-lightbox-close:hover { background: var(--navy-700); }
+
+  /* Arrows positioned in the dark backdrop (since they're siblings of the card,
+     positioning is relative to the lightbox container itself). */
+  .lsg-lightbox-prev { left: 1.25rem; }
+  .lsg-lightbox-next { right: 1.25rem; }
+}

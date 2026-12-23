@@ -1,53 +1,47 @@
-# Lanier Stained Glass — site
+# Lanier Stained Glass website
 
-Static brochure site for Lanier Stained Glass (Ricky Dorsey, Buford GA). Vanilla HTML/CSS/JS — no build step.
+Static site for Lanier Stained Glass (Ricky Dorsey, Buford GA). Sources are in `src/` and `tools/`. The finished site is in `public/` and is committed, so the host needs no build step.
 
-## Stack
+## Build
 
-- HTML5, semantic, one `index.html` per route folder so URLs stay clean (`/about/`, `/services/custom-design/`, etc.).
-- Tailwind CSS via the Play CDN with an inline brand-color config — keeps the look consistent across pages with no build pipeline.
-- Custom CSS for stained-glass-specific motifs (gothic arch masks, brass leading, jewel-tone tile placeholders) lives in [`css/styles.css`](css/styles.css).
-- Single source of truth for NAP, services, testimonials, and portfolio in [`js/business.js`](js/business.js).
-- JSON-LD schema (`ProfessionalService`, `Service`, `FAQPage`, `BreadcrumbList`, `Article`, `ContactPage`) is inlined per page for SEO.
-
-## Local preview
-
-Any static server works. Examples:
+Needs Python 3 with Pillow, and Node.
 
 ```sh
-# Python (no install if you have Python 3)
-python -m http.server 8080
-
-# Node (if installed)
-npx serve .
+pip install pillow
+npm install
+python tools/build.py
 ```
 
-Then open <http://localhost:8080/>.
+Preview:
 
-## Deploy (Netlify)
+```sh
+python -m http.server 8093 --directory public
+```
 
-1. Push this folder to GitHub (repo: `lanier-stained-glass`).
-2. In Netlify, **Add new site → Import from Git → GitHub** → pick the repo.
-3. Build settings: leave **build command** empty, **publish directory** = `.`. (`netlify.toml` already declares this.)
-4. Deploy. Netlify gives a `*.netlify.app` URL immediately.
-5. When the real domain is purchased, point its DNS at Netlify and add it as a custom domain in the site settings.
+Never edit `public/` by hand. The next build overwrites it.
 
-The contact form uses [Netlify Forms](https://docs.netlify.com/forms/setup/) — works automatically once deployed (no JS, no third-party service). Submissions show up in the Netlify dashboard.
+## Where things are
 
-## Editing
+| To change | Edit |
+| --- | --- |
+| Phone, email, address, menu, footer | top of `tools/build.py` |
+| Service pages | `tools/services.py` |
+| Church page and guides (cost, covers, grants) | `tools/churches.py` |
+| Town and state pages | `tools/locations.py` |
+| Home, about, contact, gallery, Rock Springs | `src/pages/` |
+| Colors | `tailwind.config.js` and the top of `src/css/input.css` |
+| Photos | `src/assets/photos/` (JPG; the build makes the smaller sizes) |
+| Files for the top of the site, such as search engine verification | `src/root/` |
+| Web address | `SITE` in `tools/build.py` |
 
-| Want to change…                | Edit                                                |
-| ------------------------------ | --------------------------------------------------- |
-| Phone, email, city, hours      | `js/business.js`                                    |
-| Brand colors                   | `css/styles.css` `:root` block + the Tailwind config inside each `<head>` |
-| Nav links / footer             | The `<header>` / `<footer>` block in each `*.html`  |
-| A service description          | `services/<slug>/index.html` plus `js/business.js`  |
-| Add a portfolio entry          | `js/business.js` `portfolio` array, then add a tile to `gallery/index.html` |
+Phone and email also appear in the copy in `src/pages/` and the data files, so search for the old value when they change.
 
-## TODOs before launch
+When you replace a photo, give it a new file name. Browsers keep the old one for up to 30 days.
 
-- [ ] Replace SVG `assets/og-default.svg` with a real photo (1200×630 JPG/PNG).
-- [ ] Replace gradient `lsg-tile` placeholders in the gallery with real photos.
-- [ ] Fill in `street`, `hours`, `yearsInBusiness` in `js/business.js`.
-- [ ] Get the bio paragraph from Ricky for `about/index.html`.
-- [ ] Buy the real domain (likely `lanierstainedglass.com`) and update `js/business.js` `url`, `sitemap.xml`, `robots.txt`, and the `<link rel="canonical">` blocks.
+## Copy rules
+
+Facts only. No prices, turnaround times, warranties or past jobs that Ricky has not confirmed. The data files say where each fact came from. The grant dates in `tools/churches.py` go out of date every year.
+
+## Hosting
+
+`netlify.toml` publishes `public/`. The contact form uses Netlify Forms: turn on form detection in the Netlify dashboard, add an email notification, and send a test message after the first deploy. On any other host the form needs a different service.

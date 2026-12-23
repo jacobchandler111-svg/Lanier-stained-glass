@@ -1,0 +1,12 @@
+{
+  "name": "lanier-stained-glass",
+  "private": true,
+  "description": "Static site for Lanier Stained Glass. Build: python tools/build.py (runs Tailwind).",
+  "scripts": {
+    "build": "python tools/build.py",
+    "serve": "python -m http.server 8080 --directory public"
+  },
+  "devDependencies": {
+    "tailwindcss": "3.4.17"
+  }
+}
