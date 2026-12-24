@@ -55,6 +55,7 @@ HOME_GUIDES = {
         ],
         "faqs": [
             ("Can you give me a price over the phone?", "Photos work better. With a picture of the whole panel, a close-up and the rough size, we can tell you what kind of job it is."),
+            ("Is there a price per square foot?", "Size is only one part of it. Two panels the same size can be very different jobs if one has a single cracked piece and the other needs all new lead. That is why we ask for photos along with the measurements."),
             ("Do you charge for estimates?", "No. Estimates are free."),
             ("What about church windows?", "Those have their own page. See <a class=\"underline\" href=\"/churches/restoration-cost/\">what church window restoration costs</a>."),
         ],

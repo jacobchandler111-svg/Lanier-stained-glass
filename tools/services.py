@@ -13,7 +13,7 @@ PAGES = {
     "custom-design": {
         "title": "Custom Stained Glass Windows | Lanier Stained Glass",
         "description": "Custom stained glass for homes and churches, from design to installation. Studio in Buford, GA. Free estimates: (678) 776-1325.",
-        "h1": ("CUSTOM STAINED GLASS", "for homes and churches"),
+        "h1": ("CUSTOM STAINED GLASS", "windows and panels for homes and churches"),
         "intro": [
             "A custom window starts with the opening, the light and what you want to see when you look at it. We work with you from the design to the installation.",
             "Some customers want full color. Others want clear glass. Textured pieces let in daylight and blur the view, and bevels catch the light. Both are in our gallery.",
@@ -77,7 +77,7 @@ PAGES = {
     "church-restoration": {
         "title": "Church Stained Glass Repair and Restoration | Lanier",
         "description": "Church stained glass repair and restoration across Georgia and the Southeast: bowed panels, cracked glass, worn lead. Free estimates. (678) 776-1325.",
-        "h1": ("CHURCH STAINED GLASS", "repair and restoration"),
+        "h1": ("CHURCH STAINED GLASS", "window repair and restoration"),
         "intro": [
             "We repair and restore church windows. In 2024 we restored the stained glass at Rock Springs Church in Elberton, Georgia, in a sanctuary built in the early 1900s.",
             "We travel for church work within about an eight-hour drive of our Buford studio: Georgia, Tennessee, South Carolina, North Carolina, Alabama and Florida.",
@@ -143,6 +143,7 @@ PAGES = {
                     ("residential-arched-diamond-entry", "Arched entry door with leaded glass sidelights and transom")],
         "faqs": [
             ("Can one cracked piece be replaced?", "Usually, yes. The rest of the panel stays. An exact match is not always available for older glass."),
+            ("Do you replace plain window glass or shower doors?", "No. We work on stained, leaded, beveled and textured glass. A local glass company is the right call for plain windows and showers."),
             ("Do you repair stained glass lamps?", "Yes. Email a photo of the lamp and a close-up of the broken section."),
             ("Can an old window be made to fit a new opening?", "Often it can. We cut down a memorial window from a church that burned so it would fit a customer's home office. Send photos and both sets of measurements."),
         ],
@@ -176,6 +177,7 @@ PAGES = {
                     ("leaded-clear-cross-floral", "Tall clear leaded window with a beveled floral center")],
         "faqs": [
             ("Where do you repair front door glass?", "From our studio in Buford we take on doors around Gwinnett and Hall counties, in <a class=\"underline\" href=\"/locations/sugar-hill-ga/\">Sugar Hill</a> and across <a class=\"underline\" href=\"/locations/atlanta-ga/\">metro Atlanta</a>. If you are farther away, send photos first."),
+            ("Do you do front door glass replacement?", "Yes, for leaded, beveled and stained glass. If a panel is too far gone to repair, we can make a new one for the door you have. We do not replace plain door glass or shower doors."),
             ("Can you fix the glass without replacing the door?", "Often, yes. It depends on how the panel is held in and how much is broken. Photos from both sides help us tell."),
             ("My door has smooth glass on both sides. Is that different?", "Yes. In many newer doors the leaded panel is sealed between two sheets of glass. Reaching it means opening or replacing the sealed unit, so ask us to compare a repair with a new insert."),
             ("Can you match a sidelight to the one on the other side?", "Usually we can get close. Send a photo of the good one with its measurements. Older textures and bevels cannot always be matched exactly."),
@@ -271,7 +273,7 @@ PAGES = {
         "h1": ("HISTORIC WINDOW RESTORATION", "stained and leaded glass"),
         "intro": [
             "Old stained glass usually fails at the lead before it fails at the glass. Over many decades the lead weakens, the cement dries out and the panel starts to move. The glass itself is often worth saving.",
-            "We restore historic stained and leaded windows for churches and homes. In 2024 we restored the windows at Rock Springs Church in Elberton, Georgia, in a sanctuary built in the early 1900s.",
+            "We restore historic and antique stained glass windows, and old leaded ones, for churches and homes. In 2024 we restored the windows at Rock Springs Church in Elberton, Georgia, in a sanctuary built in the early 1900s.",
         ],
         "photo": ("historic-arched-julia-brown", "Arched stained glass window with a round medallion and a memorial inscription"),
         "list_title": "WHAT AGE DOES TO A WINDOW",
@@ -284,6 +286,7 @@ PAGES = {
                     ("church-arched-cross-crown", "Arched stained glass window with a crown medallion")],
         "faqs": [
             ("What is the difference between repair and restoration?", "A repair fixes one problem, like a cracked piece. Restoration deals with the whole window, which can mean taking it apart, cleaning it and rebuilding it with new lead."),
+            ("Do you do antique window restoration for houses?", "Yes, when the glass is stained or leaded. Send a photo of the whole window, one of the frame, and close-ups of anything cracked or loose."),
             ("Can the original glass be kept?", "Often most of it can. Badly broken or missing pieces need new glass, and an exact match is not always available."),
             ("Is a bowed window an emergency?", "Not always, but it does not fix itself. If pieces are loose or falling, keep people clear of it and call us."),
         ],

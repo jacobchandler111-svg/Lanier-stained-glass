@@ -743,7 +743,7 @@ def churches_page():
       <p class="mt-3"><strong class="text-navy-900">Who does the work:</strong> <a href="/about/" class="text-navy-700 font-semibold hover:underline">Ricky Dorsey, stained glass artist</a> · <a href="/reviews/" class="text-navy-700 font-semibold hover:underline">Customer reviews</a></p></section>
     {cta_band("TELL US ABOUT YOUR CHURCH", "Send photos of the windows and the town the church is in. Estimates are free.")}
   </main>"""
-    meta = {"title": "Stained Glass for Churches | Lanier Stained Glass",
+    meta = {"title": "Stained Glass Windows for Churches | Lanier Stained Glass",
             "description": "Stained glass for churches: repair, restoration and new windows in Georgia, Tennessee, the Carolinas, Alabama and Florida. Free estimates. (678) 776-1325."}
     head = "\n  ".join([ld(breadcrumb([("Home", "/"), ("Churches", route)])), ld(faq_schema(HUB_FAQS))])
     return route, meta, head, main
