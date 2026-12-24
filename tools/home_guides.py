@@ -113,7 +113,7 @@ HOME_GUIDES = {
             ("Do you work with all of these?", "We make and repair stained, leaded, textured and beveled panels. For window tint or film, call a window tint company."),
         ],
         "sources": [NPS_CARE, BRIEF_33, EPA_LEAD, CDC_LEAD],
-        "links": [("stained-leaded-glass", "Stained glass doors and leaded glass"), ("colored-textured-glass", "Colored and textured glass"), ("custom-design", "Custom design")],
+        "links": [("stained-leaded-glass", "Stained glass doors and leaded glass"), ("beveled-glass", "Beveled glass repair"), ("colored-textured-glass", "Colored and textured glass"), ("custom-design", "Custom design")],
         "cta": ("NOT SURE WHAT YOU HAVE?", "Send a photo and we will tell you what we can see."),
     },
 }

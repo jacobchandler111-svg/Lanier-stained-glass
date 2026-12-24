@@ -69,6 +69,7 @@ SERVICES = [
     ("stained-leaded-glass", "Stained Glass Doors and Leaded Glass", "Leaded panels for front doors, sidelights, transoms and windows, in color or clear beveled glass."),
     ("residential-repair", "Stained Glass Repair", "Cracked glass, sagging lead and broken solder in stained and leaded windows."),
     ("door-glass-repair", "Front Door Glass Repair", "Leaded, beveled and stained glass in doors, sidelights and transoms."),
+    ("beveled-glass", "Beveled Glass Repair", "Broken bevels replaced, and new beveled panels for doors, sidelights and windows."),
     ("lamp-repair", "Lamp Repair", "Cracked pieces and loose solder in stained glass and Tiffany-style shades."),
     ("colored-textured-glass", "Colored and Textured Glass", "Color, light and privacy for bathrooms, entries and stairways."),
 ]
@@ -363,6 +364,15 @@ def focus_section(item):
     </section>"""
 
 
+def photo_sections(items, width="max-w-5xl", pad="pt-14", caption=""):
+    """Text on the left, one photo on the right. Used by service pages and the bigger town pages."""
+    return "\n".join(f"""<section class="mx-auto {width} px-4 {pad} grid md:grid-cols-12 gap-8 items-center">
+      <div class="md:col-span-7"><h2 class="font-display text-2xl text-navy-900 tracking-wide">{h}</h2>
+        <div class="lsg-leading mt-3"></div>{paragraphs(paras)}</div>
+      <figure class="md:col-span-5"><img src="/assets/photos/{ph}.jpg" alt="{a}" class="lsg-zoomable w-full rounded shadow-md" style="aspect-ratio:4/5;object-fit:cover;" loading="lazy" data-sizes="(min-width: 768px) 400px, 100vw" />{f'<figcaption class="mt-2 text-xs text-lead-900/70">{caption}</figcaption>' if caption else ""}</figure>
+    </section>""" for h, ph, a, paras in items)
+
+
 TOWN_COUNTY = {
     "buford-ga": "Buford is mostly in Gwinnett County, and part of it is in Hall County.",
     "flowery-branch-ga": "Flowery Branch is in Hall County.",
@@ -407,6 +417,7 @@ def town_page(t):
         <figcaption class="mt-2 text-xs text-lead-900/70">Work by Lanier Stained Glass</figcaption>
       </figure>
     </section>
+    {photo_sections(t.get("sections", []), "max-w-4xl", "py-7", "From our gallery")}
     {focus_section(t)}
     <section class="bg-white border-y border-brass-600/30">
       <div class="mx-auto max-w-4xl px-4 py-12">
@@ -431,6 +442,8 @@ def town_page(t):
                   "url": SITE + route}
     head = "\n  ".join([ld(breadcrumb([("Home", "/"), ("Service Area", "/locations/"), (f"{name}, GA", route)])),
                         ld(service_ld), ld(faq_schema(faqs))])
+    if t.get("sections"):
+        meta["scripts"] = ["/js/gallery.js"]
     return route, meta, head, main
 
 
@@ -583,13 +596,9 @@ def service_page(slug):
         <span class="mt-3 inline-block text-navy-700 text-sm font-semibold">See the project</span>
       </a>
     </section>"""
-    sections = "\n".join(f"""<section class="mx-auto max-w-5xl px-4 pt-14 grid md:grid-cols-12 gap-8 items-center">
-      <div class="md:col-span-7"><h2 class="font-display text-2xl text-navy-900 tracking-wide">{h}</h2>
-        <div class="lsg-leading mt-3"></div>{"".join(f'<p class="mt-4">{t}</p>' for t in paras)}</div>
-      <img src="/assets/photos/{ph}.jpg" alt="{a}" class="lsg-zoomable md:col-span-5 w-full rounded shadow-md" style="aspect-ratio:4/5;object-fit:cover;" loading="lazy" data-sizes="(min-width: 768px) 400px, 100vw" />
-    </section>""" for h, ph, a, paras in p.get("sections", []))
+    sections = photo_sections(p.get("sections", []))
     related = " · ".join(f'<a href="/services/{x}/" class="text-navy-700 font-semibold hover:underline">{n}</a>' for x, n, _ in SERVICES if x != slug)
-    area = " · ".join(f'<a href="/locations/{s["slug"]}/" class="text-navy-700 hover:underline">{s["name"]}</a>' for s in STATES)
+    area = " · ".join(f'<a href="/locations/{s["slug"]}/" class="text-navy-700 hover:underline">{s["name"]}</a>' for s in [{"slug": "atlanta-ga", "name": "Atlanta"}, *STATES])
     main = f"""<main id="main">
     <nav aria-label="Breadcrumb" class="mx-auto max-w-5xl px-4 pt-6 text-xs text-navy-700">
       <a href="/" class="inline-block py-1.5 hover:underline">Home</a> · <a href="/services/" class="inline-block py-1.5 hover:underline">Services</a> · <span>{name}</span>
