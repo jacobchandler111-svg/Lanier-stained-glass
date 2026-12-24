@@ -34,6 +34,7 @@ from counties import COUNTIES  # noqa: E402
 from galleries import GALLERIES  # noqa: E402
 from home_guides import HOME_GUIDES  # noqa: E402
 from locations import STATES, TOWNS  # noqa: E402
+from reviews import CHECKED, FAQS as REVIEW_FAQS, JOBS, RATINGS  # noqa: E402
 from services import PAGES as SERVICE_PAGES  # noqa: E402
 
 SITE = "https://lanierstainedglass.com"  # change here only; page sources are rewritten to match
@@ -59,6 +60,7 @@ BIZ = {
     "maps": "https://maps.google.com/?cid=11288703061900469673",
     "facebook": "https://www.facebook.com/LanierStainedGlass/",
     "homeadvisor": "https://www.homeadvisor.com/rated.LanierStainedGlass.43308696.html",
+    "google_review": "https://g.page/r/Caklceufh6mcEBM/review",
 }
 
 SERVICES = [
@@ -234,7 +236,9 @@ def footer():
     </div>
     <div class="border-t border-white/10 pt-4 pb-20 lg:pb-4 px-4 text-center text-xs flex flex-wrap justify-center gap-x-6 gap-y-2">
       <span class="inline-block py-1">&copy; Lanier Stained Glass</span>
+      <a href="/about/" class="inline-block py-1 hover:text-white">About</a>
       <a href="/gallery/" class="inline-block py-1 hover:text-white">Gallery</a>
+      <a href="/reviews/" class="inline-block py-1 hover:text-white">Reviews</a>
       <a href="/contact/" class="inline-block py-1 hover:text-white">Contact</a>
     </div>
   </footer>"""
@@ -338,7 +342,8 @@ def service_cards(order):
         </a>""" for slug, n, d in first)
     small = " · ".join(f'<a href="/services/{slug}/" class="text-navy-700 font-semibold hover:underline">{n}</a>' for slug, n, _ in rest)
     return f"""<div class="mt-8 grid md:grid-cols-3 gap-5">{big}</div>
-      <p class="mt-5 text-sm">Also: {small}</p>"""
+      <p class="mt-5 text-sm">Also: {small}</p>
+      <p class="mt-3 text-sm">Looking after a church? Start with <a href="/churches/" class="text-navy-700 font-semibold hover:underline">stained glass for churches</a>. Photos: <a href="/gallery/church-windows/" class="text-navy-700 font-semibold hover:underline">church windows</a> and <a href="/gallery/doors-and-windows/" class="text-navy-700 font-semibold hover:underline">doors and home windows</a>. <a href="/reviews/" class="text-navy-700 font-semibold hover:underline">What customers have said</a>.</p>"""
 
 
 TOWN_PHOTOS = {
@@ -556,7 +561,7 @@ def state_page(s):
         <ul class="mt-4 space-y-4">
           {"".join(f'<li><a href="/services/{slug}/" class="font-semibold text-navy-700 hover:underline">{n}</a><br/><span class="text-sm">{d}</span></li>' for slug, n, d in [SERVICE_BY_SLUG[x] for x in ("church-restoration", "new-church-windows", "historic-window-restoration")])}
         </ul>
-        <p class="mt-5 text-sm"><a href="/churches/" class="text-navy-700 font-semibold hover:underline">More for churches</a></p>
+        <p class="mt-5 text-sm"><a href="/churches/" class="text-navy-700 font-semibold hover:underline">Stained glass for churches</a> · <a href="/gallery/church-windows/" class="text-navy-700 font-semibold hover:underline">Church window photos</a> · <a href="/reviews/" class="text-navy-700 font-semibold hover:underline">Customer reviews</a></p>
       </div>
     </section>
     {county_section(s)}
@@ -597,6 +602,15 @@ def service_page(slug):
       </a>
     </section>"""
     sections = photo_sections(p.get("sections", []))
+    churchy = "church" in slug or "historic" in slug
+    photo_link = {"lamp-repair": "", "custom-design": ""}.get(slug, f'<a href="/gallery/church-windows/" class="text-navy-700 font-semibold hover:underline">More church window photos</a> · ' if churchy
+                  else f'<a href="/gallery/doors-and-windows/" class="text-navy-700 font-semibold hover:underline">More door and home window photos</a> · ')
+    if slug == "custom-design":
+        photo_link = ('<a href="/gallery/church-windows/" class="text-navy-700 font-semibold hover:underline">Church windows</a> · '
+                      '<a href="/gallery/doors-and-windows/" class="text-navy-700 font-semibold hover:underline">Doors and home windows</a> · ')
+    hub_line = ('<p class="mb-3"><strong class="text-navy-900">For churches:</strong> repair, new windows and help with planning are on '
+                '<a href="/churches/" class="text-navy-700 font-semibold hover:underline">stained glass for churches</a>.</p>') if churchy else (
+                '<p class="mb-3"><strong class="text-navy-900">More questions?</strong> See our <a href="/guides/" class="text-navy-700 font-semibold hover:underline">stained glass repair and care guides</a>.</p>')
     related = " · ".join(f'<a href="/services/{x}/" class="text-navy-700 font-semibold hover:underline">{n}</a>' for x, n, _ in SERVICES if x != slug)
     area = " · ".join(f'<a href="/locations/{s["slug"]}/" class="text-navy-700 hover:underline">{s["name"]}</a>' for s in [{"slug": "atlanta-ga", "name": "Atlanta"}, *STATES])
     main = f"""<main id="main">
@@ -630,13 +644,15 @@ def service_page(slug):
       <h2 class="font-display text-2xl text-navy-900 tracking-wide">FROM OUR GALLERY</h2>
       <div class="lsg-leading mt-3"></div>
       <div class="mt-6 grid sm:grid-cols-3 gap-5">{strip}</div>
-      <p class="mt-4 text-sm"><a href="/gallery/" class="text-navy-700 font-semibold hover:underline">See all photos</a></p>
+      <p class="mt-4 text-sm">{photo_link}<a href="/gallery/" class="text-navy-700 font-semibold hover:underline">See all photos</a></p>
     </section>
     {faq_block(p["faqs"])}
     {guide_strip() if "church" in slug or "historic" in slug else help_strip()}
     <section class="mx-auto max-w-4xl px-4 pb-14 text-sm">
-      <p><strong class="text-navy-900">Other services:</strong> {related}</p>
-      <p class="mt-3"><strong class="text-navy-900">Where we work:</strong> {area}</p>
+      {hub_line}
+      <p><strong class="text-navy-900">Other services:</strong> {related} · <a href="/services/" class="text-navy-700 font-semibold hover:underline">All services</a></p>
+      <p class="mt-3"><strong class="text-navy-900">Where we work:</strong> {area} · <a href="/locations/" class="text-navy-700 hover:underline">Full service area</a></p>
+      <p class="mt-3"><strong class="text-navy-900">Who does the work:</strong> <a href="/about/" class="text-navy-700 font-semibold hover:underline">Ricky Dorsey, stained glass artist</a> · <a href="/reviews/" class="text-navy-700 font-semibold hover:underline">Customer reviews</a></p>
     </section>
     {cta_band(*p["cta"])}
   </main>"""
@@ -723,7 +739,8 @@ def churches_page():
     </section>
     <div class="pt-14">{guide_strip()}</div>
     {faq_block(HUB_FAQS)}
-    <section class="mx-auto max-w-4xl px-4 pb-14 text-sm"><p><strong class="text-navy-900">Where we work:</strong> {states}</p></section>
+    <section class="mx-auto max-w-4xl px-4 pb-14 text-sm"><p><strong class="text-navy-900">Where we work:</strong> {states}</p>
+      <p class="mt-3"><strong class="text-navy-900">Who does the work:</strong> <a href="/about/" class="text-navy-700 font-semibold hover:underline">Ricky Dorsey, stained glass artist</a> · <a href="/reviews/" class="text-navy-700 font-semibold hover:underline">Customer reviews</a></p></section>
     {cta_band("TELL US ABOUT YOUR CHURCH", "Send photos of the windows and the town the church is in. Estimates are free.")}
   </main>"""
     meta = {"title": "Stained Glass for Churches | Lanier Stained Glass",
@@ -737,8 +754,9 @@ def guide_page(slug):
     g = GUIDES[slug] if church else HOME_GUIDES[slug]
     parent, parent_name = ("/churches/", "Churches") if church else ("/guides/", "Stained Glass Help")
     route = f"{parent}{slug}/"
-    links = [("church-restoration", "Church repair and restoration"), ("new-church-windows", "New church windows")] if church else g["links"]
-    more = " · ".join(f'<a href="/services/{x}/" class="text-navy-700 font-semibold hover:underline">{n}</a>' for x, n in links)
+    links = [("church-restoration", "Church repair and restoration"), ("new-church-windows", "New church windows"), ("historic-window-restoration", "Historic window restoration")] if church else g["links"]
+    tail = [("/churches/", "Stained glass for churches"), ("/gallery/church-windows/", "Church window photos")] if church else [("/services/", "All services"), ("/gallery/doors-and-windows/", "Door and home window photos")]
+    more = " · ".join(f'<a href="{u}" class="text-navy-700 font-semibold hover:underline">{n}</a>' for u, n in [(f"/services/{x}/", n) for x, n in links] + tail)
     sections = "\n".join(f"""<section class="mt-10"><h2 class="font-display text-xl md:text-2xl text-navy-900 tracking-wide">{h}</h2>
       <div class="mt-3">{body}</div></section>""" for h, body in g["sections"])
     sources = "".join(f'<li><a class="text-navy-700 underline" href="{u}" rel="noopener">{esc(n)}</a></li>' for n, u in g["sources"])
@@ -796,6 +814,7 @@ def gallery_page(slug):
       <div class="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">{figures}</div>
       <p class="mt-10 text-sm"><strong class="text-navy-900">Related:</strong> {links}</p>
       <p class="mt-3 text-sm"><strong class="text-navy-900">More photos:</strong> {other} · <a href="/gallery/" class="text-navy-700 font-semibold hover:underline">Full gallery</a></p>
+      <p class="mt-3 text-sm"><strong class="text-navy-900">The studio:</strong> <a href="/about/" class="text-navy-700 font-semibold hover:underline">About Ricky Dorsey</a> · <a href="/reviews/" class="text-navy-700 font-semibold hover:underline">Customer reviews</a></p>
     </section>
     {cta_band(*g["cta"])}
   </main>"""
@@ -825,6 +844,40 @@ def help_page():
     meta = {"title": "Stained Glass Repair and Care Guides | Lanier Stained Glass",
             "description": "Plain answers about stained and leaded glass: repairing cracks, what changes the cost, how to clean it, and help for churches with old windows."}
     return route, meta, ld(breadcrumb([("Home", "/"), ("Stained Glass Help", route)])), main
+
+
+def reviews_page():
+    route = "/reviews/"
+    boxes = "\n".join(f"""<a href="{BIZ[key]}" rel="noopener" class="border border-brass-600/30 bg-white p-6 rounded text-center hover:border-navy-700 transition"><span class="font-display text-4xl text-navy-700">{score}</span><span class="block mt-1 text-sm">out of 5 from {count} reviews on {where}</span><span class="block mt-3 text-navy-700 text-sm font-semibold">Read them on {where}</span></a>"""
+                      for key, where, score, count in RATINGS)
+    jobs = "\n".join(f"""<section class="mt-10"><h2 class="font-display text-xl md:text-2xl text-navy-900 tracking-wide">{title}</h2>
+        <ul class="mt-4 space-y-4">{"".join(f'<li class="border border-brass-600/30 bg-white rounded p-4"><p>{text}</p><p class="mt-2 text-xs text-lead-900/70">{source}</p></li>' for text, source in items)}</ul>
+        <p class="mt-4 text-sm">{" · ".join(f'<a href="{u}" class="text-navy-700 font-semibold hover:underline">{n}</a>' for u, n in links)}</p></section>""" for title, items, links in JOBS)
+    main = f"""<main id="main">
+    <nav aria-label="Breadcrumb" class="mx-auto max-w-4xl px-4 pt-6 text-xs text-navy-700">
+      <a href="/" class="inline-block py-1.5 hover:underline">Home</a> · <span>Reviews</span>
+    </nav>
+    <section class="mx-auto max-w-4xl px-4 py-10">
+      <h1 class="font-display text-4xl md:text-5xl text-navy-900 tracking-wide">CUSTOMER REVIEWS<br/><span class="text-navy-700 text-2xl">windows, doors, lamps and churches</span></h1>
+      <p class="mt-6 text-lg max-w-prose">People have reviewed Ricky Dorsey's work on HomeAdvisor and Google. Here are the ratings, and some of the jobs customers have told people about, in our words. The full reviews are on those sites.</p>
+      <div class="mt-8 grid sm:grid-cols-2 gap-5">{boxes}</div>
+      <p class="mt-3 text-xs text-lead-900/70">{CHECKED}</p>
+      {jobs}
+    </section>
+    <section class="bg-white border-y border-brass-600/30">
+      <div class="mx-auto max-w-4xl px-4 py-12">
+        <h2 class="font-display text-2xl text-navy-900 tracking-wide">HAVE WE DONE WORK FOR YOU?</h2>
+        <p class="mt-4 max-w-prose">If we repaired or made something for your home or your church, we would like to hear how it turned out. It helps to say what the job was.</p>
+        <a href="{BIZ['google_review']}" rel="noopener" class="mt-6 inline-block bg-navy-700 text-white font-semibold px-6 py-3 rounded hover:bg-cobalt-500 transition">Leave a Google Review</a>
+      </div>
+    </section>
+    {faq_block(REVIEW_FAQS)}
+    {cta_band("HAVE SOMETHING LIKE THIS?", "Send a photo of the whole piece and a close-up. Estimates are free.")}
+  </main>"""
+    meta = {"title": "Customer Reviews | Lanier Stained Glass, Buford GA",
+            "description": f"Reviews of Lanier Stained Glass in Buford, GA: {RATINGS[0][2]} from {RATINGS[0][3]} reviews on HomeAdvisor, plus jobs customers described: doors, windows, lamps and churches."}
+    head = "\n  ".join([ld(breadcrumb([("Home", "/"), ("Reviews", route)])), ld(faq_schema(REVIEW_FAQS))])
+    return route, meta, head, main
 
 
 def hub_page():
@@ -1040,7 +1093,7 @@ def main():
             body = contact_form(body)
             meta["scripts"] = ["/js/contact.js"] if FORM_KEY else []
         pages.append((route_for(path), meta, head, body))
-    generated = [hub_page(), churches_page(), help_page()] + [guide_page(s) for s in (*GUIDES, *HOME_GUIDES)] + [gallery_page(s) for s in GALLERIES] + [service_page(s[0]) for s in SERVICES] + [town_page(t) for t in TOWNS] + [state_page(s) for s in STATES] + [not_found_page()]
+    generated = [hub_page(), churches_page(), help_page(), reviews_page()] + [guide_page(s) for s in (*GUIDES, *HOME_GUIDES)] + [gallery_page(s) for s in GALLERIES] + [service_page(s[0]) for s in SERVICES] + [town_page(t) for t in TOWNS] + [state_page(s) for s in STATES] + [not_found_page()]
     gen_routes = {g[0] for g in generated}
     pages = [p for p in pages if p[0] not in gen_routes] + generated
 

@@ -25,7 +25,7 @@ TOWNS = [
         "focus_title": "VISITING THE STUDIO",
         "focus": ["Visits are by appointment, so call first.",
                   "Bring or send a photo of the window, a rough width and height, and a close-up of any damage. If you are planning something new, bring pictures of glass you like.",
-                  "Customers rate us 4.9 out of 5 from 84 reviews on HomeAdvisor and 5.0 from 3 reviews on Google, as of December 2026."],
+                  "Customers rate us 4.9 out of 5 from 84 reviews on HomeAdvisor and 5.0 from 4 reviews on Google, as of December 2026. <a href=\"/reviews/\" class=\"text-navy-700 underline\">Read about the jobs</a>."],
         "faqs": [("Do I have to come to the studio?", f"No. You can start by phone or by emailing photos to {EMAIL}."),
                  ("Do you only work in Buford?", "No. We take on work within about an eight-hour drive, which covers Georgia and parts of five nearby states. See the <a class=\"underline\" href=\"/locations/\">service area</a>.")],
     },
