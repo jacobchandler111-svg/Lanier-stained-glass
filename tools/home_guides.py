@@ -8,6 +8,10 @@ until Ricky confirms how he works. No prices.
 """
 from churches import BRIEF_33, NPS_CARE
 
+# Read Dec 23, 2026. Neither page says whether a leaded window in a home is a hazard, so the copy says so.
+EPA_LEAD = ("US Environmental Protection Agency, Protect Your Family from Sources of Lead", "https://www.epa.gov/lead/protect-your-family-sources-lead")
+CDC_LEAD = ("Centers for Disease Control and Prevention, About Lead Exposure", "https://www.cdc.gov/lead-prevention/about/index.html")
+
 EMAIL = '<a class="underline" href="mailto:LanierStainedGlass@gmail.com">LanierStainedGlass@gmail.com</a>'
 
 HOME_GUIDES = {
@@ -85,25 +89,31 @@ HOME_GUIDES = {
     "stained-glass-vs-leaded-glass": {
         "photo": ("leaded-clear-floral-medallion", "Clear leaded glass panel with a beveled floral center"),
         "card": ("Stained or Leaded?", "What stained, leaded, beveled and textured glass each mean."),
-        "title": "Stained Glass vs. Leaded Glass | Lanier Stained Glass",
-        "description": "The difference between stained glass and leaded glass, plus beveled, textured and tinted glass, in plain words. Helpful before you order or repair a window.",
+        "title": "What Is Leaded Glass? Stained vs. Leaded | Lanier",
+        "description": "What leaded glass is, how it differs from stained, beveled and textured glass, and what the EPA and CDC say about lead at home. In plain words.",
         "h1": ("STAINED OR LEADED?", "what the words mean"),
         "intro": "Stained is about the color of the glass. Leaded is about how the pieces are held together. One window can be both.",
         "sections": [
             ("STAINED GLASS", """<p>Strictly, stained glass is colored glass, or glass with color painted on and fired. In everyday use, people say it for almost any window made of small pieces.</p>"""),
-            ("LEADED GLASS", """<p>Leaded glass is built from separate pieces joined by strips of lead called came. The glass can be colored or completely clear. Many front doors have leaded glass with no color in it at all.</p>"""),
+            ("WHAT IS LEADED GLASS?", """<p>Leaded glass is a window or panel built from separate pieces of glass, joined by strips of lead called came. The glass can be colored or completely clear. Many front doors have leaded glass with no color in it at all.</p>
+<p class="mt-3">The lead is in the strips and in the solder at the joints. Lead crystal, the kind used for drinking glasses, is a different thing.</p>"""),
             ("COPPER FOIL", """<p>Each piece is wrapped in thin copper tape and soldered to the next. The lines can be finer than lead came, so it is common in lamps and small, detailed panels.</p>"""),
             ("BEVELED GLASS", """<p>Clear glass with its edges ground at an angle. The edges bend the light and can throw small rainbows. It is popular in front doors and sidelights.</p>"""),
             ("TEXTURED GLASS", """<p>Glass with a pattern in the surface, such as ripples, seeds or hammering. It lets light through and blurs the view, which makes it useful in bathrooms and beside front doors.</p>"""),
             ("TINTED GLASS", """<p>This one usually means something else: car windows, or a film put on plain window glass to cut heat and glare. That is a different trade. If what you want is color in the glass itself, that is stained glass.</p>"""),
+            ("IS LEADED GLASS SAFE AT HOME?", """<p>The CDC and the EPA say people are exposed to lead by swallowing it or breathing in its dust, and that young children are most at risk because they put their hands and other things in their mouths. The pages we read do not say whether a leaded window in a house is a risk by itself.</p>
+<p class="mt-3">These habits follow from that:</p>
+<ul class="mt-3 list-disc pl-5 space-y-2"><li>Do not sand, scrape or cut the lead lines. That is what makes dust</li><li>Keep small children from touching or mouthing the lead</li><li>Wash your hands after handling a leaded panel, and before you eat</li><li>If the lead is crumbling or shedding powder, leave it alone and ask someone who works with it</li></ul>
+<p class="mt-3">If you are worried about a child, ask their doctor about a blood lead test.</p>"""),
         ],
         "faqs": [
             ("How can I tell what I have?", "Look at the lines between the pieces. Flat, gray strips of even width are usually lead came. Thin, rounded lines are usually copper foil and solder. If the lines sit on one single sheet of glass, it is an imitation."),
+            ("Why is it called leaded glass?", "Because of the lead strips between the pieces. The name says how the panel is put together, not what color it is."),
             ("Which one is stronger?", "It depends more on the size, the design and how it is supported than on the name. Large leaded panels usually have bars behind them to hold them flat."),
             ("Do you work with all of these?", "We make and repair stained, leaded, textured and beveled panels. For window tint or film, call a window tint company."),
         ],
-        "sources": [NPS_CARE, BRIEF_33],
-        "links": [("stained-leaded-glass", "Leaded glass"), ("colored-textured-glass", "Colored and textured glass"), ("custom-design", "Custom design")],
+        "sources": [NPS_CARE, BRIEF_33, EPA_LEAD, CDC_LEAD],
+        "links": [("stained-leaded-glass", "Stained glass doors and leaded glass"), ("colored-textured-glass", "Colored and textured glass"), ("custom-design", "Custom design")],
         "cta": ("NOT SURE WHAT YOU HAVE?", "Send a photo and we will tell you what we can see."),
     },
 }

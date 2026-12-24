@@ -48,7 +48,7 @@ GALLERIES = {
             ("custom-geometric-circles", "CIRCLES AND LINES", "Leaded window with circles, crossing lines and pale amber accents", "Circles and crossing lines in several clear textures, with a little amber."),
             ("custom-modern-abstract", "MODERN PANEL", "Modern leaded glass panel with circles, bars and several clear textures", "Large circles and slanted bars, in several kinds of clear textured glass."),
         ],
-        "links": [("/services/stained-leaded-glass/", "Leaded glass"), ("/services/door-glass-repair/", "Front door glass repair"), ("/services/colored-textured-glass/", "Colored and textured glass"), ("/services/custom-design/", "Custom design")],
+        "links": [("/services/stained-leaded-glass/", "Stained glass doors"), ("/services/door-glass-repair/", "Front door glass repair"), ("/services/colored-textured-glass/", "Colored and textured glass"), ("/services/custom-design/", "Custom design")],
         "cta": ("SEE SOMETHING CLOSE?", "Tell us which photo, and send one of your door or window."),
     },
 }

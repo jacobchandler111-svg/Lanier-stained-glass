@@ -66,7 +66,7 @@ SERVICES = [
     ("new-church-windows", "New Church Windows", "New stained glass for sanctuaries and chapels, from design to installation."),
     ("historic-window-restoration", "Historic Window Restoration", "Rebuilding old stained and leaded windows that have started to fail."),
     ("custom-design", "Custom Design", "New windows and panels, worked out with you from design to installation."),
-    ("stained-leaded-glass", "Leaded Glass", "Leaded panels for front doors, sidelights, transoms and windows, in color or clear beveled glass."),
+    ("stained-leaded-glass", "Stained Glass Doors and Leaded Glass", "Leaded panels for front doors, sidelights, transoms and windows, in color or clear beveled glass."),
     ("residential-repair", "Stained Glass Repair", "Cracked glass, sagging lead and broken solder in stained and leaded windows."),
     ("door-glass-repair", "Front Door Glass Repair", "Leaded, beveled and stained glass in doors, sidelights and transoms."),
     ("lamp-repair", "Lamp Repair", "Cracked pieces and loose solder in stained glass and Tiffany-style shades."),
@@ -583,6 +583,11 @@ def service_page(slug):
         <span class="mt-3 inline-block text-navy-700 text-sm font-semibold">See the project</span>
       </a>
     </section>"""
+    sections = "\n".join(f"""<section class="mx-auto max-w-5xl px-4 pt-14 grid md:grid-cols-12 gap-8 items-center">
+      <div class="md:col-span-7"><h2 class="font-display text-2xl text-navy-900 tracking-wide">{h}</h2>
+        <div class="lsg-leading mt-3"></div>{"".join(f'<p class="mt-4">{t}</p>' for t in paras)}</div>
+      <img src="/assets/photos/{ph}.jpg" alt="{a}" class="lsg-zoomable md:col-span-5 w-full rounded shadow-md" style="aspect-ratio:4/5;object-fit:cover;" loading="lazy" data-sizes="(min-width: 768px) 400px, 100vw" />
+    </section>""" for h, ph, a, paras in p.get("sections", []))
     related = " · ".join(f'<a href="/services/{x}/" class="text-navy-700 font-semibold hover:underline">{n}</a>' for x, n, _ in SERVICES if x != slug)
     area = " · ".join(f'<a href="/locations/{s["slug"]}/" class="text-navy-700 hover:underline">{s["name"]}</a>' for s in STATES)
     main = f"""<main id="main">
@@ -611,6 +616,7 @@ def service_page(slug):
       </div>
     </section>
     {featured}
+    {sections}
     <section class="mx-auto max-w-5xl px-4 pt-14">
       <h2 class="font-display text-2xl text-navy-900 tracking-wide">FROM OUR GALLERY</h2>
       <div class="lsg-leading mt-3"></div>

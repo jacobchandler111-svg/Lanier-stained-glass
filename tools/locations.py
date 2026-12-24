@@ -21,7 +21,7 @@ TOWNS = [
         "h1": "STAINED GLASS STUDIO",
         "summary": "Ricky Dorsey's stained glass studio in Buford, GA. Church windows, repairs and custom leaded glass. Visits by appointment.",
         "feature": ["church-restoration", "residential-repair", "custom-design"],
-        "note": "Lanier Stained Glass is Ricky Dorsey's studio on Palmero Court in Buford. New windows, repairs and church restoration all start here.",
+        "note": "Lanier Stained Glass is the studio of stained glass artist Ricky Dorsey, on Palmero Court in Buford. The company makes new windows, does repairs and restores church glass from here.",
         "focus_title": "VISITING THE STUDIO",
         "focus": ["Visits are by appointment, so call first.",
                   "Bring or send a photo of the window, a rough width and height, and a close-up of any damage. If you are planning something new, bring pictures of glass you like.",
