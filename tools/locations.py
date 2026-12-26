@@ -198,7 +198,7 @@ STATES = [
                    ("Charlotte", 211, 240), ("Winston-Salem", 285, 301), ("Greensboro", 298, 312),
                    ("Durham", 348, 365), ("Fayetteville", 360, 375), ("Raleigh", 371, 392), ("Wilmington", 402, 422)],
         "lead": "Franklin and Murphy are about two hours from our studio in Buford, Georgia. Asheville is about three, and Charlotte about four.",
-        "second": "We make new church windows as well as restoring old ones, and we travel across North Carolina for both.",
+        "second": "We make new church windows as well as restoring old ones, and we travel across North Carolina for both. One of the churches we have worked for is Episcopal Church of the Messiah in Murphy, shown here.",
         "focus_title": "PLANNING A NEW SANCTUARY",
         "focus": ["If your church is building or remodeling, bring up the windows early. The size of the openings, the direction they face and the frames all affect the glass.",
                   "You do not have to do every window at once. Some churches start with one behind the baptistry or pulpit and add others later. See <a class=\"underline\" href=\"/services/new-church-windows/\">new church windows</a>."],

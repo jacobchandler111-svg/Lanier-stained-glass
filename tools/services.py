@@ -106,7 +106,7 @@ PAGES = {
         "h1": ("NEW CHURCH WINDOWS", "stained glass for sanctuaries and chapels"),
         "intro": [
             "A new window can be a full scene, one cross, or plain color that changes with the light. We work with your church from the design to the installation.",
-            "It can be for a new building, an addition, or a clear window you already have and would like to change.",
+            "It can be for a new building, an addition, or a clear window you already have and would like to change. The photos from <a class=\"text-navy-700 underline\" href=\"/gallery/shiloh-baptist-church/\">Shiloh Baptist Church</a> in Carlton, Georgia show one wall before and after.",
         ],
         "photo": ("church-cross-sunrise-pews", "Stained glass window of a white cross and colored sun rays, seen from the pews"),
         "list_title": "WHERE CHURCHES USE IT",

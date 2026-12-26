@@ -34,6 +34,7 @@ from counties import COUNTIES  # noqa: E402
 from galleries import GALLERIES  # noqa: E402
 from home_guides import HOME_GUIDES  # noqa: E402
 from locations import STATES, TOWNS  # noqa: E402
+from projects import PROJECTS  # noqa: E402
 from reviews import CHECKED, FAQS as REVIEW_FAQS, JOBS, RATINGS  # noqa: E402
 from services import PAGES as SERVICE_PAGES  # noqa: E402
 
@@ -488,7 +489,7 @@ STATE_PHOTOS = {
     "georgia": ("church-paired-rose-medallion", "Pair of stained glass windows with round cross medallions"),
     "tennessee": ("church-cross-sunrise-closeup", "Stained glass window of a white cross with sun rays in red, gold and green"),
     "south-carolina": ("church-arched-cross-crown", "Arched stained glass window with a crown medallion"),
-    "north-carolina": ("church-arched-medallion", "Tall arched stained glass window with a round scene of Christ"),
+    "north-carolina": ("church-messiah-murphy", "Pointed-arch stained glass window in pink, blue, green and gold, set in a dark wood wall", "Episcopal Church of the Messiah, Murphy"),
     "alabama": ("church-paired-arched-red", "Pair of arched church windows with red and blue borders"),
     "florida": ("church-gothic-cathedral-cross", "Blue gothic-arched stained glass window with a white cross"),
 }
@@ -497,7 +498,7 @@ STATE_PHOTOS = {
 def state_page(s):
     name, route = s["name"], f"/locations/{s['slug']}/"
     cities = s["cities"]
-    photo, alt = STATE_PHOTOS[s["slug"]]
+    photo, alt, *where = STATE_PHOTOS[s["slug"]]
     rows = "\n".join(f"""<tr class="border-t border-brass-600/20"><td class="py-2 pr-4">{c}, {s['abbr']}</td><td class="py-2 pr-4 text-right">{mi}</td><td class="py-2 text-right">{short_hours(m)}</td></tr>"""
                      for c, mi, m in cities)
     projects = ""
@@ -510,6 +511,7 @@ def state_page(s):
           <h2 class="font-display text-2xl text-navy-900 tracking-wide mt-2">ROCK SPRINGS CHURCH, ELBERTON</h2>
           <p class="mt-4">In 2024 we restored the historic stained glass windows of Rock Springs Church in Elberton, a sanctuary built in the early 1900s.</p>
           <a href="/gallery/rock-springs-church/" class="mt-4 inline-block text-navy-700 font-semibold hover:underline">See the Rock Springs project</a>
+          <p class="mt-4 text-sm">Also in Georgia: <a href="/gallery/shiloh-baptist-church/" class="text-navy-700 font-semibold hover:underline">Shiloh Baptist Church in Carlton</a>, with before and after photos.</p>
           <p class="mt-6 text-sm">Near the studio: {" · ".join(f'<a href="/locations/{t["slug"]}/" class="text-navy-700 hover:underline">{t["name"]}</a>' for t in TOWNS)}</p>
         </div>
       </div>
@@ -531,7 +533,7 @@ def state_page(s):
       </div>
       <figure class="md:col-span-2">
         <img src="/assets/photos/{photo}.jpg" alt="{alt}" class="w-full rounded shadow-xl" style="aspect-ratio:4/5;object-fit:cover;" data-sizes="(min-width: 768px) 340px, 100vw" />
-        <figcaption class="mt-2 text-xs text-lead-900/70">Work by Lanier Stained Glass</figcaption>
+        <figcaption class="mt-2 text-xs text-lead-900/70">{where[0] if where else "Work by Lanier Stained Glass"}</figcaption>
       </figure>
     </section>
     {projects}
@@ -737,6 +739,12 @@ def churches_page():
         <a href="/gallery/rock-springs-church/" class="mt-6 inline-block text-navy-700 font-semibold hover:underline">See the project</a>
       </div>
     </section>
+    <section class="mx-auto max-w-5xl px-4 pt-14">
+      <h2 class="font-display text-2xl text-navy-900 tracking-wide">BEFORE AND AFTER: SHILOH BAPTIST CHURCH, CARLTON, GEORGIA</h2>
+      <div class="lsg-leading mt-3"></div>
+      <div class="mt-6 grid sm:grid-cols-2 gap-5">{"".join(f'<figure><img src="/assets/photos/{ph}.jpg" alt="{alt}" class="w-full rounded" style="aspect-ratio:4/3;object-fit:cover;" loading="lazy" data-sizes="(min-width: 640px) 480px, 100vw" /><figcaption class="mt-2 text-sm"><strong class="text-navy-900">{label.capitalize()}.</strong> {text}</figcaption></figure>' for ph, label, alt, text in PROJECTS[0]["photos"])}</div>
+      <a href="/gallery/shiloh-baptist-church/" class="mt-5 inline-block text-navy-700 font-semibold hover:underline">See the Shiloh windows</a>
+    </section>
     <div class="pt-14">{guide_strip()}</div>
     {faq_block(HUB_FAQS)}
     <section class="mx-auto max-w-4xl px-4 pb-14 text-sm"><p><strong class="text-navy-900">Where we work:</strong> {states}</p>
@@ -820,9 +828,55 @@ def gallery_page(slug):
   </main>"""
     gallery_ld = {"@context": "https://schema.org", "@type": "ImageGallery", "name": g["title"].split(" | ")[0], "url": SITE + route,
                   "publisher": {"@id": f"{SITE}/#business"},
-                  "image": [{"@type": "ImageObject", "contentUrl": f"{SITE}/assets/photos/{ph}.jpg", "caption": text} for ph, _, _, text in g["photos"]]}
+                  "image": [{"@type": "ImageObject", "contentUrl": f"{SITE}/assets/photos/{ph}.jpg", "caption": re.sub(r"<[^>]+>", "", text)} for ph, _, _, text in g["photos"]]}
     head = "\n  ".join([ld(breadcrumb([("Home", "/"), ("Gallery", "/gallery/"), (g["name"], route)])), ld(gallery_ld)])
     return route, {"title": g["title"], "description": g["description"], "scripts": ["/js/gallery.js"]}, head, main
+
+
+def project_page(p):
+    route = f"/gallery/{p['slug']}/"
+    figures = "\n".join(f"""<figure class="border border-brass-600/30 bg-white rounded overflow-hidden">
+          <img src="/assets/photos/{ph}.jpg" alt="{alt}" class="lsg-zoomable w-full" style="aspect-ratio:4/3;object-fit:cover;"{' loading="lazy"' if i > 1 else ''} data-sizes="(min-width: 768px) 480px, 100vw" />
+          <figcaption class="p-4 text-sm"><strong class="font-display text-navy-900 block tracking-wide">{label}</strong>{text}</figcaption>
+        </figure>""" for i, (ph, label, alt, text) in enumerate(p["photos"]))
+    sections = "\n".join(f"""<h2 class="font-display text-2xl text-navy-900 tracking-wide mt-12">{t}</h2>
+      <div class="lsg-leading mt-3"></div>
+      <div class="max-w-prose">{paragraphs(items)}</div>""" for t, items in p["sections"])
+    links = " · ".join(f'<a href="{u}" class="text-navy-700 font-semibold hover:underline">{n}</a>' for u, n in p["links"])
+    main = f"""<main id="main">
+    <nav aria-label="Breadcrumb" class="mx-auto max-w-5xl px-4 pt-6 text-xs text-navy-700">
+      <a href="/" class="inline-block py-1.5 hover:underline">Home</a> · <a href="/gallery/" class="inline-block py-1.5 hover:underline">Gallery</a> · <span>{p["name"]}</span>
+    </nav>
+    <article class="mx-auto max-w-5xl px-4 py-10">
+      <h1 class="font-display text-4xl md:text-5xl text-navy-900 tracking-wide">{p["name"].upper()}<br/><span class="text-navy-700 text-2xl">stained glass windows in {p["place"]}</span></h1>
+      <p class="mt-6 text-lg max-w-prose">{p["intro"]}</p>
+      <div class="mt-8 grid md:grid-cols-2 gap-6">{figures}</div>
+      {sections}
+      <p class="mt-12 border-t border-brass-600/30 pt-8 text-sm"><strong class="text-navy-900">Related:</strong> {links}</p>
+    </article>
+    {cta_band(*p["cta"])}
+  </main>"""
+    page_ld = {"@context": "https://schema.org", "@type": "ImageGallery", "name": f"{p['name']}, {p['place']}", "url": SITE + route,
+               "publisher": {"@id": f"{SITE}/#business"}, "about": {"@type": "Place", "name": f"{p['name']}, {p['place']}"},
+               "image": [{"@type": "ImageObject", "contentUrl": f"{SITE}/assets/photos/{ph}.jpg", "caption": text} for ph, _, _, text in p["photos"]]}
+    head = "\n  ".join([ld(breadcrumb([("Home", "/"), ("Gallery", "/gallery/"), (p["name"], route)])), ld(page_ld)])
+    return route, {"title": p["title"], "description": p["description"], "scripts": ["/js/gallery.js"]}, head, main
+
+
+def project_cards():
+    """Cards for the gallery page. The last photo of each job is the finished one."""
+    return "\n".join(f"""<a href="/gallery/{p['slug']}/" class="group mt-6 block border border-brass-600/30 bg-white rounded overflow-hidden hover:border-navy-700 hover:shadow-md transition">
+        <div class="grid md:grid-cols-2 gap-0">
+          <img src="/assets/photos/{p['photos'][-1][0]}.jpg" alt="{p['photos'][-1][2]}" class="w-full h-full object-cover" style="aspect-ratio:4/3;" loading="lazy" />
+          <div class="p-6 flex flex-col justify-center">
+            <p class="text-brass-600 uppercase tracking-wider text-xs font-semibold">Featured Project</p>
+            <h2 class="font-display text-2xl text-navy-900 tracking-wide mt-2">{p['name'].upper()}</h2>
+            <p class="text-sm text-navy-700 mt-1">{p['place']}</p>
+            <p class="mt-4 text-sm">{p['card']}</p>
+            <span class="mt-4 text-navy-700 text-sm font-semibold group-hover:underline">See the project</span>
+          </div>
+        </div>
+      </a>""" for p in PROJECTS)
 
 
 def help_page():
@@ -1092,8 +1146,9 @@ def main():
         if route_for(path) == "/contact/":
             body = contact_form(body)
             meta["scripts"] = ["/js/contact.js"] if FORM_KEY else []
+        body = body.replace("<!--PROJECT-CARDS-->", project_cards())
         pages.append((route_for(path), meta, head, body))
-    generated = [hub_page(), churches_page(), help_page(), reviews_page()] + [guide_page(s) for s in (*GUIDES, *HOME_GUIDES)] + [gallery_page(s) for s in GALLERIES] + [service_page(s[0]) for s in SERVICES] + [town_page(t) for t in TOWNS] + [state_page(s) for s in STATES] + [not_found_page()]
+    generated = [hub_page(), churches_page(), help_page(), reviews_page()] + [guide_page(s) for s in (*GUIDES, *HOME_GUIDES)] + [gallery_page(s) for s in GALLERIES] + [project_page(p) for p in PROJECTS] + [service_page(s[0]) for s in SERVICES] + [town_page(t) for t in TOWNS] + [state_page(s) for s in STATES] + [not_found_page()]
     gen_routes = {g[0] for g in generated}
     pages = [p for p in pages if p[0] not in gen_routes] + generated
 
