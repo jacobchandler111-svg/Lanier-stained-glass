@@ -100,7 +100,7 @@ HOME_GUIDES = {
 <p class="mt-3">The lead is in the strips and in the solder at the joints. Lead crystal, the kind used for drinking glasses, is a different thing.</p>"""),
             ("COPPER FOIL", """<p>Each piece is wrapped in thin copper tape and soldered to the next. The lines can be finer than lead came, so it is common in lamps and small, detailed panels.</p>"""),
             ("BEVELED GLASS", """<p>Clear glass with its edges ground at an angle. The edges bend the light and can throw small rainbows. It is popular in front doors and sidelights.</p>"""),
-            ("TEXTURED GLASS", """<p>Glass with a pattern in the surface, such as ripples, seeds or hammering. It lets light through and blurs the view, which makes it useful in bathrooms and beside front doors.</p>"""),
+            ("TEXTURED GLASS", """<p>Glass with a pattern in the surface, such as ripples, seeds or hammering. It lets light through and blurs the view, which makes it useful beside front doors and in <a class="text-navy-700 underline" href="/services/bathroom-windows/">bathroom windows</a>.</p>"""),
             ("TINTED GLASS", """<p>This one usually means something else: car windows, or a film put on plain window glass to cut heat and glare. That is a different trade. If what you want is color in the glass itself, that is stained glass.</p>"""),
             ("IS LEADED GLASS SAFE AT HOME?", """<p>The CDC and the EPA say people are exposed to lead by swallowing it or breathing in its dust, and that young children are most at risk because they put their hands and other things in their mouths. The pages we read do not say whether a leaded window in a house is a risk by itself.</p>
 <p class="mt-3">These habits follow from that:</p>

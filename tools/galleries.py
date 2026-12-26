@@ -28,7 +28,7 @@ GALLERIES = {
             ("church-sanctuary-pews-three", "FROM THE BACK PEW", "Church sanctuary with stained glass windows along a white wall", "How the windows look from across the sanctuary."),
             ("historic-arched-julia-brown", "MEMORIAL WINDOW", "Arched stained glass window with a round Nativity scene and a memorial inscription at the base", "A round Nativity scene above amber streaked glass. The lettering at the base is a memorial."),
         ],
-        "links": [("/services/church-restoration/", "Church repair and restoration"), ("/services/new-church-windows/", "New church windows"), ("/churches/window-symbols/", "What the symbols mean"), ("/gallery/rock-springs-church/", "Rock Springs Church"), ("/gallery/shiloh-baptist-church/", "Shiloh Baptist Church")],
+        "links": [("/services/church-restoration/", "Church repair and restoration"), ("/services/new-church-windows/", "New church windows"), ("/churches/window-symbols/", "What the symbols mean"), ("/churches/window-types/", "Church window types"), ("/churches/memorial-windows/", "Memorial windows"), ("/gallery/rock-springs-church/", "Rock Springs Church"), ("/gallery/shiloh-baptist-church/", "Shiloh Baptist Church")],
         "cta": ("HAVE WINDOWS LIKE THESE?", "Send photos and the town the church is in. Estimates are free."),
     },
     "doors-and-windows": {
@@ -50,7 +50,7 @@ GALLERIES = {
             ("custom-geometric-circles", "CIRCLES AND LINES", "Leaded window with circles, crossing lines and pale amber accents", "Circles and crossing lines in several clear textures, with a little amber."),
             ("custom-modern-abstract", "MODERN PANEL", "Modern leaded glass panel with circles, bars and several clear textures", "Large circles and slanted bars, in several kinds of clear textured glass."),
         ],
-        "links": [("/services/stained-leaded-glass/", "Stained glass doors"), ("/services/door-glass-repair/", "Front door glass repair"), ("/services/beveled-glass/", "Beveled glass repair"), ("/services/colored-textured-glass/", "Colored and textured glass"), ("/services/custom-design/", "Custom design")],
+        "links": [("/services/stained-leaded-glass/", "Stained glass doors"), ("/services/door-glass-repair/", "Front door glass repair"), ("/services/beveled-glass/", "Beveled glass repair"), ("/services/colored-textured-glass/", "Colored and textured glass"), ("/services/bathroom-windows/", "Bathroom windows"), ("/services/custom-design/", "Custom design")],
         "cta": ("SEE SOMETHING CLOSE?", "Tell us which photo, and send one of your door or window."),
     },
 }

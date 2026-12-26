@@ -26,7 +26,7 @@ JOBS = [
         ("Four broken pieces in a leaded bathroom window, repaired.", "HomeAdvisor, 2025"),
         ("A large stained glass window over a tub that had cracked, repaired.", "HomeAdvisor, 2019"),
         ("A bathroom window. The customer posted before and after photos.", "Google"),
-    ], [("/services/residential-repair/", "Stained glass repair"), ("/services/colored-textured-glass/", "Glass for bathrooms and entries")]),
+    ], [("/services/residential-repair/", "Stained glass repair"), ("/services/bathroom-windows/", "Bathroom windows")]),
     ("LAMPS", [
         ("A lamp made by the customer's mother with one broken panel. After the repair the customer could not tell which panel had been replaced.", "Google, 2026"),
         ("A family lamp the customer had been told could not be fixed. We put the pieces back together.", "HomeAdvisor, 2020"),

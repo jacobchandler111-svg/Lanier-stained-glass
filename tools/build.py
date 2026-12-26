@@ -74,7 +74,8 @@ SERVICES = [
     ("door-glass-repair", "Front Door Glass Repair", "Leaded, beveled and stained glass in doors, sidelights and transoms."),
     ("beveled-glass", "Beveled Glass Repair", "Broken bevels replaced, and new beveled panels for doors, sidelights and windows."),
     ("lamp-repair", "Lamp Repair", "Cracked pieces and loose solder in stained glass and Tiffany-style shades."),
-    ("colored-textured-glass", "Colored and Textured Glass", "Color, light and privacy for bathrooms, entries and stairways."),
+    ("bathroom-windows", "Bathroom Windows", "Stained and leaded glass that lets in daylight and blurs the view."),
+    ("colored-textured-glass", "Colored and Textured Glass", "Color, light and privacy for entries, stairways and other rooms."),
 ]
 SERVICE_BY_SLUG = {s[0]: s for s in SERVICES}
 
@@ -604,6 +605,8 @@ def service_page(slug):
       </a>
     </section>"""
     sections = photo_sections(p.get("sections", []))
+    if p.get("note"):
+        sections += focus_section({"focus_title": p["note"][0], "focus": p["note"][1]})
     churchy = "church" in slug or "historic" in slug
     photo_link = {"lamp-repair": "", "custom-design": ""}.get(slug, f'<a href="/gallery/church-windows/" class="text-navy-700 font-semibold hover:underline">More church window photos</a> · ' if churchy
                   else f'<a href="/gallery/doors-and-windows/" class="text-navy-700 font-semibold hover:underline">More door and home window photos</a> · ')
@@ -770,7 +773,7 @@ def guide_page(slug):
     sources = "".join(f'<li><a class="text-navy-700 underline" href="{u}" rel="noopener">{esc(n)}</a></li>' for n, u in g["sources"])
     checked = f'<p class="mt-2">{g["checked"]}</p>' if g.get("checked") else ""
     article = {"@context": "https://schema.org", "@type": "Article", "headline": html.unescape(g["title"].split(" | ")[0]), "description": html.unescape(g["description"]),
-               "url": SITE + route, "mainEntityOfPage": SITE + route, "datePublished": "2026-12-23",
+               "url": SITE + route, "mainEntityOfPage": SITE + route, "datePublished": g.get("published", "2026-12-23"),
                "author": {"@id": f"{SITE}/#business"}, "publisher": {"@id": f"{SITE}/#business"}}
     if g.get("photo"):
         article["image"] = f"{SITE}/assets/photos/{g['photo'][0]}.jpg"
