@@ -22,7 +22,7 @@ HUB_FAQS = [
     ("Can you add windows that match the ones we have?",
      "Send us photos of the existing windows. Older glass cannot always be matched exactly, so it is worth looking at that before anything else is decided."),
     ("How far do you travel for church work?",
-     "Within about an eight-hour drive of Buford, Georgia. That covers Georgia, Tennessee, the Carolinas, Alabama, and Florida as far as Orlando and Tampa. See our <a class=\"underline\" href=\"/locations/\">service area</a>."),
+     "In every county of Georgia, Tennessee, South Carolina, North Carolina, Alabama and Florida. The studio is in Buford, Georgia. See our <a class=\"underline\" href=\"/locations/\">service area</a>."),
 ]
 
 GUIDES = {

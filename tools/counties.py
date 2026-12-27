@@ -1,7 +1,7 @@
 """Counties by state, with straight-line miles from the Buford studio to the middle of the county.
 
-Names and center points: U.S. Census Bureau, TIGERweb, read December 2026. Every county is listed here;
-build.py leaves out the ones past the edge of the service area.
+Names and center points: U.S. Census Bureau, TIGERweb, read December 2026. Every county is listed here
+and on the state pages (Jacob, Dec 27, 2026: open to work in every county of the six states).
 """
 
 COUNTIES = {

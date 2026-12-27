@@ -233,7 +233,7 @@ def footer():
       <div>
         <p class="text-white font-semibold mb-2">States We Cover</p>
         <ul>{states}</ul>
-        <p class="mt-3">About an eight-hour drive from Buford. <a href="/locations/" class="underline hover:text-white">Service area</a></p>
+        <p class="mt-3">Every county in all six states. <a href="/locations/" class="underline hover:text-white">Service area</a></p>
       </div>
     </div>
     <div class="border-t border-white/10 pt-4 pb-20 lg:pb-4 px-4 text-center text-xs flex flex-wrap justify-center gap-x-6 gap-y-2">
@@ -356,6 +356,9 @@ TOWN_PHOTOS = {
     "gainesville-ga": ("church-sanctuary-arched-pair", "Pair of arched stained glass windows in a church sanctuary"),
     "lawrenceville-ga": ("residential-arched-diamond-entry", "Arched leaded glass entry window with a diamond pattern"),
     "atlanta-ga": ("church-gothic-sanctuary-finished", "Finished gothic stained glass windows in a sanctuary"),
+    "cumming-ga": ("leaded-moorish-geometric", "Clear leaded glass window in a repeating Moorish pattern"),
+    "marietta-ga": ("residential-arched-diamond-entry", "Arched front door with leaded glass in the door, sidelights and transom"),
+    "athens-ga": ("church-paired-rose-medallion", "Pair of stained glass windows with round cross medallions"),
 }
 
 
@@ -388,6 +391,9 @@ TOWN_COUNTY = {
     "gainesville-ga": "Gainesville is the county seat of Hall County.",
     "lawrenceville-ga": "Lawrenceville is the county seat of Gwinnett County.",
     "atlanta-ga": "Atlanta is mostly in Fulton County, and part of it is in DeKalb County.",
+    "cumming-ga": "Cumming is the county seat of Forsyth County.",
+    "marietta-ga": "Marietta is the county seat of Cobb County. Roswell and Alpharetta are in Fulton County.",
+    "athens-ga": "Athens is the county seat of Clarke County.",
 }
 
 
@@ -454,24 +460,21 @@ def town_page(t):
     return route, meta, head, main
 
 
-COUNTY_LIMIT = {"florida": 450}  # straight-line miles; about an eight-hour drive (Florida reaches Tampa and Orlando by interstate)
-COUNTY_BANDS = [(0, 50), (50, 100), (100, 150), (150, 200), (200, 300), (300, 450)]
+COUNTY_BANDS = [(0, 50), (50, 100), (100, 150), (150, 200), (200, 300), (300, 450), (450, 700)]  # straight-line miles
 
 
 def county_section(s):
     """Every county we cover in a state, grouped by distance so people can look theirs up."""
-    everything = COUNTIES[s["slug"]]
-    near = [(n, m) for n, m in everything if m <= COUNTY_LIMIT.get(s["slug"], 400)]
-    if len(near) == len(everything):
-        intro = f"All {len(near)} counties in {s['name']} are in our service area."
-    else:
-        intro = f"We cover {len(near)} of the {len(everything)} counties in {s['name']}. The rest are more than an eight-hour drive, so call first if yours is not here."
+    near = COUNTIES[s["slug"]]
+    intro = f"All {len(near)} counties in {s['name']} are in our service area."
+    if max(m for _, m in near) > 450:
+        intro += " The farthest ones are a long day's drive, so send photos of everything at the start."
     groups = []
     for low, high in COUNTY_BANDS:
         rows = [(n, m) for n, m in near if (low < m or low == 0) and m <= high]
         if not rows:
             continue
-        label = f"Within {high} miles" if low == 0 else f"More than {low} miles" if high == 450 else f"{low} to {high} miles"
+        label = f"Within {high} miles" if low == 0 else f"More than {low} miles" if high == 700 else f"{low} to {high} miles"
         items = "".join(f'<li class="flex justify-between gap-2 border-b border-brass-600/20 py-1.5"><span>{n} County</span><span class="whitespace-nowrap text-lead-900/70">{m} mi</span></li>' for n, m in rows)
         groups.append(f"""<details class="border border-brass-600/30 bg-white rounded p-4"{"" if groups else " open"}>
           <summary class="font-semibold text-navy-900 cursor-pointer">{label} ({len(rows)})</summary>
@@ -955,7 +958,7 @@ def hub_page():
     <section class="mx-auto max-w-5xl px-4 py-10">
       <p class="text-brass-600 uppercase tracking-wider text-xs font-semibold">Where We Work</p>
       <h1 class="font-display text-4xl md:text-5xl text-navy-900 mt-2 tracking-wide">SERVICE AREA</h1>
-      <p class="mt-6 text-lg max-w-prose">Our studio is in Buford, Georgia. From here we take on stained glass work within about an eight-hour drive: all of Georgia, plus Tennessee, South Carolina, North Carolina, Alabama and Florida.</p>
+      <p class="mt-6 text-lg max-w-prose">Our studio is in Buford, Georgia. From here we take on stained glass work in every county of six states: Georgia, Tennessee, South Carolina, North Carolina, Alabama and Florida. Pick a state below to find your county.</p>
       <p class="mt-4 max-w-prose">Church and historic window restoration, custom design, leaded glass and repairs. Send a photo and the town, and we will talk through the job.</p>
     </section>
     <section class="mx-auto max-w-5xl px-4 pb-12">
@@ -975,7 +978,7 @@ def hub_page():
   </main>"""
     meta = {
         "title": "Service Area | Lanier Stained Glass, Buford GA",
-        "description": "Stained glass repair, custom windows and church restoration within about eight hours of Buford, GA: Georgia and five nearby states.",
+        "description": "Stained glass repair, custom windows and church restoration in every county of Georgia, Tennessee, the Carolinas, Alabama and Florida, from Buford, GA.",
     }
     head = ld(breadcrumb([("Home", "/"), ("Service Area", route)]))
     return route, meta, head, main

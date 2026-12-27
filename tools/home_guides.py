@@ -63,6 +63,37 @@ HOME_GUIDES = {
         "links": [("residential-repair", "Stained glass repair"), ("door-glass-repair", "Front door glass repair"), ("lamp-repair", "Lamp repair")],
         "cta": ("GET A FREE ESTIMATE", "Send photos, the rough size and your town."),
     },
+    "stained-glass-window-cost": {
+        "photo": ("custom-geometric-circles", "Leaded window of clear textured glass with circles and pale amber accents"),
+        "card": ("What a New Window Costs", "Why there is no price list, and what makes one window more work than another."),
+        "title": "How Much Does a Stained Glass Window Cost? | Lanier",
+        "description": "What changes the cost of a new stained or leaded glass window for a home or church, and what to send for a free estimate. No set prices.",
+        "h1": ("WHAT A NEW WINDOW COSTS", "stained glass for homes and churches"),
+        "intro": "We do not have a price list or a starting price. Each window is made for one opening, so we price it by estimate, and the estimate is free. These are the things that change the number.",
+        "sections": [
+            ("HOW MANY PIECES IT HAS", """<p>Every piece of glass is cut, fitted and joined by hand. A pattern of large diamonds goes together faster than a garden scene with hundreds of small leaves, even when both fill the same opening.</p>
+<p class="mt-3">This is often the easiest place to save money. Ask for a simpler drawing with bigger pieces, and keep the detail for the part people will look at.</p>"""),
+            ("THE SIZE OF THE OPENING", """<p>A bigger window takes more glass and more lead. Past a certain size it is also divided into sections, with bars behind it to hold it flat.</p>"""),
+            ("THE GLASS YOU CHOOSE", """<p>Clear textured glass is usually the simpler choice. Some colors cost more to make than others, reds and pinks among them, and handmade sheets cost more than machine-made ones. Beveled pieces are ground and polished along the edges, which adds to the price too.</p>"""),
+            ("PAINTED DETAIL", """<p>Faces, hands, folds in clothing and lettering are painted onto the glass and fired in a kiln, sometimes more than once. A window with painted figures takes far more hours than one made only of colored shapes.</p>"""),
+            ("THE SHAPE", """<p>Straight sides are simplest. Arches, circles and pointed tops need a careful pattern taken from the opening itself, and more of the glass has to be cut on a curve.</p>"""),
+            ("GETTING IT IN PLACE", """<p>A panel that hangs in front of a window you already have is a small job. One that goes into a door, up a stairwell or high in a sanctuary wall takes more time and more equipment. How far you are from Buford matters as well.</p>"""),
+            ("FOR A CHURCH", """<p>The number of windows and how alike they are both count. A set that shares one border and changes only the picture in the middle is less drawing than eight separate designs. Some churches do one wall first and the rest later. Our pages on <a class="text-navy-700 underline" href="/services/new-church-windows/">new church windows</a> and <a class="text-navy-700 underline" href="/churches/memorial-windows/">memorial windows</a> go through the planning.</p>"""),
+            ("WHAT TO SEND FOR AN ESTIMATE", """<ul class="list-disc pl-5 space-y-2"><li>A photo of the opening, taken straight on</li><li>The width and height of the glass you can see</li><li>One or two pictures of windows you like</li><li>Colors you want, or clear glass only</li><li>The town, and how high off the floor the window is</li></ul>
+<p class="mt-3">If you have an amount in mind, say so at the start. It is easier to draw something that fits than to cut a design down afterward.</p>"""),
+        ],
+        "faqs": [
+            ("Is there a price per square foot?", "We do not quote one. Two windows of the same size can be days apart in work if one is plain diamonds and the other has painted figures."),
+            ("How much do church stained glass windows cost?", "It depends on the number of windows, their size and how much painting there is. Send photos and rough measurements of each opening and we will work out an estimate for the set."),
+            ("Do you have a minimum or a starting price?", "No. Tell us what you want and we will estimate that job. Estimates are free."),
+            ("Is leaded glass with no color cheaper?", "It can be, but the pattern matters more than the color. A clear window full of small bevels can be more work than a simple colored one."),
+            ("What if I already have a window that needs fixing?", "That is a different kind of job. See <a class=\"underline\" href=\"/guides/stained-glass-repair-cost/\">what repair costs</a>, or <a class=\"underline\" href=\"/churches/restoration-cost/\">what church restoration costs</a>."),
+        ],
+        "published": "2026-12-27",
+        "sources": [],
+        "links": [("custom-design", "Custom stained glass"), ("new-church-windows", "New church windows"), ("stained-leaded-glass", "Stained glass doors and leaded glass"), ("bathroom-windows", "Bathroom windows")],
+        "cta": ("GET A FREE ESTIMATE", "Send a photo of the opening, its rough size and your town."),
+    },
     "cleaning-stained-glass": {
         "photo": ("residential-bathroom-arched-tub", "Arched leaded glass window with two side panels above a bathtub"),
         "card": ("How to Clean It", "Safe ways to clean stained and leaded glass, and what to keep off it."),
