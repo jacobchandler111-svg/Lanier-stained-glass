@@ -51,7 +51,7 @@ HOME_GUIDES = {
             ("THE KIND OF GLASS", """<p>Clear and common colored glass is easier to replace than streaky, textured or beveled glass. Painted glass takes the most work, since the painting has to be copied onto new glass and fired.</p>"""),
             ("THE LEAD AND SOLDER", """<p>If the lead is sound, the repair can stay small. If it is split, stretched or loose all over, fixing one piece will not last, and it makes more sense to rebuild the panel.</p>"""),
             ("WHERE THE PANEL IS", """<p>A panel you can lift out is simpler than one sealed in a door, set between two panes or high above a stairway. Distance matters too. For one small piece a long way from Buford, the trip can cost more than the repair, and we would rather say so on the phone.</p>"""),
-            ("REPAIR OR REPLACE", """<p>For a panel you care about, an older one or one that was made for the opening, repair is usually worth pricing first. For a mass-produced door insert, ask for both. A new insert is sometimes the cheaper answer.</p>"""),
+            ("REPAIR OR REPLACE", """<p>For a panel you care about, an older one or one that was made for the opening, repair is usually worth pricing first. For a mass-produced door insert, ask for both. A new insert is sometimes the cheaper answer. More on <a class="text-navy-700 underline" href="/services/door-glass-repair/">front door glass repair</a>.</p>"""),
         ],
         "faqs": [
             ("Can you give me a price over the phone?", "Photos work better. With a picture of the whole panel, a close-up and the rough size, we can tell you what kind of job it is."),
@@ -100,7 +100,7 @@ HOME_GUIDES = {
         "intro": "Stained is about the color of the glass. Leaded is about how the pieces are held together. One window can be both.",
         "sections": [
             ("STAINED GLASS", """<p>Strictly, stained glass is colored glass, or glass with color painted on and fired. In everyday use, people say it for almost any window made of small pieces.</p>"""),
-            ("WHAT IS LEADED GLASS?", """<p>Leaded glass is a window or panel built from separate pieces of glass, joined by strips of lead called came. The glass can be colored or completely clear. Many front doors have leaded glass with no color in it at all.</p>
+            ("WHAT IS LEADED GLASS?", """<p>Leaded glass is a window or panel built from separate pieces of glass, joined by strips of lead called came. The glass can be colored or completely clear. Many front doors have leaded glass with no color in it at all. See <a class="text-navy-700 underline" href="/services/stained-leaded-glass/">stained glass doors and leaded glass</a>.</p>
 <p class="mt-3">The lead is in the strips and in the solder at the joints. Lead crystal, the kind used for drinking glasses, is a different thing.</p>"""),
             ("COPPER FOIL", """<p>Each piece is wrapped in thin copper tape and soldered to the next. The lines can be finer than lead came, so it is common in lamps and small, detailed panels.</p>"""),
             ("BEVELED GLASS", """<p>Clear glass with its edges ground at an angle. The edges bend the light and can throw small rainbows. It is popular in front doors and sidelights.</p>"""),
