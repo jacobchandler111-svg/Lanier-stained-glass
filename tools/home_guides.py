@@ -67,23 +67,27 @@ HOME_GUIDES = {
         "photo": ("residential-bathroom-arched-tub", "Arched leaded glass window with two side panels above a bathtub"),
         "card": ("How to Clean It", "Safe ways to clean stained and leaded glass, and what to keep off it."),
         "title": "How to Clean Stained Glass Windows | Lanier Stained Glass",
-        "description": "How to clean stained and leaded glass windows safely: start with water, what soap to use, what to avoid, and when to leave old painted glass alone.",
+        "description": "How to clean stained and leaded glass windows and lamps: start with water, why to skip Windex and vinegar, and when to leave old painted glass alone.",
         "h1": ("HOW TO CLEAN IT", "stained and leaded glass windows"),
         "intro": "Most stained glass needs very little cleaning. A dry, soft cloth takes care of dust, and plain water takes care of most of the rest.",
         "sections": [
             ("LOOK BEFORE YOU WIPE", """<p>Check for loose pieces, split lead, sharp bits of solder that could snag the cloth, and paint that is flaking. If you find any of those, stop. If the panel moves when you touch it, it needs repair before it needs cleaning.</p>"""),
             ("STEP BY STEP", """<ol class="list-decimal pl-5 space-y-2"><li>Dust it with a dry, soft cloth</li><li>Dampen a clean, soft cloth with water. Wet the cloth, not the window</li><li>Work from the top down, a small area at a time</li><li>If water is not enough, add a drop of mild dish soap. The National Park Service names Ivory and Dawn as examples</li><li>Go over it again with clean water so no soap is left behind</li><li>Dry it with a soft cloth, including along the lead</li></ol>"""),
-            ("WHAT TO KEEP OFF IT", """<ul class="list-disc pl-5 space-y-2"><li>Scouring pads, wire brushes and gritty cleaners</li><li>Spray aimed straight at the glass, which can run in behind the lead</li><li>Vinegar and other acidic or strong cleaners. The Park Service asks for a neutral cleaner</li><li>Metal polish on the lead</li></ul>
+            ("WHAT TO KEEP OFF IT", """<ul class="list-disc pl-5 space-y-2"><li>Scouring pads, wire brushes and gritty cleaners</li><li>Spray aimed straight at the glass, which can run in behind the lead</li><li>Glass cleaners with ammonia in them, which is most of the ones sold for house windows</li><li>Vinegar and other acidic or strong cleaners. The Park Service asks for a neutral cleaner</li><li>Metal polish on the lead</li></ul>
 <p class="mt-3">Water left sitting on a window can etch the glass and corrode the metal, so drying matters as much as washing.</p>"""),
+            ("CAN YOU USE WINDEX, VINEGAR OR PEROXIDE?", """<ul class="list-disc pl-5 space-y-2"><li><strong>Windex and other window sprays:</strong> no. The Park Service says most household glass cleaners contain ammonia and should not be used on stained or leaded glass</li><li><strong>Vinegar:</strong> no. It is an acid, and the same advice rules out acidic cleaners because they can damage the glass</li><li><strong>Hydrogen peroxide:</strong> the Park Service pages we read do not mention it. We would stay with water and mild soap</li></ul>"""),
             ("PAINTED AND VERY OLD GLASS", """<p>Faces, lettering and folds in clothing are often painted on. Old paint can come off with the dirt. Test one small spot that nobody will notice. If any color comes off on the cloth, leave the window alone and ask someone who works on stained glass.</p>"""),
+            ("CHURCH WINDOWS", """<p>Candle and incense smoke can leave a dark film on the inside over the years, and it builds up slowly enough that nobody notices. Cleaning it off can bring back a lot of light. Church glass is often painted, so test first, and leave high windows to someone with the right equipment. Our <a class="text-navy-700 underline" href="/churches/inspection-checklist/">window checklist</a> covers what to look for from the floor.</p>"""),
+            ("STAINED GLASS LAMPS", """<ol class="list-decimal pl-5 space-y-2"><li>Unplug the lamp and let the bulb cool</li><li>Dust the shade inside and out with a dry, soft cloth or a soft brush</li><li>Wipe it with a barely damp cloth, and keep water away from the socket and wiring</li><li>Dry it right away</li></ol>
+<p class="mt-3">If a piece is loose or the solder has split, stop there. See <a class="text-navy-700 underline" href="/services/lamp-repair/">lamp repair</a>.</p>"""),
             ("LEAD", """<p>The strips between the pieces are lead. Wash your hands afterward, and do not sand or scrape them. A white powder on the lead is corrosion, so leave it alone and have it looked at.</p>"""),
         ],
         "faqs": [
             ("Can I use vinegar on stained glass?", "We would skip it. Vinegar is an acid, and the Park Service recommends a neutral cleaner. Water and a drop of mild soap will handle normal dirt."),
             ("How often should it be cleaned?", "The Park Service suggests a dry wipe about once a month and a light cleaning up to twice a year. Leave heavy cleaning to a professional."),
-            ("How do I clean a stained glass lamp?", "Unplug it and let it cool. Dust it, then use a barely damp cloth and dry it right away. Keep water away from the wiring."),
+            ("What do you clean stained glass with?", "Water on a soft cloth, tried first. If that is not enough, add a drop of mild dish soap, then go over it again with clean water and dry it."),
         ],
-        "sources": [NPS_CARE],
+        "sources": [NPS_CARE, BRIEF_33],
         "links": [("residential-repair", "Stained glass repair"), ("historic-window-restoration", "Historic window restoration"), ("church-restoration", "Church window restoration")],
         "cta": ("FOUND SOMETHING LOOSE?", "Send a photo of it. We will tell you whether it needs work."),
     },
