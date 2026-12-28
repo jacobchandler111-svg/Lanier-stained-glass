@@ -129,7 +129,7 @@ GUIDES = {
             ("FLAME, VINE AND PELICAN", """<ul class="list-disc pl-5 space-y-2"><li><strong>Flame:</strong> the Holy Spirit, from the tongues of fire at Pentecost (Acts 2:3)</li><li><strong>Vine and grapes:</strong> the tie between Christ and his followers, and the wine of communion</li><li><strong>Pelican feeding her young:</strong> the sacrifice of Jesus. People in the Middle Ages believed she wounded her own breast to feed them</li><li><strong>Peacock:</strong> eternal life</li></ul>"""),
             ("COLORS", """<p>Meanings vary from one church to another, but these are common:</p>
 <ul class="mt-3 list-disc pl-5 space-y-2"><li><strong>Blue:</strong> heaven, and often Mary</li><li><strong>Red:</strong> sacrifice, and the Holy Spirit</li><li><strong>White:</strong> purity and joy</li><li><strong>Green:</strong> life and growth</li><li><strong>Gold:</strong> glory</li><li><strong>Purple:</strong> royalty, and repentance</li></ul>"""),
-            ("CHOOSING SYMBOLS FOR A NEW WINDOW", """<p>Start with what matters to your church: a verse, a ministry, a person being remembered. One clear symbol usually reads better from the back pew than five small ones. The shape of the opening matters too. See <a class="text-navy-700 underline" href="/churches/window-types/">church window types</a>.</p>"""),
+            ("CHOOSING SYMBOLS FOR A NEW WINDOW", """<p>Start with what matters to your church: a verse, a ministry, a person being remembered. One clear symbol usually reads better from the back pew than five small ones. For whole-window ideas with photos, see <a class="text-navy-700 underline" href="/churches/design-ideas/">church stained glass designs</a>. The shape of the opening matters too. See <a class="text-navy-700 underline" href="/churches/window-types/">church window types</a>.</p>"""),
         ],
         "faqs": [
             ("What do stained glass windows represent in churches?", "Most show a Bible story, a person or a symbol of the faith. Many also carry a name, because the window was given in memory of someone."),
@@ -179,6 +179,43 @@ GUIDES = {
                     ("Britain Express, Dictionary of Church Architecture: Lancet", "https://www.britainexpress.com/church-history.htm?term=Lancet"), ("Wikipedia, Rose window", "https://en.wikipedia.org/wiki/Rose_window")],
         "cta": ("NOT SURE WHAT YOU HAVE?", "Send a photo of the window and the town the church is in. We will tell you what we can see."),
     },
+    "design-ideas": {
+        "published": "2026-12-28",
+        "card": ("Design Ideas", "One cross, a matching wall, painted scenes or plain color, with photos of each."),
+        "title": "Church Stained Glass Designs and Ideas | Lanier",
+        "description": "Church stained glass design ideas with photos: a cross behind the pulpit, matching sanctuary walls, Bible scenes, modern patterns and simple color.",
+        "h1": ("CHURCH STAINED GLASS DESIGNS", "ideas for old and new sanctuaries"),
+        "intro": "You do not need a finished drawing to get started. It helps to know what kind of window you like and where people will see it from. These are the main choices, with photos from our gallery.",
+        "scripts": True,
+        "sections": [
+            ("ONE CROSS UP FRONT", """<p>A single window behind the pulpit or over the platform is where everyone is already looking. A cross is the plainest choice and it reads from the back pew.</p>
+<figure class="mt-4 max-w-xs"><img src="/assets/photos/church-gothic-sanctuary-finished.jpg" alt="Blue Gothic-arched stained glass window with a white cross above a church platform, between two screens" class="lsg-zoomable w-full rounded shadow-md" style="aspect-ratio:1/1;object-fit:cover;" loading="lazy" data-sizes="320px" /><figcaption class="mt-2 text-xs text-lead-900/70">A white cross on blue, above the platform</figcaption></figure>
+<p class="mt-4">If your church uses screens or stage lights, take a photo with everything switched on. A window beside a bright screen needs strong shapes and deep color to hold its own.</p>"""),
+            ("A MATCHING WALL", """<p>When a sanctuary has a row of openings, the same frame and colors in each one ties the room together. The picture in the middle can change from window to window.</p>
+<figure class="mt-4 max-w-xs"><img src="/assets/photos/church-installation-six-windows.jpg" alt="Row of blue arched stained glass windows along a church wall" class="lsg-zoomable w-full rounded shadow-md" style="aspect-ratio:1/1;object-fit:cover;" loading="lazy" data-sizes="320px" /><figcaption class="mt-2 text-xs text-lead-900/70">One frame and color, with a round scene in each</figcaption></figure>
+<p class="mt-4">You can also start with two or three windows and add the others later. Draw the whole wall first, so the last window still matches the first. The photos from <a class="text-navy-700 underline" href="/gallery/shiloh-baptist-church/">Shiloh Baptist Church</a> show plain windows turned into a set.</p>"""),
+            ("BIBLE SCENES IN A CIRCLE", """<p>A full painted scene takes a lot of work. A round scene in the middle of a simpler window still tells the story, and the rest of the glass can stay light.</p>
+<figure class="mt-4 max-w-xs"><img src="/assets/photos/church-arched-medallion.jpg" alt="Arched stained glass window with a round painted scene of Christ kneeling in prayer" class="lsg-zoomable w-full rounded shadow-md" style="aspect-ratio:3/4;object-fit:cover;" loading="lazy" data-sizes="320px" /><figcaption class="mt-2 text-xs text-lead-900/70">Christ in prayer, with pale glass around the scene</figcaption></figure>"""),
+            ("SYMBOLS IN PLACE OF PICTURES", """<p>A cross, a dove, a crown or grapes on a vine can say a good deal with no painted faces. Symbols also suit a small opening, where a whole scene would be hard to make out. See <a class="text-navy-700 underline" href="/churches/window-symbols/">what the symbols mean</a>.</p>
+<figure class="mt-4 max-w-xs"><img src="/assets/photos/church-paired-rose-medallion.jpg" alt="Pair of stained glass windows with round cross medallions and small gold crosses at the base" class="lsg-zoomable w-full rounded shadow-md" style="aspect-ratio:1/1;object-fit:cover;" loading="lazy" data-sizes="320px" /><figcaption class="mt-2 text-xs text-lead-900/70">Round crosses at the top and small gold ones below</figcaption></figure>"""),
+            ("MODERN CHURCH STAINED GLASS", """<p>Modern windows lean on shape and color more than pictures. Bands of one color, rays from a corner or a loose cross made of straight lines all work in a newer building with plain walls.</p>
+<p class="mt-3">Glass can be clear, too. Textured and beveled pieces catch the light and blur the parking lot without changing the color of the room. The panel below is not from a church, but a chapel or an entry hall could use the same idea.</p>
+<figure class="mt-4 max-w-xs"><img src="/assets/photos/custom-modern-abstract.jpg" alt="Modern leaded glass panel with circles, bars and several clear textures" class="lsg-zoomable w-full rounded shadow-md" style="aspect-ratio:3/4;object-fit:cover;" loading="lazy" data-sizes="320px" /><figcaption class="mt-2 text-xs text-lead-900/70">Circles and bars in clear textured glass</figcaption></figure>"""),
+            ("BAPTIST, CATHOLIC, METHODIST AND OTHER CHURCHES", """<p>There is no one rule, and two churches of the same kind can be very different. In general, Catholic, Episcopal and Lutheran churches are more likely to show Mary, the saints or the sacraments. Many Baptist churches keep to a cross, a dove, an open Bible or scenes from the life of Jesus.</p>
+<p class="mt-3">If you would like your denomination's emblem in the glass, find out first whether it has rules for using it.</p>"""),
+            ("HOW MUCH LIGHT DO YOU WANT?", """<p>Deep reds and blues make a room darker. Pale and streaked glass lets more daylight in. Stand in the sanctuary on a Sunday morning and again in the late afternoon, and notice where the sun lands and whether anyone is squinting.</p>
+<p class="mt-3">A common answer is strong color in the border and the middle, with lighter glass around them.</p>"""),
+            ("HELPING A COMMITTEE AGREE", """<ul class="list-disc pl-5 space-y-2"><li>Ask each person to bring two photos of windows they like and one they do not</li><li>Pick the verse, symbol or subject before the colors</li><li>Decide who has the last word</li><li>Look at the drawing from as far away as the back pew</li><li>Check that names, dates and verses are spelled right before anything is made</li></ul>"""),
+        ],
+        "faqs": [
+            ("Do Protestant churches have stained glass windows?", "Many do. Some show Bible scenes, and others use a cross, a symbol or plain colored glass."),
+            ("Can we bring our own drawing or idea?", "Yes. A sketch, a photo of a window you like or just a verse is enough to start the conversation. Send it with a photo of the opening."),
+            ("Can a new window match the old ones?", "It can be drawn to go with them, using the same border, layout and main colors. An exact match to old glass is not always available."),
+            ("What does a church window cost?", "We do not have a set price. Size, the number of pieces and any painting all change it. See <a class=\"underline\" href=\"/guides/stained-glass-window-cost/\">what changes the cost of a new window</a>. Estimates are free."),
+        ],
+        "sources": [],
+        "cta": ("HAVE AN IDEA IN MIND?", "Send a photo of the opening and anything you like the look of. Estimates are free."),
+    },
     "memorial-windows": {
         "published": "2026-12-26",
         "card": ("Memorial Windows", "What to write on one, where the name goes, and what to do with an old one."),
@@ -203,7 +240,7 @@ GUIDES = {
 <p class="mt-3">Write down what the church knows about the family. The date on a plaque is not always the age of the window. The National Park Service notes that windows were often put in before a donor was found.</p>
 <p class="mt-3">If the glass is cracked or the panel has bowed, the lettering and painted pieces can often be kept while the lead around them is replaced. More on <a class="text-navy-700 underline" href="/services/church-restoration/">church window repair</a>.</p>"""),
             ("WHEN A CHURCH CLOSES, MOVES OR BURNS", """<p>A memorial window does not have to be lost with the building. One of our customers had a window from a family church that burned down. It came out of the fire in three damaged pieces. We repaired it and cut it down from about 4 by 8 feet, so it would fit in the customer's home office.</p>
-<p class="mt-3">If a building is about to be sold or torn down, ask who owns the windows, take photos, and do not pull them out yourself. Send us the photos first.</p>"""),
+<p class="mt-3">If a building is about to be sold or torn down, ask who owns the windows, take photos, and do not pull them out yourself. Send us the photos first. Our guide to <a class="text-navy-700 underline" href="/guides/old-stained-glass-windows/">old stained glass windows</a> covers hanging, framing and fitting one somewhere new.</p>"""),
         ],
         "faqs": [
             ("How much does a memorial window cost?", "It depends on the size, the detail and how high the opening is. We do not have a set price. Send a photo of the opening and the rough size, and the estimate is free."),
@@ -230,6 +267,7 @@ GUIDES = {
             ("WHEN TO CALL SOMEONE", """<ul class="list-disc pl-5 space-y-2"><li><strong>Now:</strong> glass that is loose or falling, or a panel that moves when touched. Keep people out from under it</li><li><strong>Soon:</strong> a bulge of more than about an inch and a half, new cracks, or water coming in</li><li><strong>Keep watching:</strong> a slight, steady curve in an old window with no cracks</li></ul>"""),
         ],
         "faqs": [
+            ("Why is our stained glass window leaking?", "Water can come in around the frame, or between the glass and the lead once the old sealing putty has dried out. The National Park Service says a leaded window cannot be properly sealed while it is still in place, so it has to come out for that. Check the frame and any outside cover first."),
             ("Who should do the yearly check?", "Anyone careful who knows the building, such as a trustee or custodian. Having the same person do it each year makes changes easier to spot."),
             ("Can you look at our photos?", "Yes. Send the straight-on and side photos with the window numbers. Estimates are free."),
         ],
@@ -239,10 +277,10 @@ GUIDES = {
     "choosing-a-studio": {
         "photo": ("church-installation-progress", "Church hall with stained glass windows in place and building materials on the floor"),
         "card": ("Choosing a Studio", "What to ask any stained glass studio, including us, before you sign."),
-        "title": "How to Choose a Stained Glass Restoration Studio | Lanier",
-        "description": "Questions a church should ask before hiring a stained glass studio: references, written scope, insurance, lead safety and what happens while windows are out.",
+        "title": "How to Choose a Church Stained Glass Company | Lanier",
+        "description": "Questions a church should ask before hiring a stained glass company: references, written scope, insurance, lead safety and who covers the openings.",
         "h1": ("CHOOSING A STUDIO", "questions to ask before you hire anyone"),
-        "intro": "Church windows are hard to replace, so take your time. These questions are fair to ask any studio, including us.",
+        "intro": "Church windows are hard to replace, so take your time. These questions are fair to ask any stained glass company or restoration contractor, including us.",
         "sections": [
             ("ABOUT THEIR WORK", """<ul class="list-disc pl-5 space-y-2"><li>Can we see church windows you have worked on, and talk to someone there?</li><li>Who will do the work, and where?</li><li>Have you worked on windows of this age, or with painted glass?</li></ul>
 <p class="mt-3">The National Park Service suggests getting at least three bids and checking references. It also recommends firms accredited by the Stained Glass Association of America. Ask about that, and check references whatever the answer.</p>"""),

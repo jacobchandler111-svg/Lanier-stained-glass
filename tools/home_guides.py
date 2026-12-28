@@ -39,6 +39,40 @@ HOME_GUIDES = {
         "links": [("residential-repair", "Stained glass repair"), ("door-glass-repair", "Front door glass repair"), ("lamp-repair", "Lamp repair")],
         "cta": ("SEND A PHOTO OF THE BREAK", "One picture of the whole panel and one close-up is a good start. Estimates are free."),
     },
+    "old-stained-glass-windows": {
+        "published": "2026-12-28",
+        "photo": ("historic-arched-julia-brown", "Arched stained glass window with a round Nativity scene and streaked amber glass"),
+        "card": ("Old Stained Glass Windows", "How to hang, frame, fit or save an old stained glass window."),
+        "title": "What to Do With Old Stained Glass Windows | Lanier",
+        "description": "Ideas for old and vintage stained glass windows: how to hang or frame one, fit it to a new opening, use it with double-pane windows, and tell if it needs repair.",
+        "h1": ("OLD STAINED GLASS WINDOWS", "how to hang, frame, fit or save one"),
+        "intro": "Maybe it came from a family church, an old house or a salvage yard, and now it is leaning against a wall in the garage. An old window can often be used again, even when it is cracked or the wrong size.",
+        "sections": [
+            ("CHECK IT BEFORE YOU HANG IT", """<p>Look along the panel from the side. A slight wave is normal in an old window. If it bulges more than about an inch and a half, or moves when you press it gently, it should be repaired before it goes up.</p>
+<ul class="mt-3 list-disc pl-5 space-y-2"><li>Look for split lead and broken solder joints, mostly around the edges</li><li>Push a fingernail into the wood frame. Soft wood will not hold a screw</li><li>Photograph any name or mark, often in the lower right corner</li><li>Wash your hands after handling old lead, and keep children away from loose bits</li></ul>
+<p class="mt-3">Cracked pieces do not rule it out. See <a class="text-navy-700 underline" href="/guides/repair-cracked-stained-glass/">whether it can be repaired</a>.</p>"""),
+            ("HOW TO HANG A STAINED GLASS WINDOW", """<p>Hang it from the frame and never from the lead. Lead is soft, and a loop soldered to the edge of a large panel can pull it apart over time.</p>
+<ul class="mt-3 list-disc pl-5 space-y-2"><li>Weigh it first. Stand on a bathroom scale with it and then without it</li><li>Use two hangers, one near each top corner, each rated for more than the full weight</li><li>Screw into a stud, a beam or solid window trim, not only drywall</li><li>Add a small bumper or hook at the bottom so it cannot swing</li></ul>
+<p class="mt-3">For a tall or heavy window, a ledge or a pair of brackets under the frame is safer than chain alone.</p>"""),
+            ("FRAMING AN OLD PANEL", """<p>A bare panel needs a frame before it is hung or moved much. Wood is the usual choice. The groove has to be deep enough to cover the edge lead, and the panel should sit in it without being squeezed. A big panel may also need a bar across the back.</p>"""),
+            ("USING IT WITH DOUBLE-PANE WINDOWS", """<p>You can keep the window you have. The old panel goes on the room side, either hung in front of the glass or set into the trim, and the newer window still keeps out the weather. Leave a little air space between the two so damp is not trapped.</p>"""),
+            ("MAKING IT FIT A DIFFERENT OPENING", """<p>If the panel is too small, a wider frame or a border of plain glass can make up the space. If it is too big, it can sometimes be cut down.</p>
+<p class="mt-3">One customer had a memorial window from a family church that burned. It came out of the fire in three damaged pieces. We repaired it and cut it down from about 4 by 8 feet, so it would fit in their home office. More on <a class="text-navy-700 underline" href="/services/custom-design/">custom sizes and installation</a>.</p>"""),
+            ("OTHER PLACES FOR ONE", """<ul class="list-disc pl-5 space-y-2"><li>Between two rooms, or over an inside doorway</li><li>In a pantry or office door</li><li>In front of a bathroom window that faces the neighbors</li><li>In a church hall or chapel, when a congregation moves and takes its windows along</li></ul>
+<p class="mt-3">If the window belonged to a church, read about <a class="text-navy-700 underline" href="/churches/memorial-windows/">saving a memorial window</a>.</p>"""),
+            ("MOVING AND STORING IT", """<p>Carry it upright on its edge, with two people if it is large. Lying flat with nothing under it, a leaded panel can fold in the middle. Store it standing up too, somewhere dry, with padding behind it and nothing leaning on it.</p>"""),
+        ],
+        "faqs": [
+            ("How long does stained glass last?", "The glass can last for centuries. The lead wears out first. The National Park Service says lead usually lasts 75 to 200 years, depending on its quality, the design and the weather. After that the same glass can be put back together with new lead."),
+            ("Are old stained glass windows valuable?", "Some are. It depends on who made it, its age, its condition and who wants it. A signature helps, so photograph the lower right corner. An appraiser can put a figure on it."),
+            ("Can you install a window I already have?", "Often, yes. Send a photo of the window, a photo of the opening and the measurements of both."),
+            ("Can I hang one outside?", "It is hard on the lead, the putty and a wood frame. Indoors, or behind other glass, it will stay in better shape."),
+            ("Can you still see the design if it is not in a window?", "Colored glass needs light behind it. On a plain wall it looks dark unless a light is placed behind the panel."),
+        ],
+        "sources": [NPS_CARE, BRIEF_33],
+        "links": [("residential-repair", "Stained glass repair"), ("historic-window-restoration", "Stained glass restoration"), ("custom-design", "Custom design and installation")],
+        "cta": ("HAVE AN OLD WINDOW?", "Send one photo of the whole panel, one from the side, and the measurements. Estimates are free."),
+    },
     "stained-glass-repair-cost": {
         "photo": ("residential-arched-diamond-entry", "Arched front door with leaded glass in the door, sidelights and transom"),
         "card": ("What Repair Costs", "The things that move the price of a repair up or down."),

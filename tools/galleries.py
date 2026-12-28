@@ -28,7 +28,7 @@ GALLERIES = {
             ("church-sanctuary-pews-three", "FROM THE BACK PEW", "Church sanctuary with stained glass windows along a white wall", "How the windows look from across the sanctuary."),
             ("historic-arched-julia-brown", "MEMORIAL WINDOW", "Arched stained glass window with a round Nativity scene and a memorial inscription at the base", "A round Nativity scene above amber streaked glass. The lettering at the base is a memorial."),
         ],
-        "links": [("/services/church-restoration/", "Church repair and restoration"), ("/services/new-church-windows/", "New church windows"), ("/churches/window-symbols/", "What the symbols mean"), ("/churches/window-types/", "Church window types"), ("/churches/memorial-windows/", "Memorial windows"), ("/gallery/rock-springs-church/", "Rock Springs Church"), ("/gallery/shiloh-baptist-church/", "Shiloh Baptist Church")],
+        "links": [("/services/church-restoration/", "Church repair and restoration"), ("/services/new-church-windows/", "New church windows"), ("/churches/window-symbols/", "What the symbols mean"), ("/churches/window-types/", "Church window types"), ("/churches/design-ideas/", "Design ideas"), ("/churches/memorial-windows/", "Memorial windows"), ("/gallery/rock-springs-church/", "Rock Springs Church"), ("/gallery/shiloh-baptist-church/", "Shiloh Baptist Church")],
         "cta": ("HAVE WINDOWS LIKE THESE?", "Send photos and the town the church is in. Estimates are free."),
     },
     "doors-and-windows": {
