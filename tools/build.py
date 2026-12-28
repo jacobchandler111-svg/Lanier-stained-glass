@@ -117,9 +117,18 @@ def short_hours(m):
 
 # ---------------------------------------------------------------- schema
 
+def town_state(t):
+    """The state a town page belongs to. Towns are in Georgia unless they say otherwise."""
+    return next(x for x in STATES if x["slug"] == t.get("state", "georgia"))
+
+
+def place(t):
+    return f"{t['name']}, {town_state(t)['abbr']}"
+
+
 def business_schema():
     area = [{"@type": "State", "name": s["name"]} for s in STATES]
-    area += [{"@type": "City", "name": f"{t['name']}, GA"} for t in TOWNS]
+    area += [{"@type": "City", "name": place(t)} for t in TOWNS]
     return {
         "@context": "https://schema.org",
         "@type": "ProfessionalService",
@@ -204,7 +213,7 @@ def header(route):
 
 
 def footer():
-    towns = "\n".join(f'<li><a href="/locations/{t["slug"]}/" class="inline-block py-1 hover:text-white">{t["name"]}, GA</a></li>' for t in TOWNS)
+    towns = "\n".join(f'<li><a href="/locations/{t["slug"]}/" class="inline-block py-1 hover:text-white">{place(t)}</a></li>' for t in TOWNS)
     states = "\n".join(f'<li><a href="/locations/{s["slug"]}/" class="inline-block py-1 hover:text-white">{s["name"]}</a></li>' for s in STATES)
     services = "\n".join(f'<li><a href="/services/{slug}/" class="inline-block py-1 hover:text-white">{n}</a></li>' for slug, n, _ in SERVICES)
     guides = "\n".join(f'<li><a href="/churches/{slug}/" class="inline-block py-1 hover:text-white">{g["card"][0]}</a></li>' for slug, g in GUIDES.items())
@@ -359,6 +368,9 @@ TOWN_PHOTOS = {
     "cumming-ga": ("leaded-moorish-geometric", "Clear leaded glass window in a repeating Moorish pattern"),
     "marietta-ga": ("residential-arched-diamond-entry", "Arched front door with leaded glass in the door, sidelights and transom"),
     "athens-ga": ("church-paired-rose-medallion", "Pair of stained glass windows with round cross medallions"),
+    "greenville-sc": ("residential-double-door-entry", "White double front doors with arched stained glass panels"),
+    "asheville-nc": ("church-messiah-murphy", "Pointed-arch stained glass window in pink, blue, green and gold, set in a dark wood wall", "Episcopal Church of the Messiah, Murphy, North Carolina"),
+    "chattanooga-tn": ("church-installation-six-windows", "Row of blue arched stained glass windows along a church wall"),
 }
 
 
@@ -394,12 +406,17 @@ TOWN_COUNTY = {
     "cumming-ga": "Cumming is the county seat of Forsyth County.",
     "marietta-ga": "Marietta is the county seat of Cobb County. Roswell and Alpharetta are in Fulton County.",
     "athens-ga": "Athens is the county seat of Clarke County.",
+    "greenville-sc": "Greenville is the county seat of Greenville County.",
+    "asheville-nc": "Asheville is the county seat of Buncombe County.",
+    "chattanooga-tn": "Chattanooga is the county seat of Hamilton County.",
 }
 
 
 def town_page(t):
     name, route = t["name"], f"/locations/{t['slug']}/"
-    others = [x for x in TOWNS if x["slug"] != t["slug"]]
+    state = town_state(t)
+    away = state["slug"] != "georgia"
+    others = [x for x in TOWNS if x["slug"] != t["slug"] and (town_state(x)["slug"] != "georgia") == away]
     if t.get("home"):
         trip = "Our studio is here"
         trip_detail = f"{BIZ['street']}, {BIZ['city']}, GA {BIZ['zip']}."
@@ -407,27 +424,27 @@ def town_page(t):
         trip = fmt_minutes(t["minutes"]).capitalize() + " from the studio"
         trip_detail = f"{t['miles']:g} miles via {t['route']}, from {BIZ['street']} in Buford."
     faqs = t["faqs"]
-    photo, alt = TOWN_PHOTOS[t["slug"]]
+    photo, alt, *where = TOWN_PHOTOS[t["slug"]]
     nearby = " · ".join(f'<a href="/locations/{x["slug"]}/" class="text-navy-700 hover:underline">{x["name"]}</a>' for x in others)
     main = f"""<main id="main">
     <nav aria-label="Breadcrumb" class="mx-auto max-w-4xl px-4 pt-6 text-xs text-navy-700">
-      <a href="/" class="inline-block py-1.5 hover:underline">Home</a> · <a href="/locations/" class="inline-block py-1.5 hover:underline">Service Area</a> · <span>{name}, GA</span>
+      <a href="/" class="inline-block py-1.5 hover:underline">Home</a> · <a href="/locations/" class="inline-block py-1.5 hover:underline">Service Area</a> · <span>{place(t)}</span>
     </nav>
     <section class="mx-auto max-w-4xl px-4 py-10 grid md:grid-cols-5 gap-10 items-start">
       <div class="md:col-span-3">
         <p class="text-brass-600 uppercase tracking-wider text-xs font-semibold">Service Area</p>
-        <h1 class="font-display text-4xl md:text-5xl text-navy-900 mt-2 tracking-wide">{t['h1']}<br/><span class="text-navy-700 text-3xl md:text-4xl">in {name}, Georgia</span></h1>
+        <h1 class="font-display text-4xl md:text-5xl text-navy-900 mt-2 tracking-wide">{t['h1']}<br/><span class="text-navy-700 text-3xl md:text-4xl">in {name}, {state["name"]}</span></h1>
         <p class="mt-6 text-lg">{t['note']}</p>
         <div class="mt-6 border border-brass-600/40 bg-white p-5 rounded">
           <p class="text-brass-600 uppercase tracking-wider text-xs font-semibold">{trip}</p>
           <p class="mt-1 text-sm">{trip_detail}</p>
-          <p class="mt-1 text-sm">{TOWN_COUNTY[t["slug"]]} <a href="/locations/georgia/#counties" class="text-navy-700 underline">See every county we cover</a>.</p>
+          <p class="mt-1 text-sm">{TOWN_COUNTY[t["slug"]]} <a href="/locations/{state["slug"]}/#counties" class="text-navy-700 underline">See every county we cover</a>.</p>
           <p class="mt-2 text-sm"><a href="{BIZ['maps']}" class="text-navy-700 font-semibold hover:underline">Open in Google Maps</a></p>
         </div>
       </div>
       <figure class="md:col-span-2">
         <img src="/assets/photos/{photo}.jpg" alt="{alt}" class="w-full rounded shadow-xl" style="aspect-ratio:4/5;object-fit:cover;" data-sizes="(min-width: 768px) 320px, 100vw" />
-        <figcaption class="mt-2 text-xs text-lead-900/70">Work by Lanier Stained Glass</figcaption>
+        <figcaption class="mt-2 text-xs text-lead-900/70">{where[0] if where else "Work by Lanier Stained Glass"}</figcaption>
       </figure>
     </section>
     {photo_sections(t.get("sections", []), "max-w-4xl", "py-7", "From our gallery")}
@@ -441,8 +458,8 @@ def town_page(t):
     </section>
     {faq_block(faqs)}
     <section class="mx-auto max-w-4xl px-4 pb-14 text-sm">
-      <h2 class="font-display text-lg text-navy-900 tracking-wide">NEARBY</h2>
-      <p class="mt-2">{nearby} · <a href="/locations/georgia/" class="text-navy-700 hover:underline">All of Georgia</a></p>
+      <h2 class="font-display text-lg text-navy-900 tracking-wide">{"OTHER CITIES" if away else "NEARBY"}</h2>
+      <p class="mt-2">{nearby} · <a href="/locations/{state["slug"]}/" class="text-navy-700 hover:underline">All of {state["name"]}</a></p>
     </section>
     {cta_band("START WITH A PHOTO", f"Tell us about the window in {name}. A photo and a rough size are a good start.")}
   </main>"""
@@ -450,10 +467,10 @@ def town_page(t):
         "title": t["title"],
         "description": f"{t['summary']} " + (f"Call {BIZ['phone']}." if t.get("home") else f"Studio {fmt_minutes(t['minutes'])} away in Buford. Call {BIZ['phone']}."),
     }
-    service_ld = {"@context": "https://schema.org", "@type": "Service", "name": f"Stained glass services in {name}, GA",
-                  "provider": {"@id": f"{SITE}/#business"}, "areaServed": {"@type": "City", "name": f"{name}, GA"},
+    service_ld = {"@context": "https://schema.org", "@type": "Service", "name": f"Stained glass services in {place(t)}",
+                  "provider": {"@id": f"{SITE}/#business"}, "areaServed": {"@type": "City", "name": f"{place(t)}"},
                   "url": SITE + route}
-    head = "\n  ".join([ld(breadcrumb([("Home", "/"), ("Service Area", "/locations/"), (f"{name}, GA", route)])),
+    head = "\n  ".join([ld(breadcrumb([("Home", "/"), ("Service Area", "/locations/"), (f"{place(t)}", route)])),
                         ld(service_ld), ld(faq_schema(faqs))])
     if t.get("sections"):
         meta["scripts"] = ["/js/gallery.js"]
@@ -503,7 +520,8 @@ def state_page(s):
     name, route = s["name"], f"/locations/{s['slug']}/"
     cities = s["cities"]
     photo, alt, *where = STATE_PHOTOS[s["slug"]]
-    rows = "\n".join(f"""<tr class="border-t border-brass-600/20"><td class="py-2 pr-4">{c}, {s['abbr']}</td><td class="py-2 pr-4 text-right">{mi}</td><td class="py-2 text-right">{short_hours(m)}</td></tr>"""
+    pages = {t["name"]: f'<a href="/locations/{t["slug"]}/" class="text-navy-700 underline">{t["name"]}</a>' for t in TOWNS if town_state(t) is s}
+    rows = "\n".join(f"""<tr class="border-t border-brass-600/20"><td class="py-2 pr-4">{pages.get(c, c)}, {s['abbr']}</td><td class="py-2 pr-4 text-right">{mi}</td><td class="py-2 text-right">{short_hours(m)}</td></tr>"""
                      for c, mi, m in cities)
     projects = ""
     if s.get("projects"):
@@ -516,7 +534,7 @@ def state_page(s):
           <p class="mt-4">In 2024 we restored the historic stained glass windows of Rock Springs Church in Elberton, a sanctuary built in the early 1900s.</p>
           <a href="/gallery/rock-springs-church/" class="mt-4 inline-block text-navy-700 font-semibold hover:underline">See the Rock Springs project</a>
           <p class="mt-4 text-sm">Also in Georgia: <a href="/gallery/shiloh-baptist-church/" class="text-navy-700 font-semibold hover:underline">Shiloh Baptist Church in Carlton</a>, with before and after photos.</p>
-          <p class="mt-6 text-sm">Near the studio: {" · ".join(f'<a href="/locations/{t["slug"]}/" class="text-navy-700 hover:underline">{t["name"]}</a>' for t in TOWNS)}</p>
+          <p class="mt-6 text-sm">Near the studio: {" · ".join(f'<a href="/locations/{t["slug"]}/" class="text-navy-700 hover:underline">{t["name"]}</a>' for t in TOWNS if town_state(t) is s)}</p>
         </div>
       </div>
     </section>"""
@@ -942,10 +960,14 @@ def reviews_page():
 
 def hub_page():
     route = "/locations/"
-    towns = "\n".join(f"""<a href="/locations/{t['slug']}/" class="block border border-brass-600/30 bg-white p-4 rounded hover:border-navy-700 hover:shadow-md transition">
-          <span class="font-display text-navy-900 tracking-wide">{t['name'].upper()}, GA</span>
+    def cards(items):
+        return "\n".join(f"""<a href="/locations/{t['slug']}/" class="block border border-brass-600/30 bg-white p-4 rounded hover:border-navy-700 hover:shadow-md transition">
+          <span class="font-display text-navy-900 tracking-wide">{place(t).upper()}</span>
           <span class="block mt-1 text-sm">{'Home studio' if t.get('home') else f"{short_hours(t['minutes'])} · {t['miles']:g} miles"}</span>
-        </a>""" for t in TOWNS)
+        </a>""" for t in items)
+
+    towns = cards([t for t in TOWNS if town_state(t)["slug"] == "georgia"])
+    cities = cards([t for t in TOWNS if town_state(t)["slug"] != "georgia"])
     states = "\n".join(f"""<a href="/locations/{s['slug']}/" class="block border border-brass-600/30 bg-white p-5 rounded hover:border-navy-700 hover:shadow-md transition">
           <span class="font-display text-lg text-navy-900 tracking-wide">{s['name'].upper()}</span>
           <span class="block mt-1 text-sm">{", ".join(c[0] for c in s['cities'][:4])} and more</span>
@@ -965,6 +987,9 @@ def hub_page():
       <h2 class="font-display text-2xl text-navy-900 tracking-wide">NEAR THE STUDIO</h2>
       <div class="lsg-leading mt-3"></div>
       <div class="mt-6 grid sm:grid-cols-2 lg:grid-cols-4 gap-4">{towns}</div>
+      <h2 class="mt-10 font-display text-2xl text-navy-900 tracking-wide">CITIES IN OTHER STATES</h2>
+      <div class="lsg-leading mt-3"></div>
+      <div class="mt-6 grid sm:grid-cols-2 lg:grid-cols-4 gap-4">{cities}</div>
       <p class="mt-3 text-xs text-lead-900/70">Drive times from Google Maps, from {BIZ['street']}, Buford.</p>
     </section>
     <section class="bg-white border-y border-brass-600/30">

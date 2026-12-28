@@ -229,6 +229,206 @@ TOWNS = [
                  ("Do you cover the counties around Athens?", "Yes. That includes Oconee, Madison, Jackson, Barrow, Oglethorpe and Elbert counties, and every other county in Georgia."),
                  ("What does church window restoration cost?", "There is no flat price. The state of the lead, the size and how the window is reached all change it. See <a class=\"underline\" href=\"/churches/restoration-cost/\">what restoration costs</a>. Estimates are free.")],
     },
+    {
+        "slug": "greenville-sc",
+        "state": "south-carolina",
+        "name": "Greenville",
+        "minutes": 124,
+        "miles": 112,
+        "route": "I-85 N",
+        "title": "Stained Glass Repair in Greenville, SC | Doors and Churches",
+        "h1": "STAINED GLASS REPAIR",
+        "summary": "Stained and leaded glass repair for doors, homes and churches in Greenville, SC.",
+        "feature": ["door-glass-repair", "residential-repair", "church-restoration"],
+        "note": "We repair and make stained and leaded glass in Greenville and across the Upstate. It is a straight run up I-85 from the studio, about two hours each way.",
+        "sections": [
+            (
+                "LEADED GLASS DOORS IN GREENVILLE",
+                "residential-arched-diamond-entry",
+                "Arched front door with leaded glass in the door, sidelights and curved transom",
+                [
+                    "A front entry can hold four or five separate leaded panels: one or two in the doors, one on each side and one across the top. When one cracks, the others can usually stay where they are.",
+                    "Check the other panels while you have the camera out. Look for bent lead near the bottom edge and any piece that moves when you touch it. It is easier to fix two panels on one trip than to come back for the second.",
+                    "See <a class=\"text-navy-700 underline\" href=\"/services/door-glass-repair/\">front door glass repair</a>, or <a class=\"text-navy-700 underline\" href=\"/services/stained-leaded-glass/\">new stained glass doors and sidelights</a>.",
+                ],
+            ),
+            (
+                "HISTORIC DISTRICTS IN GREENVILLE",
+                "leaded-clear-floral-medallion",
+                "Clear leaded glass panel with a beveled floral center and scrolled corners",
+                [
+                    "The city has seven preservation districts: Colonel Elias Earle, East Park, Hampton-Pinckney, Heritage, Overbrook, Pettigru and West End. Changes to the outside of a building in one of them can need a Certificate of Appropriateness.",
+                    "Ask the city's <a class=\"text-navy-700 underline\" href=\"https://www.greenvillesc.gov/1238/Historic-Review-Board\" rel=\"noopener\">Historic Review Board</a> before the work is booked. Tell them whether the same glass is going back in or the design is changing, because those are different questions.",
+                    "For the glass itself, read about <a class=\"text-navy-700 underline\" href=\"/services/historic-window-restoration/\">stained glass restoration</a>.",
+                ],
+            ),
+            (
+                "CHURCH WINDOWS IN THE UPSTATE",
+                "church-paired-arched-red",
+                "Two arched church windows with red and blue borders and round painted scenes",
+                [
+                    "We repair, restore and make church windows in Greenville, Spartanburg, Anderson and the towns between them. The nearest church job we can show you is <a class=\"text-navy-700 underline\" href=\"/gallery/rock-springs-church/\">Rock Springs Church</a> in Elberton, Georgia, close to the South Carolina line. We restored its windows in 2024.",
+                    "If the building committee is still deciding what to do, start with <a class=\"text-navy-700 underline\" href=\"/churches/restoration-cost/\">what changes the cost of a restoration</a> and <a class=\"text-navy-700 underline\" href=\"/churches/choosing-a-studio/\">what to ask a studio</a>.",
+                ],
+            ),
+        ],
+        "focus_title": "MAKING THE TRIP COUNT",
+        "focus": [
+            "At two hours each way, we would like to know the job before we leave. Send a photo of the whole window or door, a close-up of the damage and a rough width and height.",
+            "Tell us if a neighbor or another church nearby has glass that needs looking at. Two stops in the same town can be planned for one day.",
+            "A lamp or a small framed panel can come to Buford instead, by appointment. See <a class=\"text-navy-700 underline\" href=\"/services/lamp-repair/\">lamp repair</a>.",
+        ],
+        "faqs": [
+            (
+                "Is this Greenville, South Carolina?",
+                "Yes. We also work in Greenville, North Carolina, which is a much longer drive. See our <a class=\"underline\" href=\"/locations/north-carolina/\">North Carolina page</a>.",
+            ),
+            (
+                "Do you cover Spartanburg, Greer and Simpsonville?",
+                "Yes, along with Easley, Anderson, Clemson and every county in the state. The full list is on our <a class=\"underline\" href=\"/locations/south-carolina/#counties\">South Carolina page</a>.",
+            ),
+            (
+                "What does stained glass repair cost in Greenville?",
+                "There is no set price. It depends on how many pieces are broken, the state of the lead and whether the panel has to come out. See <a class=\"underline\" href=\"/guides/stained-glass-repair-cost/\">what repair costs</a>. Estimates are free.",
+            ),
+        ],
+    },
+    {
+        "slug": "asheville-nc",
+        "state": "north-carolina",
+        "name": "Asheville",
+        "minutes": 188,
+        "miles": 159,
+        "route": "US-23 N",
+        "title": "Stained Glass Repair in Asheville, NC | Church and Home",
+        "h1": "STAINED GLASS REPAIR AND NEW WINDOWS",
+        "summary": "Church and home stained glass, repaired or made new, in Asheville, NC.",
+        "feature": ["church-restoration", "historic-window-restoration", "custom-design"],
+        "note": "We work on stained and leaded glass for churches and homes in Asheville and the mountain counties around it. The window shown here is in western North Carolina too, at Episcopal Church of the Messiah in Murphy.",
+        "sections": [
+            (
+                "KEEPING A MOUNTAIN VIEW",
+                "leaded-moorish-geometric",
+                "Clear leaded glass window in a repeating curved lattice pattern",
+                [
+                    "Leaded glass does not have to hide what is outside. The window pictured here is all clear glass. The lead makes the pattern, and you still see straight through it.",
+                    "For a window you want to look out of, put the color and the texture around the edge and leave the middle clear. For a bathroom or a stair that faces the road, do it the other way around.",
+                    "Read about <a class=\"text-navy-700 underline\" href=\"/services/custom-design/\">custom stained glass</a> and the kinds of <a class=\"text-navy-700 underline\" href=\"/services/colored-textured-glass/\">colored and textured glass</a>.",
+                ],
+            ),
+            (
+                "REPAIRS IN OLDER ASHEVILLE HOUSES",
+                "leaded-clear-arched-diamond",
+                "Clear leaded glass panel with a diamond lattice inside a beveled arch",
+                [
+                    "In an old house, the wood around the panel matters as much as the glass. If the frame is soft or painted shut, the panel is harder to take out safely. Get a photo of the frame as well as the crack.",
+                    "Asheville has local historic districts, and Montford is one of them. Work on the outside of a building there can need the city's approval, so call the Historic Resources Commission before you change a window.",
+                    "Our guide to <a class=\"text-navy-700 underline\" href=\"/guides/old-stained-glass-windows/\">old stained glass windows</a> covers checking, framing and moving one.",
+                ],
+            ),
+            (
+                "CHURCHES IN WESTERN NORTH CAROLINA",
+                "church-tiffany-christ-medallion",
+                "Round stained glass window of Christ in prayer against a deep blue sky",
+                [
+                    "We take on church windows from Murphy and Franklin over to Asheville, Hendersonville and Hickory. That can be one cracked panel, a full set that needs new lead, or <a class=\"text-navy-700 underline\" href=\"/services/new-church-windows/\">new windows</a> for a building that has none.",
+                    "Small churches often have no one in charge of the windows. Pick one person, give them the <a class=\"text-navy-700 underline\" href=\"/churches/inspection-checklist/\">window checklist</a> and have them send us the photos. More on <a class=\"text-navy-700 underline\" href=\"/services/church-restoration/\">church window restoration</a>.",
+                ],
+            ),
+        ],
+        "focus_title": "PLANNING WORK THREE HOURS AWAY",
+        "focus": [
+            "Asheville is about three hours from the studio by US-23, so photos come first. They tell us whether a panel can be fixed where it is or has to come back to Buford.",
+            "If a panel has to come out, ask how the opening will be closed while it is gone. Plan for that before the weather turns cold.",
+            "You can bring a lamp or a loose panel to us by appointment. Stand it on its edge in the car, with padding on both sides. Do not lay it flat.",
+        ],
+        "faqs": [
+            (
+                "Have you worked in western North Carolina?",
+                "Yes. One of the churches we have worked for is Episcopal Church of the Messiah in Murphy. Its window is pictured on this page.",
+            ),
+            (
+                "Do you cover Hendersonville, Waynesville and Brevard?",
+                "Yes. We cover Henderson, Haywood, Transylvania and Madison counties, and every other county in the state. See the <a class=\"underline\" href=\"/locations/north-carolina/#counties\">North Carolina county list</a>.",
+            ),
+            (
+                "Is it worth sending a small repair this far?",
+                "Sometimes not, and we will tell you so. A lamp or a small panel is a different matter, because you can bring it to the studio.",
+            ),
+            (
+                "How do I get a price?",
+                "By estimate, and estimates are free. Send photos, rough sizes and your town.",
+            ),
+        ],
+    },
+    {
+        "slug": "chattanooga-tn",
+        "state": "tennessee",
+        "name": "Chattanooga",
+        "minutes": 151,
+        "miles": 146,
+        "route": "I-75 N",
+        "title": "Stained Glass Repair in Chattanooga, TN | Church Windows",
+        "h1": "CHURCH AND HOME STAINED GLASS REPAIR",
+        "summary": "Church window restoration and stained glass repair in Chattanooga, TN.",
+        "feature": ["church-restoration", "new-church-windows", "residential-repair"],
+        "note": "We repair and restore church windows in Chattanooga, make new ones, and fix stained and leaded glass in homes. The studio is in Buford, Georgia, about two and a half hours away by I-75.",
+        "sections": [
+            (
+                "CHURCH WINDOW REPAIR IN CHATTANOOGA",
+                "church-sanctuary-pews-three",
+                "Church sanctuary with stained glass windows along a white wall",
+                [
+                    "Most churches do not need every window done at once. Sort them into three lists: the ones that are loose or leaking, the ones that are cracked but steady, and the ones that only need watching. The first list is the job. The other two are the plan for later years.",
+                    "Then look at which wall gets the most sun and rain. Those windows often age faster than the ones across the aisle.",
+                    "Read about <a class=\"text-navy-700 underline\" href=\"/services/church-restoration/\">church window repair and restoration</a>, and the <a class=\"text-navy-700 underline\" href=\"/churches/grants/\">grants</a> that have helped churches pay for it.",
+                ],
+            ),
+            (
+                "ST. ELMO, FORT WOOD, BATTERY PLACE AND FERGER PLACE",
+                "leaded-clear-cross-floral",
+                "Tall clear leaded glass window with a beveled flower design",
+                [
+                    "These are Chattanooga's four local historic districts. The city's Historic Zoning Commission reviews outside changes there, and the owner applies for a Certificate of Appropriateness.",
+                    "Start at the <a class=\"text-navy-700 underline\" href=\"https://chattanooga.gov/stay-informed/zoning-maps/historic-planning-zoning\" rel=\"noopener\">city's historic zoning page</a>. Have photos of the window as it is now, and a note of what stays and what changes.",
+                    "A cracked piece in an old leaded window can often be replaced and the rest kept. See <a class=\"text-navy-700 underline\" href=\"/guides/repair-cracked-stained-glass/\">how cracked stained glass is repaired</a>.",
+                ],
+            ),
+            (
+                "CLEVELAND, DALTON AND NORTHWEST GEORGIA",
+                "residential-bathroom-three-panels",
+                "Three stained glass panels of potted plants around a bathtub",
+                [
+                    "Cleveland is about as far from us as Chattanooga, and Dalton is about two hours. We take jobs in all three, and in Ringgold, Fort Oglethorpe and Signal Mountain.",
+                    "For a home that can mean a <a class=\"text-navy-700 underline\" href=\"/services/door-glass-repair/\">leaded front door</a>, a <a class=\"text-navy-700 underline\" href=\"/services/bathroom-windows/\">bathroom window</a> or a stair landing. If you want new glass, send a picture of a style you like along with the size of the opening.",
+                ],
+            ),
+        ],
+        "focus_title": "WHAT TO SEND FROM CHATTANOOGA",
+        "focus": [
+            "For a church: the number of windows, one photo of each from inside, and the height of the sill from the floor. Mention any balcony, pews or organ that would be in the way of a ladder.",
+            "For a home: the whole window, a close-up of the break, and a photo from outside if there is a storm window over it.",
+            "If you are not sure what you are looking at, <a class=\"text-navy-700 underline\" href=\"/churches/window-types/\">church window types</a> has drawings with the name of each shape.",
+        ],
+        "faqs": [
+            (
+                "Do you travel to Chattanooga?",
+                "Yes. It is about 146 miles from the studio, and one of our shorter trips into Tennessee.",
+            ),
+            (
+                "Do you make new church windows too?",
+                "Yes. See <a class=\"underline\" href=\"/churches/design-ideas/\">church stained glass designs</a> for ideas, with photos.",
+            ),
+            (
+                "Which Tennessee counties do you cover?",
+                "All 95, including Hamilton, Bradley, Marion and Sequatchie. They are listed on our <a class=\"underline\" href=\"/locations/tennessee/#counties\">Tennessee page</a>.",
+            ),
+            (
+                "What does it cost?",
+                "We price each job by estimate, and estimates are free. Our guide to <a class=\"underline\" href=\"/churches/restoration-cost/\">church restoration cost</a> explains what changes the number.",
+            ),
+        ],
+    },
 ]
 
 def register_faq(office):
@@ -270,7 +470,7 @@ STATES = [
                   "A slight curve can be left alone and watched. Once a bulge passes about an inch and a half, the usual advice is to take the panel out and flatten it. Our <a class=\"underline\" href=\"/churches/restoration-cost/\">cost guide</a> explains what that involves."],
         "home_title": "LEADED GLASS IN OLDER HOUSES",
         "home": ["Older houses often have leaded glass beside the front door, on the stair landing or above a wide window. The usual trouble is a few cracked pieces and lead that has gone soft.",
-                 "We repair those panels and make new ones to go with them. From Chattanooga or Knoxville, send a photo of each panel and tell us whether it still sits flat."],
+                 "We repair those panels and make new ones to go with them. From <a class=\"underline\" href=\"/locations/chattanooga-tn/\">Chattanooga</a> or Knoxville, send a photo of each panel and tell us whether it still sits flat."],
         "faqs": [("Do you travel to Tennessee?", "Yes. Chattanooga, Cleveland and Knoxville are the shortest trips. Memphis is about seven hours and still inside our range."),
                  register_faq("Tennessee Historical Commission")],
     },
@@ -286,7 +486,7 @@ STATES = [
                   "If your church has windows of that age, start with photos taken from inside in daylight, plus a close-up of any names or dates in the glass."],
         "home_title": "FRONT DOORS AND SIDELIGHTS",
         "home": ["For homes we repair leaded and beveled glass in doors, sidelights and transoms, and make new panels where the old one is past saving.",
-                 "Greenville, Spartanburg and Anderson are close enough that a house call can make sense. For the coast it helps to group the work, such as a door and both sidelights in one trip."],
+                 "<a class=\"underline\" href=\"/locations/greenville-sc/\">Greenville</a>, Spartanburg and Anderson are close enough that a house call can make sense. For the coast it helps to group the work, such as a door and both sidelights in one trip."],
         "faqs": [("Do you work in Charleston and on the coast?", "Yes. Charleston and Myrtle Beach are about five and a half to six and a half hours from the studio, so we plan those trips around the whole job."),
                  register_faq("South Carolina Department of Archives and History")],
     },
@@ -302,7 +502,7 @@ STATES = [
                   "You do not have to do every window at once. Some churches start with one behind the baptistry or pulpit and add others later. See <a class=\"underline\" href=\"/services/new-church-windows/\">new church windows</a>."],
         "home_title": "LAMPS, PANELS AND WINDOWS",
         "home": ["A lamp or a framed panel can come to us. From Franklin or Murphy the drive to the studio is about two hours, and visits are by appointment.",
-                 "For glass that is fixed in a wall or a door in Asheville, Charlotte or farther east, start with photos and the measurements. We will tell you whether it is one piece or the whole panel."],
+                 "For glass that is fixed in a wall or a door in <a class=\"underline\" href=\"/locations/asheville-nc/\">Asheville</a>, Charlotte or farther east, start with photos and the measurements. We will tell you whether it is one piece or the whole panel."],
         "faqs": [("Do you travel as far as Raleigh and Wilmington?", "Yes. Raleigh is about six and a half hours from Buford and Wilmington about seven. We also take on work farther east, out to the coast."),
                  register_faq("North Carolina State Historic Preservation Office")],
     },
