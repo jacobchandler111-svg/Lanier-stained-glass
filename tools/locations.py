@@ -129,6 +129,10 @@ TOWNS = [
         "feature": ["church-restoration", "residential-repair", "historic-window-restoration"],
         "note": "We repair, restore and make stained glass for churches and homes in Atlanta: sanctuary windows, leaded glass doors, lamps and custom panels. The studio is about 41 miles up I-85.",
         "sections": [
+            ("STAINED GLASS WINDOW REPAIR IN ATLANTA", "leaded-clear-quatrefoil", "Square leaded glass window with a beveled center and an amber border",
+             ["We repair stained and leaded glass windows in Atlanta homes: cracked or missing pieces, sagging lead and broken solder joints. If the panel is still flat, the repair can usually stay small.",
+              "Tell us which floor the window is on, whether it opens, and whether there is a second pane outside it. Those three things affect how the panel comes out.",
+              "Read about <a class=\"text-navy-700 underline\" href=\"/services/residential-repair/\">stained glass repair</a>, <a class=\"text-navy-700 underline\" href=\"/services/historic-window-restoration/\">stained glass restoration</a> for older windows, or <a class=\"text-navy-700 underline\" href=\"/services/custom-design/\">stained glass installation</a> if you want a panel put in."]),
             ("CHURCH STAINED GLASS IN ATLANTA", "church-paired-arched-red", "Two arched church windows with red and blue borders and round painted scenes",
              ["We take on church windows in Atlanta, from one cracked panel to a full sanctuary, and we make new windows too.",
               "Give each window a number before you photograph it, such as north wall 1 to 6. Your building committee and our estimate will then be talking about the same glass. The <a class=\"text-navy-700 underline\" href=\"/churches/inspection-checklist/\">inspection checklist</a> shows what to look for.",

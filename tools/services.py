@@ -149,7 +149,7 @@ PAGES = {
         "h1": ("STAINED GLASS REPAIR", "doors, windows and lamps"),
         "intro": [
             "A cracked piece does not usually mean the whole panel is lost. One broken section can often be replaced while the rest of the panel stays as it is.",
-            "We repair stained glass windows and antique leaded glass for homes around Buford and across North Georgia. If you are farther away, call and tell us what is broken.",
+            "We repair stained glass windows and antique leaded glass for homes across Georgia and the states around it. The studio is in Buford, and we also work in Atlanta. Call or email a photo and tell us what is broken.",
         ],
         "photo": ("residential-double-door-entry", "Double front doors with arched stained glass panels"),
         "sections": [
