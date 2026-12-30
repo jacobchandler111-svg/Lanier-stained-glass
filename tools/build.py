@@ -20,6 +20,7 @@ import shutil
 import subprocess
 import sys
 from concurrent.futures import ThreadPoolExecutor
+from datetime import date
 from pathlib import Path
 from urllib.parse import quote
 
@@ -1088,6 +1089,29 @@ def process_photos(written):
     return dims
 
 
+def content_key(doc):
+    """Fingerprint of what a reader sees in <main>: the words, the links and the photos. Menus and styling do not count."""
+    main = re.search(r"<main.*?</main>", doc, re.S)
+    main = main.group(0) if main else doc
+    words = " ".join(re.sub(r"<[^>]+>", " ", re.sub(r"<(script|style).*?</\1>", " ", main, flags=re.S)).split())
+    links = sorted(set(re.findall(r'<a\b[^>]*href="([^"]+)"', main)))
+    photos = sorted(set(re.findall(r'<img\b[^>]*alt="([^"]*)"', main)))
+    return hashlib.sha256(json.dumps([words, links, photos]).encode()).hexdigest()[:16]
+
+
+def last_changed(docs):
+    """Date each page's own content last changed, for the sitemap. Kept in tools/page_dates.json."""
+    store = ROOT / "tools" / "page_dates.json"
+    old = json.loads(store.read_text(encoding="utf-8")) if store.exists() else {}
+    today = date.today().isoformat()
+    new = {}
+    for route, doc in docs.items():
+        key = content_key(doc)
+        new[route] = old[route] if old.get(route, {}).get("key") == key else {"date": today, "key": key}
+    store.write_text(json.dumps(new, indent=1, sort_keys=True) + "\n", encoding="utf-8", newline="\n")
+    return {r: v["date"] for r, v in new.items()}
+
+
 IMG_RE = re.compile(r'<img\b([^>]*?)\bsrc="/assets/photos/([\w-]+)\.jpg"([^>]*?)/?>', re.S)
 
 
@@ -1184,6 +1208,7 @@ def main():
     pages = [p for p in pages if p[0] not in gen_routes] + generated
 
     sitemap = []
+    docs = {}
     page_photos = {}
     for route, meta, head, body in pages:
         scripts = [js_map[s] for s in ["/js/site.js", *meta.get("scripts", [])]]
@@ -1195,11 +1220,13 @@ def main():
         put(dest, doc)
         if not meta.get("noindex"):
             sitemap.append(route)
+            docs[route] = doc
 
     sitemap.sort(key=lambda r: (r != "/", r))
+    changed = last_changed(docs)
     put(OUT / "sitemap.xml",
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n'
-        + "".join(f"  <url><loc>{SITE}{r}</loc>"
+        + "".join(f"  <url><loc>{SITE}{r}</loc><lastmod>{changed[r]}</lastmod>"
                   + "".join(f"<image:image><image:loc>{SITE}/assets/photos/{p}.jpg</image:loc></image:image>" for p in page_photos[r])
                   + "</url>\n" for r in sitemap)
         + "</urlset>\n")
