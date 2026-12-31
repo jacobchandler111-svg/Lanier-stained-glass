@@ -33,6 +33,7 @@ GUIDES = {
         "description": "What changes the cost of church stained glass repair and restoration: the lead, the size, access and how much glass is broken. Free estimates.",
         "h1": ("WHAT RESTORATION COSTS", "church stained glass windows"),
         "intro": "There is no honest flat price for a church window. Two windows the same size can need very different work. These are the things that change the number.",
+        "lead": "What the work itself involves is on our page about <a class=\"text-navy-700 underline\" href=\"/services/church-restoration/\">church stained glass repair and restoration</a>.",
         "sections": [
             ("THE CONDITION OF THE LEAD", """<p>The lead strips between the pieces, called came, wear out long before the glass does. The National Park Service puts their usual life at 75 to 200 years.</p>
 <p class="mt-3">If the lead is sound, a window may only need a few pieces replaced, or fresh cement to seal it. If the lead is worn out, the window has to be taken apart and rebuilt with new lead. That is the most expensive kind of work, because every piece is removed, cleaned and put back by hand.</p>"""),
@@ -57,6 +58,7 @@ GUIDES = {
         "description": "Storm windows and covers over church stained glass can protect it or trap heat and moisture. What to check on your building and what to ask.",
         "h1": ("PROTECTIVE COVERS", "storm glazing over stained glass"),
         "intro": "Many churches have clear plastic or glass over the outside of their stained glass. It can stop a rock. Put on badly, it can also shorten the life of the window behind it.",
+        "lead": "If the window behind the cover bows, rattles or has broken pieces, start with <a class=\"text-navy-700 underline\" href=\"/services/church-restoration/\">church window repair</a>.",
         "sections": [
             ("WHAT A COVER CAN DO", """<p>It can take wind pressure off the window, protect it from vandalism and block some weather. If your building has a real problem with broken glass, a cover may be worth having.</p>"""),
             ("WHAT CAN GO WRONG", """<p>A sealed cover traps air. The space heats up in the sun and moisture collects on the glass. The window then expands and contracts more than it should, and the lead and wood frame suffer for it.</p>
@@ -78,6 +80,7 @@ GUIDES = {
         "description": "Grant programs that can help historic churches pay for building restoration, with match rules and 2027 dates. Checked December 2026.",
         "h1": ("GRANTS", "for church window restoration"),
         "intro": "Restoring a set of church windows is a big expense for a congregation. These programs fund work on historic church buildings. We do not run them or decide who gets one, so check each program's own page before you plan around it.",
+        "lead": "A grant application usually has to describe the work. Our page on <a class=\"text-navy-700 underline\" href=\"/services/historic-window-restoration/\">historic stained glass restoration</a> explains it in plain words.",
         "sections": [
             ("NATIONAL FUND FOR SACRED PLACES", """<ul class="list-disc pl-5 space-y-2"><li>Matching grants of $50,000 to $500,000</li><li>For active congregations in buildings first built as houses of worship</li><li>The building needs historic, cultural or architectural significance. A National Register listing is not required</li><li>Every dollar must be matched in cash</li><li>Next round opens January 12, 2027 and closes March 3, 2027</li></ul>
 <p class="mt-3">The fund looks for urgent repairs to the building itself, and it does not pay for religious art such as murals. Ask them how they treat stained glass before you apply.</p>
@@ -107,6 +110,7 @@ GUIDES = {
         "description": "What church stained glass symbols mean: dove, lamb, fish, anchor, IHS, Chi Rho, Alpha and Omega, crown and cross and more, with photos of real windows.",
         "h1": ("WHAT THE SYMBOLS MEAN", "church stained glass windows"),
         "intro": "Church windows have always told stories in pictures. These are the symbols you are most likely to see and what each one usually stands for, with photos from our gallery where we have one.",
+        "lead": "Thinking about a window with one of these in it? See <a class=\"text-navy-700 underline\" href=\"/services/new-church-windows/\">new stained glass windows for churches</a>. We also <a class=\"text-navy-700 underline\" href=\"/services/church-restoration/\">repair old church windows</a>.",
         "scripts": True,
         "sections": [
             ("SYMBOLS AT A GLANCE", """<table class="w-full text-left"><thead><tr class="border-b border-brass-600/40"><th scope="col" class="py-2 pr-4 font-semibold text-navy-900">Symbol</th><th scope="col" class="py-2 font-semibold text-navy-900">What it usually means</th></tr></thead><tbody><tr class="border-b border-brass-600/20"><th scope="row" class="py-2 pr-4 font-semibold align-top">Cross</th><td class="py-2">Jesus, his death and his resurrection</td></tr><tr class="border-b border-brass-600/20"><th scope="row" class="py-2 pr-4 font-semibold align-top">Alpha and Omega</th><td class="py-2">God as the beginning and the end</td></tr><tr class="border-b border-brass-600/20"><th scope="row" class="py-2 pr-4 font-semibold align-top">Chi Rho</th><td class="py-2">Christ, from the first two letters of the word in Greek</td></tr><tr class="border-b border-brass-600/20"><th scope="row" class="py-2 pr-4 font-semibold align-top">IHS</th><td class="py-2">Jesus, from the first three letters of his name in Greek</td></tr><tr class="border-b border-brass-600/20"><th scope="row" class="py-2 pr-4 font-semibold align-top">Crown</th><td class="py-2">The reward after this life</td></tr><tr class="border-b border-brass-600/20"><th scope="row" class="py-2 pr-4 font-semibold align-top">Dove</th><td class="py-2">The Holy Spirit, or peace</td></tr><tr class="border-b border-brass-600/20"><th scope="row" class="py-2 pr-4 font-semibold align-top">Lamb</th><td class="py-2">Jesus as the Lamb of God</td></tr><tr class="border-b border-brass-600/20"><th scope="row" class="py-2 pr-4 font-semibold align-top">Fish</th><td class="py-2">Jesus Christ, God's Son, Savior</td></tr><tr class="border-b border-brass-600/20"><th scope="row" class="py-2 pr-4 font-semibold align-top">Anchor</th><td class="py-2">Hope</td></tr><tr class="border-b border-brass-600/20"><th scope="row" class="py-2 pr-4 font-semibold align-top">Flame</th><td class="py-2">The Holy Spirit</td></tr><tr class="border-b border-brass-600/20"><th scope="row" class="py-2 pr-4 font-semibold align-top">Lily</th><td class="py-2">Purity, and the resurrection at Easter</td></tr><tr class="border-b border-brass-600/20"><th scope="row" class="py-2 pr-4 font-semibold align-top">Vine and grapes</th><td class="py-2">Christ and his followers, and communion</td></tr><tr class="border-b border-brass-600/20"><th scope="row" class="py-2 pr-4 font-semibold align-top">Lion, ox, eagle, winged man</th><td class="py-2">The four gospel writers</td></tr></tbody></table>"""),
@@ -147,6 +151,7 @@ GUIDES = {
         "description": "Church window names: lancet, rose, lunette, clerestory, Jesse and more, with drawings of each shape and photos of real stained glass.",
         "h1": ("CHURCH WINDOW TYPES", "shapes, names and styles"),
         "intro": "Most church windows are named for the shape of the opening. The glass inside it has its own names. Here are both, with drawings, and photos from our gallery.",
+        "lead": "We are a stained glass studio in Buford, Georgia. We do <a class=\"text-navy-700 underline\" href=\"/services/church-restoration/\">church window repair and restoration</a> and make <a class=\"text-navy-700 underline\" href=\"/services/new-church-windows/\">new church windows</a>.",
         "scripts": True,
         "sections": [
             ("WHAT ARE CHURCH WINDOWS CALLED?", """<p>Most people call them stained glass windows, and that is the right name for the glass. The window can also have a name of its own, from its shape, where it sits in the building or what it shows.</p>
@@ -190,6 +195,7 @@ GUIDES = {
         "description": "Church stained glass design ideas with photos: a cross behind the pulpit, matching sanctuary walls, Bible scenes, modern patterns and simple color.",
         "h1": ("CHURCH STAINED GLASS DESIGNS", "ideas for old and new sanctuaries"),
         "intro": "You do not need a finished drawing to get started. It helps to know what kind of window you like and where people will see it from. These are the main choices, with photos from our gallery.",
+        "lead": "When you are ready to plan one, see how <a class=\"text-navy-700 underline\" href=\"/services/new-church-windows/\">new church windows</a> go from design to installation.",
         "scripts": True,
         "sections": [
             ("ONE CROSS UP FRONT", """<p>A single window behind the pulpit or over the platform is where everyone is already looking. A cross is the plainest choice and it reads from the back pew.</p>
@@ -227,6 +233,7 @@ GUIDES = {
         "description": "Planning a memorial stained glass window for a church: wording for the inscription, choosing a design, church approval, and saving an old one.",
         "h1": ("MEMORIAL WINDOWS", "stained glass given in someone's memory"),
         "intro": "A memorial window keeps a name in the church long after the people who knew it are gone. It can be a new window, or a name added when an old one is rebuilt.",
+        "lead": "For a brand new one, see <a class=\"text-navy-700 underline\" href=\"/services/new-church-windows/\">new stained glass windows for churches</a>.",
         "scripts": True,
         "sections": [
             ("WHAT TO WRITE ON A MEMORIAL WINDOW", """<p>Shorter is better. The lettering is small, and people read it from a pew or from the aisle. These are common ways to word it:</p>
@@ -262,6 +269,7 @@ GUIDES = {
         "description": "A yearly checklist for church stained glass: bowing, cracks, loose lead, leaks and frames. What to photograph and when to call someone.",
         "h1": ("WINDOW CHECKLIST", "a yearly look at your church's stained glass"),
         "intro": "One person with a phone can do this from the floor. The National Park Service suggests that someone at the building looks over the windows every year, and that a specialist looks every three to five years.",
+        "lead": "If you find damage, our page on <a class=\"text-navy-700 underline\" href=\"/services/church-restoration/\">church stained glass repair</a> explains what can be fixed and what to send us.",
         "sections": [
             ("BEFORE YOU START", """<ul class="list-disc pl-5 space-y-2"><li>Pick a bright day</li><li>Give every window a number and mark it on a simple floor plan</li><li>Use the same numbers every year</li><li>Stay on the floor. Do not lean on a window or press on a bulge</li></ul>"""),
             ("FROM INSIDE", """<ul class="list-disc pl-5 space-y-2"><li>Look along the window from the side. Is it flat, or does it belly in or out?</li><li>Cracked, missing or slipped pieces</li><li>Thin lines of daylight where the glass meets the lead</li><li>Rattling when a door shuts or the wind blows</li><li>White powder on the lead</li><li>Paint that is flaking from faces or lettering</li><li>Water stains on the sill or the wall below</li></ul>"""),
@@ -285,6 +293,7 @@ GUIDES = {
         "description": "Questions a church should ask before hiring a stained glass company: references, written scope, insurance, lead safety and who covers the openings.",
         "h1": ("CHOOSING A STUDIO", "questions to ask before you hire anyone"),
         "intro": "Church windows are hard to replace, so take your time. These questions are fair to ask any stained glass company or restoration contractor, including us.",
+        "lead": "To see what we do, read about our <a class=\"text-navy-700 underline\" href=\"/services/church-restoration/\">church window repair and restoration</a> and <a class=\"text-navy-700 underline\" href=\"/services/new-church-windows/\">new church windows</a>.",
         "sections": [
             ("ABOUT THEIR WORK", """<ul class="list-disc pl-5 space-y-2"><li>Can we see church windows you have worked on, and talk to someone there?</li><li>Who will do the work, and where?</li><li>Have you worked on windows of this age, or with painted glass?</li></ul>
 <p class="mt-3">The National Park Service suggests getting at least three bids and checking references. It also recommends firms accredited by the Stained Glass Association of America. Ask about that, and check references whatever the answer.</p>"""),

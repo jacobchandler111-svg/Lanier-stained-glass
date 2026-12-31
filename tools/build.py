@@ -801,6 +801,7 @@ def guide_page(slug):
         article["image"] = f"{SITE}/assets/photos/{g['photo'][0]}.jpg"
     source_box = (f'<div class="mt-12 border-t border-brass-600/30 pt-5 text-sm"><p class="font-semibold text-navy-900">Sources</p>'
                   f'<ul class="mt-2 list-disc pl-5 space-y-1">{sources}</ul>{checked}</div>') if sources else ""
+    lead = f'\n      <p class="mt-4">{g["lead"]}</p>' if g.get("lead") else ""
     figure = ""
     if g.get("photo"):
         ph, alt = g["photo"]
@@ -812,7 +813,7 @@ def guide_page(slug):
     </nav>
     <article class="mx-auto max-w-3xl px-4 py-10">
       <h1 class="font-display text-4xl md:text-5xl text-navy-900 tracking-wide">{g["h1"][0]}<br/><span class="text-navy-700 text-2xl">{g["h1"][1]}</span></h1>
-      <p class="mt-6 text-lg">{g["intro"]}</p>
+      <p class="mt-6 text-lg">{g["intro"]}</p>{lead}
       {figure}
       {sections}
       {source_box}

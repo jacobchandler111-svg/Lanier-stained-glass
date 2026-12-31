@@ -22,6 +22,7 @@ HOME_GUIDES = {
         "description": "Yes, most cracked stained and leaded glass can be repaired. How cracks are fixed, when to replace a piece, and what to do with a broken panel today.",
         "h1": ("CAN IT BE REPAIRED?", "cracked and broken stained glass"),
         "intro": "Usually, yes. A stained glass panel is made of many separate pieces, so one broken piece does not mean the whole panel is lost.",
+        "lead": "To have us look at yours, see <a class=\"text-navy-700 underline\" href=\"/services/residential-repair/\">stained glass window repair</a>.",
         "sections": [
             ("WHAT TO DO FIRST", """<ul class="list-disc pl-5 space-y-2"><li>Keep people and pets away from loose glass</li><li>Do not push on a panel that is bulging</li><li>Save every broken piece, even the small ones. They help with the shape and the color match</li><li>Take one photo of the whole panel and one close-up of the break</li><li>Leave household glue and caulk off it. They can make the proper repair harder</li></ul>"""),
             ("REPLACING THE PIECE", """<p>The broken piece comes out and a new one is cut to the same shape. This suits plain colored or clear glass that can still be matched. Old glass was made in many colors and textures, so a match can be close without being exact.</p>"""),
@@ -47,6 +48,7 @@ HOME_GUIDES = {
         "description": "Ideas for old and vintage stained glass windows: how to hang or frame one, fit it to a new opening, use it with double-pane windows, and tell if it needs repair.",
         "h1": ("OLD STAINED GLASS WINDOWS", "how to hang, frame, fit or save one"),
         "intro": "Maybe it came from a family church, an old house or a salvage yard, and now it is leaning against a wall in the garage. An old window can often be used again, even when it is cracked or the wrong size.",
+        "lead": "If yours is cracked or sagging, start with <a class=\"text-navy-700 underline\" href=\"/services/residential-repair/\">stained glass repair</a>.",
         "sections": [
             ("CHECK IT BEFORE YOU HANG IT", """<p>Look along the panel from the side. A slight wave is normal in an old window. If it bulges more than about an inch and a half, or moves when you press it gently, it should be repaired before it goes up.</p>
 <ul class="mt-3 list-disc pl-5 space-y-2"><li>Look for split lead and broken solder joints, mostly around the edges</li><li>Push a fingernail into the wood frame. Soft wood will not hold a screw</li><li>Photograph any name or mark, often in the lower right corner</li><li>Wash your hands after handling old lead, and keep children away from loose bits</li></ul>
@@ -80,6 +82,7 @@ HOME_GUIDES = {
         "description": "What changes the cost of repairing a stained or leaded glass window, door or lamp, and how to get a useful estimate from photos. Estimates are free.",
         "h1": ("WHAT REPAIR COSTS", "stained glass windows, doors and lamps"),
         "intro": "A repair is priced by the work, not by the size of the crack. Two panels with the same crack can take very different amounts of time.",
+        "lead": "What we fix is listed on our <a class=\"text-navy-700 underline\" href=\"/services/residential-repair/\">stained glass repair</a> page.",
         "sections": [
             ("HOW MANY PIECES ARE BROKEN", """<p>One broken piece near the edge is simpler than one in the middle, because there is less to open up to reach it. Several breaks close together can mean rebuilding that part of the panel.</p>"""),
             ("THE KIND OF GLASS", """<p>Clear and common colored glass is easier to replace than streaky, textured or beveled glass. Painted glass takes the most work, since the painting has to be copied onto new glass and fired.</p>"""),
@@ -104,6 +107,7 @@ HOME_GUIDES = {
         "description": "What changes the cost of a new stained or leaded glass window for a home or church, and what to send for a free estimate. No set prices.",
         "h1": ("WHAT A NEW WINDOW COSTS", "stained glass for homes and churches"),
         "intro": "We do not have a price list or a starting price. Each window is made for one opening, so we price it by estimate, and the estimate is free. These are the things that change the number.",
+        "lead": "To see how we plan one, read about <a class=\"text-navy-700 underline\" href=\"/services/custom-design/\">custom stained glass windows</a>.",
         "sections": [
             ("HOW MANY PIECES IT HAS", """<p>Every piece of glass is cut, fitted and joined by hand. A pattern of large diamonds goes together faster than a garden scene with hundreds of small leaves, even when both fill the same opening.</p>
 <p class="mt-3">This is often the easiest place to save money. Ask for a simpler drawing with bigger pieces, and keep the detail for the part people will look at.</p>"""),
@@ -135,6 +139,7 @@ HOME_GUIDES = {
         "description": "How to clean stained and leaded glass windows and lamps: start with water, why to skip Windex and vinegar, and when to leave old painted glass alone.",
         "h1": ("HOW TO CLEAN IT", "stained and leaded glass windows"),
         "intro": "Most stained glass needs very little cleaning. A dry, soft cloth takes care of dust, and plain water takes care of most of the rest.",
+        "lead": "If you find a crack or loose lead while you clean, see <a class=\"text-navy-700 underline\" href=\"/services/residential-repair/\">stained glass repair</a>.",
         "sections": [
             ("LOOK BEFORE YOU WIPE", """<p>Check for loose pieces, split lead, sharp bits of solder that could snag the cloth, and paint that is flaking. If you find any of those, stop. If the panel moves when you touch it, it needs repair before it needs cleaning.</p>"""),
             ("STEP BY STEP", """<ol class="list-decimal pl-5 space-y-2"><li>Dust it with a dry, soft cloth</li><li>Dampen a clean, soft cloth with water. Wet the cloth, not the window</li><li>Work from the top down, a small area at a time</li><li>If water is not enough, add a drop of mild dish soap. The National Park Service names Ivory and Dawn as examples</li><li>Go over it again with clean water so no soap is left behind</li><li>Dry it with a soft cloth, including along the lead</li></ol>"""),
